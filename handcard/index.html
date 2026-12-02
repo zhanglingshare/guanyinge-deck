@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>观音阁镇 · 决策模拟手卡（A4 黑白 · 一人一份）</title>
+<style>
+@page { size: A4; margin: 11mm 12mm 9mm 12mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html,body { margin:0; padding:0; }
+body{
+  font-family:"Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC",sans-serif;
+  color:#000; background:#fff; font-size:10.3pt; line-height:1.46;
+}
+.page{ width:186mm; height:277mm; position:relative; overflow:hidden; }
+.page.brk{ page-break-before:always; }
+
+/* 页眉 */
+.hd{ display:flex; align-items:flex-end; justify-content:space-between; border-bottom:2.2pt solid #000; padding-bottom:2mm; }
+.hd .t{ font-size:19.5pt; font-weight:800; letter-spacing:.5pt; line-height:1.15; }
+.hd .t small{ display:block; font-size:9pt; font-weight:600; letter-spacing:1.2pt; margin-bottom:1mm; }
+.hd .r{ text-align:right; font-size:9pt; line-height:1.6; }
+.hd .r b{ font-size:11pt; }
+
+.fill{ display:flex; gap:6mm; font-size:9.6pt; margin-top:2.5mm; }
+.fill div{ flex:1; border-bottom:.8pt solid #000; padding-bottom:.5mm; }
+.fill span{ color:#333; }
+
+/* 区块 */
+.sec{ margin-top:3.2mm; }
+.sec .cap{ display:flex; align-items:center; gap:2.5mm; margin-bottom:1.6mm; }
+.sec .no{ width:6.8mm; height:6.8mm; background:#000; color:#fff; font-size:12pt; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.sec .tt{ font-size:11.6pt; font-weight:800; }
+.sec .tt em{ font-style:normal; font-weight:600; font-size:9pt; color:#333; margin-left:2mm; }
+.sec .tt .time{ font-size:8.6pt; font-weight:600; border:.8pt solid #000; padding:0 1.4mm; margin-left:2mm; }
+
+/* 表格 */
+table{ width:100%; border-collapse:collapse; font-size:9.3pt; }
+th,td{ border:.7pt solid #000; padding:.92mm 1.4mm; vertical-align:middle; }
+th{ background:#e8e8e8; font-weight:800; font-size:8.8pt; }
+td.c{ text-align:center; }
+td.big{ font-weight:800; font-size:10pt; }
+.box{ display:inline-block; width:4mm; height:4mm; border:1pt solid #000; vertical-align:-.8mm; }
+.wr{ border-bottom:.7pt solid #000; display:inline-block; min-width:14mm; height:4.2mm; }
+
+/* 猜数 */
+.guess{ display:flex; gap:3mm; }
+.guess .cell{ flex:1; border:1pt solid #000; padding:1.2mm 1.8mm 1.1mm; }
+.guess .cell .q{ font-size:8.8pt; color:#222; }
+.guess .cell .in{ font-size:14pt; font-weight:800; margin-top:.4mm; }
+.guess .cell .in u{ text-decoration:none; border-bottom:1pt solid #000; display:inline-block; width:19mm; height:4.6mm; }
+.guess .cell .tr{ font-size:8.4pt; color:#333; margin-top:.4mm; }
+
+/* 双栏 */
+.two{ display:flex; gap:4mm; }
+.two > div{ flex:1; }
+
+/* 画网区 */
+.netbox{ border:1pt solid #000; height:100mm; position:relative; }
+.netbox .hint{ position:absolute; left:3mm; top:2.4mm; font-size:8.6pt; color:#222; }
+.netbox .hint b{ font-weight:800; }
+.circ{ position:absolute; width:15mm; height:15mm; border:1pt solid #000; border-radius:50%; }
+.circ .nm{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-size:7.6pt; color:#000; }
+.lg{ display:flex; gap:6mm; font-size:8.8pt; margin-top:2mm; }
+.lg i{ display:inline-block; width:12mm; border-top:1.2pt solid #000; margin-right:1.2mm; vertical-align:2mm; }
+.lg i.dash{ border-top:1.2pt dashed #000; }
+.lg i.half{ border-top:.9pt solid #777; }
+
+/* 底部 */
+.foot{ position:absolute; background:#fff; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; border-top:1pt solid #000; padding-top:1.4mm; font-size:8.4pt; }
+.foot b{ font-weight:800; }
+.pn{ font-weight:800; font-size:9pt; }
+
+/* 大字结论 */
+.stamp{ border:1.6pt solid #000; padding:1.5mm 3mm; font-size:10.4pt; font-weight:800; text-align:center; }
+.note{ font-size:8.8pt; color:#222; }
+</style>
+</head>
+<body>
+
+<!-- ============ 第 1 页：填写页 ============ -->
+<div class="page">
+  <div class="hd">
+    <div class="t"><small>观音阁镇 · 1 镇 1 案例 · 决策推演工作坊</small>决策模拟手卡</div>
+    <div class="r">姓名 <span class="wr" style="min-width:20mm"></span><br>单位 <span class="wr" style="min-width:20mm"></span>　日期 <span class="wr" style="min-width:12mm"></span></div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">1</span><span class="tt">先猜三个数<em>别急着听，先写下来</em><span class="time">60 秒</span></span></div>
+    <div class="guess">
+      <div class="cell"><div class="q">2030 年全镇 GDP 要做到</div><div class="in"><u></u> 亿</div><div class="tr">目标 10 亿 · 现在 7.2 亿</div></div>
+      <div class="cell"><div class="q">五条路全算上，一年能多挣</div><div class="in"><u></u> 亿</div><div class="tr">测算 2.51 亿 · 还差 0.29</div></div>
+      <div class="cell"><div class="q">打到 10 亿的把握</div><div class="in"><u></u> %</div><div class="tr">测算 51.6% · 一半一半</div></div>
+    </div>
+    <div class="note" style="margin-top:1.4mm">差的那一部分，就是你没看见的世界。听完再回来对一次。</div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">2</span><span class="tt">五条路，押一条<em>只押一条，写下理由</em><span class="time">5 分钟</span></span></div>
+    <table>
+      <tr><th style="width:26mm">路</th><th style="width:22mm">中间值</th><th style="width:16mm">概率</th><th>它靠什么撑起来</th><th style="width:14mm">我押</th></tr>
+      <tr><td class="b">食品加工</td><td class="c big">1.60 亿</td><td class="c">55%</td><td>顺南 1.22 亿，但产能只用三成</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="b">肉牛</td><td class="c big">1.10 亿</td><td class="c">78%</td><td>邦泰两条屠宰线，年宰 7 万头</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="b">特色农业</td><td class="c big">0.20 亿</td><td class="c">75%</td><td>花生万亩、28 家作坊，各自卖</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="b">农文旅</td><td class="c big">0.39 亿</td><td class="c">60%</td><td>28 万人次来了，人均花多少没人知道</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="b">低空经济</td><td class="c big">0.65 亿</td><td class="c">60%</td><td>机场 B 类 650×60，9 家驻场</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td colspan="5">我押这条，因为：<span class="wr" style="min-width:120mm"></span></td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">3</span><span class="tt">报三个数，不报一个<em>开会时先摆三张桌子</em></span></div>
+    <table>
+      <tr><th style="width:22mm">最差 P10</th><td style="width:38mm"><span class="wr" style="min-width:20mm"></span> 亿</td><th style="width:22mm">中位 P50</th><td style="width:38mm"><span class="wr" style="min-width:20mm"></span> 亿</td><th style="width:22mm">最好 P90</th><td><span class="wr" style="min-width:20mm"></span> 亿</td></tr>
+      <tr><td colspan="6" class="note">测算值：最差 1.00 亿　中位 2.86 亿　最好 5.65 亿——十次推演里，一次比这低，一半在这之上，一次比这高。</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">4</span><span class="tt">先补哪一根线<em>钱不够的时候，顺序比决心重要</em><span class="time">3 分钟</span></span></div>
+    <table>
+      <tr><th style="width:60mm">三个空位（现在全是 0）</th><th style="width:44mm">搭上之后，谁的位置变了</th><th style="width:14mm">先搭</th></tr>
+      <tr><td class="b">糖厂 — 花生合作社</td><td>花生 0.816 → 0.586，从“唯一必经”变成“三个之一”</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="b">糖厂 — 研学 · 民宿</td><td>村集体 0.076 → 0.340，挤进前三</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td class="b">村集体 — 电商 · 供销</td><td>村集体多一个出口，货不再只走一条路</td><td class="c"><span class="box"></span></td></tr>
+      <tr><td colspan="3">先搭这根，因为：<span class="wr" style="min-width:108mm"></span></td></tr>
+    </table>
+    <div class="note" style="margin-top:1.2mm">四个链主之间应该有 6 对关系，现在只有 1 对（顺南从糖厂拿糖）。</div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">5</span><span class="tt">同一件事，谁牵头<em>人不对，结果差三倍</em></span></div>
+    <div class="two">
+      <div>
+        <table>
+          <tr><th>强牵头</th><th style="width:22mm">87%</th></tr>
+          <tr><td>同一个项目，从一个主体牵头</td><td class="c b">+851 万/年</td></tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tr><th>弱牵头</th><th style="width:22mm">28%</th></tr>
+          <tr><td>同一件事，摊到几个主体各管一段</td><td class="c b">−51 万/年</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="note" style="margin-top:1.2mm">我这一票投给：<span class="wr" style="min-width:70mm"></span>（写一个岗位或一个主体，不写“大家”）</div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">6</span><span class="tt">散会前，写一句话<em>写你，不写“我们”</em></span></div>
+    <table>
+      <tr><td style="height:15mm; vertical-align:top"><b>下周一，我准备做的第一件事：</b>　<span class="wr" style="min-width:112mm"></span></td></tr>
+    </table>
+  </div>
+
+  <div class="foot"><span><b>第 1 页 · 填写</b>　本卡可复印，一人一份</span><span class="pn">1 / 2</span></div>
+</div>
+
+<!-- ============ 第 2 页：画网 + 速查 ============ -->
+<div class="page brk">
+  <div class="hd">
+    <div class="t"><small>背面 · 带走用</small>30 秒，画你自己那张网</div>
+    <div class="r">画完当场<br>就知道先补哪</div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">7</span><span class="tt">把 8 个名字填进圈里，用三种线连起来<em>你分管的、最熟的、绕不开的</em><span class="time">30 秒一格</span></span></div>
+    <div class="netbox">
+      <div class="hint"><b>实线</b>＝常年往来　<b>半线</b>＝不稳　<b>虚线</b>＝断的（想连没连上）</div>
+      <div class="circ" style="left:9mm;  top:20mm;"><div class="nm">1</div></div>
+      <div class="circ" style="left:47mm; top:12mm;"><div class="nm">2</div></div>
+      <div class="circ" style="left:88mm; top:18mm;"><div class="nm">3</div></div>
+      <div class="circ" style="left:126mm; top:11mm;"><div class="nm">4</div></div>
+      <div class="circ" style="left:13mm;  top:64mm;"><div class="nm">5</div></div>
+      <div class="circ" style="left:55mm;  top:72mm;"><div class="nm">6</div></div>
+      <div class="circ" style="left:96mm;  top:65mm;"><div class="nm">7</div></div>
+      <div class="circ" style="left:134mm; top:73mm;"><div class="nm">8</div></div>
+    </div>
+    <div class="lg"><span><i></i>常年往来</span><span><i class="half"></i>不稳</span><span><i class="dash"></i>想连没连上</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">8</span><span class="tt">画完自己读三个词<em>零术语，会数就行</em></span></div>
+    <div class="two">
+      <table>
+        <tr><th style="width:32mm">密度</th><td>实际连了几条 ÷ 最多能连几条（8 个点最多 28 条）</td></tr>
+        <tr><th>孤岛</th><td>一条线都没有的那个圈</td></tr>
+        <tr><th>洞</th><td>两头都缺、必须绕道的那个人</td></tr>
+      </table>
+    </div>
+    <div class="note" style="margin-top:1.2mm">观音阁这张网：16 家 15 条线，密度 12.5%。花生 0.816 是唯一必经，电商 0.343，村集体只有 0.076。</div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">9</span><span class="tt">这张卡能算什么，不能算什么<em>叫准了才站得住</em></span></div>
+    <table>
+      <tr><th style="width:52mm">能算</th><th>不能算</th></tr>
+      <tr><td>谁站在中间、谁绕不开</td><td>谁分到多少钱（没有交易额）</td></tr>
+      <tr><td>五条路各几成把握、区间多宽</td><td>明年谁跟谁做生意（快照是今年的）</td></tr>
+      <tr><td>补一根线，位置怎么挪</td><td>全镇的结论（只有能查到账的那部分）</td></tr>
+    </table>
+    <div class="note" style="margin-top:1.2mm">这不是 SEM：16 个节点，SEM 要 200 份问卷起；没有对照组。所以只谈方向，不谈精度。</div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">10</span><span class="tt">会上只说三句话</em></span></div>
+    <div class="stamp">① 别报一个数，报三个：最差、中位、最好。<br>② 钱改规模，协议改位置。<br>③ 先算最坏在哪，再决定押多少。</div>
+  </div>
+
+  <div class="sec">
+    <div class="cap"><span class="no">11</span><span class="tt">签字<em>这张纸是要交的</em></span></div>
+    <table>
+      <tr><td style="height:10mm">我承诺：把上面这张网填满，<span class="wr" style="min-width:20mm"></span> 月 <span class="wr" style="min-width:12mm"></span> 日前交回。　签字 <span class="wr" style="min-width:34mm"></span>　电话 <span class="wr" style="min-width:30mm"></span></td></tr>
+    </table>
+  </div>
+
+  <div class="foot"><span><b>第 2 页 · 带走</b>　观音阁 · 一张网，五条路｜张凌</span><span class="pn">2 / 2</span></div>
+</div>
+
+</body>
+</html>
