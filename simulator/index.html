@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>观音阁 · 一张网，五条路</title>
+<style>
+:root{
+ --bg:#F7F4EF; --card:#FFFFFF; --line:#E6DED2; --line2:#D3C8B8;
+ --tx:#221F1A; --tx2:#6B6258; --tx3:#9A9084;
+ --red:#8C1F28; --teal:#1C6B6E; --orange:#C2701E; --green:#2E7A55; --grey:#8A8175; --purple:#9A4B8F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+ background:var(--bg);color:var(--tx);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+nav{background:rgba(247,244,239,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;gap:1px;padding:0 14px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.brand{font-weight:800;font-size:15px;padding:14px 14px 14px 0;margin-right:6px;
+ border-right:1px solid var(--line);white-space:nowrap;color:var(--red)}
+nav button{background:none;border:0;color:var(--tx2);padding:14px 11px;font-size:13.5px;cursor:pointer;
+ font-family:inherit;border-bottom:3px solid transparent;transition:.18s}
+nav button:hover{color:var(--tx)}
+nav button.on{color:var(--red);border-bottom-color:var(--red);font-weight:700}
+body.dark nav{background:rgba(7,10,13,.92);border-bottom-color:rgba(255,255,255,.08)}
+body.dark .brand{color:#E5545F;border-right-color:rgba(255,255,255,.10)}
+body.dark nav button{color:rgba(242,238,230,.50)}
+body.dark nav button:hover{color:rgba(242,238,230,.85)}
+body.dark nav button.on{color:#E5545F;border-bottom-color:#E5545F}
+body.dark{background:#070A0D}
+.view{display:none;max-width:1240px;margin:0 auto;padding:20px 16px 70px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;
+ box-shadow:0 1px 2px rgba(60,45,30,.04),0 8px 22px rgba(60,45,30,.05)}
+.s h2{font-size:18px;font-weight:800;padding-left:12px;border-left:4px solid var(--red);margin-bottom:12px}
+.s h2.t{border-left-color:var(--teal)}
+.s h2.o{border-left-color:var(--orange)}
+.s h2.g{border-left-color:var(--green)}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sh h2{margin-bottom:0}
+.tag{font-size:12.5px;color:var(--orange);background:#FBF1E6;border:1px solid #F0DCC4;
+ border-radius:20px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--tx2);line-height:1.75;margin-bottom:12px}
+.note b{color:var(--tx)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+ box-shadow:0 6px 18px rgba(60,45,30,.05);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--red)}
+.kpi.t::after{background:var(--teal)}.kpi.o::after{background:var(--orange)}.kpi.g::after{background:var(--green)}
+.kpi .kl{font-size:12.5px;color:var(--tx3);font-weight:700;letter-spacing:.4px}
+.kpi .kv{font-size:32px;font-weight:900;line-height:1.15;letter-spacing:-.8px;
+ font-variant-numeric:tabular-nums;color:var(--red);margin:2px 0 1px}
+.kpi.t .kv{color:var(--teal)}.kpi.o .kv{color:var(--orange)}.kpi.g .kv{color:var(--green)}
+.kpi .kv.sm{font-size:16px;letter-spacing:-.2px;line-height:1.3;padding:7px 0}
+.kpi .ks{font-size:12.5px;color:var(--tx3);line-height:1.5}
+.betbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;
+ box-shadow:0 6px 18px rgba(60,45,30,.05)}
+.betbar .bt{font-size:14.5px;font-weight:800;margin-bottom:9px}
+.betbar .bt span{font-size:12.5px;color:var(--tx3);font-weight:400;margin-left:6px}
+.bet4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bet4 button{border:1.5px dashed var(--line2);background:#FDFBF8;border-radius:10px;padding:9px 4px;
+ font-family:inherit;font-size:13.5px;color:var(--tx2);cursor:pointer;font-weight:700;transition:.18s}
+.bet4 button:hover{border-color:var(--red)}
+.bet4 button.on{border-style:solid;border-color:var(--red);background:#FBF3EE;color:var(--red)}
+.dual{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.dual>*{min-width:0}
+.mono{background:#FCFAF6;border:1px solid var(--line);border-radius:11px;overflow-x:auto}
+.mono svg{min-width:560px;width:100%;display:block}
+.ne{fill:#EAF4F2;stroke:var(--teal);stroke-width:1.2}
+.nc{fill:#FBEDE6;stroke:var(--red);stroke-width:1.2}
+.nm{fill:#F3F0EA;stroke:var(--grey);stroke-dasharray:4 3}
+.nl{stroke:#AFC2BE;stroke-width:1.3}
+.nl.d{stroke-dasharray:5 4;stroke:#D9A76F;stroke-width:1.4}
+.br{stroke-dasharray:5 4;stroke:#C2701E;stroke-width:2;cursor:pointer}
+.br:hover{stroke-width:3.5}
+.br.on{stroke-dasharray:none;stroke:#2E7A55;stroke-width:3}
+.nt{font-size:12px;fill:var(--tx);pointer-events:none;font-weight:700}
+.nsb{font-size:8.5px;fill:var(--tx3);pointer-events:none}
+.hint{font-size:12.5px;color:var(--tx3);margin-top:8px;line-height:1.6}
+.row{display:grid;grid-template-columns:74px 1fr 62px;gap:10px;align-items:center;margin-bottom:3px}
+.rnm{font-size:13.5px;font-weight:800;white-space:nowrap}
+.rbar{height:24px;background:#F4EFE7;border-radius:6px;position:relative;overflow:hidden}
+.rbar i{position:absolute;left:0;top:0;height:100%;border-radius:6px;
+ transition:width .55s cubic-bezier(.3,1.05,.4,1)}
+.rp{font-size:16px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.rmeta{font-size:11px;color:var(--tx3);margin:0 0 12px 84px;line-height:1.5}
+.rmeta b{color:var(--tx2)}
+.badge{font-size:10.5px;padding:1px 7px;border-radius:20px;background:#E9F5EE;color:var(--green);
+ font-weight:700;margin-left:5px;white-space:nowrap}
+.lg{margin-bottom:15px}
+.lg .lb{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.lg .lb b{font-size:14.5px;font-weight:800}
+.lg .lb i{font-style:normal;font-size:18px;font-weight:900;color:var(--red)}
+.slider{width:100%;-webkit-appearance:none;appearance:none;height:7px;border-radius:4px;
+ background:linear-gradient(90deg,#EAD3CE,#8C1F28);outline:none;cursor:grab;margin:4px 0 8px}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:25px;height:25px;border-radius:50%;
+ background:#fff;border:3px solid var(--red);cursor:grab;box-shadow:0 2px 8px rgba(140,31,40,.3)}
+.slider::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:#fff;
+ border:3px solid var(--red);cursor:grab}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1px solid var(--line2);background:#FDFBF8;border-radius:9px;padding:6px 3px;
+ font-family:inherit;font-size:12.5px;color:var(--tx2);cursor:pointer;line-height:1.3;transition:.18s}
+.seg button small{display:block;font-size:10px;color:var(--tx3);margin-top:1px}
+.seg button.sel{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.seg button.sel small{color:#F2D6CE}
+.scn{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sc{border:1px solid var(--line2);background:#FDFBF8;border-radius:9px;padding:7px 4px;cursor:pointer;
+ font-family:inherit;font-size:11.5px;color:var(--tx2);text-align:center;transition:.18s}
+.sc:hover{border-color:var(--red)}
+.sc.sel{background:#8C1F28;border-color:#8C1F28;color:#fff}
+.sc .n{display:block;font-weight:800;font-size:11.5px;color:var(--tx);white-space:nowrap}
+.sc.sel .n{color:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:center;color:var(--tx)}
+th{background:#FAF6F1;color:var(--red);font-weight:700;font-size:12px}
+td.l{text-align:left;color:var(--tx2);font-size:12px}
+.guide{background:#FBF6EC;border:1px solid #EDDFC7;border-left:4px solid var(--orange);
+ border-radius:9px;padding:12px 14px;margin-top:12px}
+.guide .gt{color:var(--orange);font-weight:800;font-size:15px;margin-bottom:6px}
+.guide p{font-size:14px;line-height:1.8;margin-bottom:5px}
+.guide .one{color:var(--red);font-weight:700}
+.guide .ana{color:var(--tx2);font-size:13.5px;border-top:1px dashed #E5D2B6;padding-top:6px;margin-top:3px}
+.fn{background:#FBF3EE;border:1px solid #EADACB;border-radius:10px;padding:11px;
+ font-size:13.5px;color:var(--red);text-align:center;font-weight:700}
+#cover{max-width:none;padding:0;min-height:calc(100vh - 56px);display:none;position:relative;
+ background:
+  radial-gradient(1100px 640px at 50% -14%, rgba(229,84,95,.20) 0%, rgba(229,84,95,0) 62%),
+  radial-gradient(760px 480px at 84% 112%, rgba(70,191,174,.15) 0%, rgba(70,191,174,0) 66%),
+  linear-gradient(180deg,#070A0D 0%,#05080A 60%,#04070A 100%);
+ overflow:hidden}
+#cover:before{content:"";position:absolute;left:-30%;right:-30%;top:8%;bottom:-6%;
+ background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+ background-size:70px 70px;
+ transform:perspective(760px) rotateX(58deg);transform-origin:50% 100%;
+ -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.2) 60%,transparent 82%);
+ mask-image:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.2) 60%,transparent 82%);
+ pointer-events:none;z-index:0}
+#cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(closest-side at 50% 46%, rgba(4,7,10,.93) 0%, rgba(4,7,10,.80) 34%, rgba(4,7,10,.26) 58%, rgba(4,7,10,0) 80%)}
+.cwrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:calc(100vh - 56px);padding:30px 18px 54px;text-align:center}
+.cstage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,126vw);opacity:.20;pointer-events:none}
+.cstage svg{width:100%;height:auto;display:block}
+.hscan{position:absolute;left:0;right:0;height:1.5px;z-index:1;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(229,84,95,.55),rgba(255,255,255,.75),rgba(229,84,95,.55),transparent);
+ animation:hscan 14s linear infinite;opacity:.28}
+@keyframes hscan{0%{top:-2%}100%{top:101%}}
+.hc{position:absolute;width:46px;height:46px;z-index:1;pointer-events:none;opacity:.55}
+.hc.tl{left:26px;top:22px;border-left:1px solid rgba(242,238,230,.4);border-top:1px solid rgba(242,238,230,.4)}
+.hc.tr{right:26px;top:22px;border-right:1px solid rgba(242,238,230,.4);border-top:1px solid rgba(242,238,230,.4)}
+.hc.bl{left:26px;bottom:22px;border-left:1px solid rgba(242,238,230,.4);border-bottom:1px solid rgba(242,238,230,.4)}
+.hc.br{right:26px;bottom:22px;border-right:1px solid rgba(242,238,230,.4);border-bottom:1px solid rgba(242,238,230,.4)}
+.ca{position:relative;font-size:12px;letter-spacing:.42em;color:rgba(232,227,216,.62);font-weight:600}
+.ca b{color:#E5545F;font-weight:700}
+.cb{position:relative;font-size:clamp(30px,5.4vw,56px);font-weight:300;letter-spacing:.14em;
+ margin:12px 0 14px;line-height:1.2;color:#F4F0E8;
+ text-shadow:0 0 24px rgba(229,84,95,.55),0 0 66px rgba(229,84,95,.22),0 0 2px rgba(255,255,255,.4)}
+.cc{position:relative;display:flex;align-items:baseline;justify-content:center;gap:9px;flex-wrap:wrap;
+ font-size:clamp(15px,2.55vw,23px);color:rgba(232,227,216,.80);letter-spacing:.02em;margin-top:6px}
+.cc .num{font-weight:700;color:#F4F0E8;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,255,255,.22)}
+.cc .ar{color:rgba(232,227,216,.34);font-size:.8em}
+.cc .gapn{color:#E5545F;font-weight:800;margin-left:4px;
+ text-shadow:0 0 18px rgba(229,84,95,.65),0 0 40px rgba(229,84,95,.28)}
+.cc2{position:relative;margin-top:9px;font-size:clamp(12.5px,1.95vw,15.5px);
+ color:rgba(232,227,216,.58);letter-spacing:.12em}
+.cst{position:relative;display:flex;gap:clamp(18px,4vw,64px);margin-top:26px;flex-wrap:wrap;justify-content:center}
+.cst>div{position:relative;padding:0 4px}
+.cst .n{font-size:clamp(24px,3.8vw,36px);font-weight:700;line-height:1.05;color:#F4F0E8;
+ font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(229,84,95,.65)}
+.cst .n.t{text-shadow:0 0 20px rgba(70,191,174,.7)}
+.cst .n.o{text-shadow:0 0 20px rgba(232,147,74,.7)}
+.cst .n.g{text-shadow:0 0 20px rgba(79,181,122,.7)}
+.cst .l{font-size:11.5px;color:rgba(232,227,216,.42);letter-spacing:.22em;margin-top:5px}
+.cent{position:relative;margin-top:30px;border:1px solid rgba(229,84,95,.65);background:rgba(229,84,95,.10);
+ color:#F4F0E8;padding:13px 34px;border-radius:2px;font-size:14px;font-weight:700;letter-spacing:.3em;
+ cursor:pointer;font-family:inherit;transition:.28s;
+ box-shadow:0 0 0 rgba(229,84,95,0),inset 0 0 22px rgba(229,84,95,.14)}
+.cent:hover{background:rgba(229,84,95,.24);box-shadow:0 0 34px rgba(229,84,95,.35),inset 0 0 30px rgba(229,84,95,.28)}
+.cf{position:relative;margin-top:26px;display:inline-block;padding:5px 12px;border-radius:20px;
+ background:rgba(4,7,10,.55);font-size:11.5px;color:rgba(232,227,216,.46);letter-spacing:.18em;
+ text-shadow:0 0 12px rgba(4,7,10,.95),0 0 26px rgba(4,7,10,.85)}
+.holoA{animation:holoA 5.2s ease-in-out infinite}
+@keyframes holoA{0%,100%{opacity:.5}50%{opacity:1}}
+.holoB{animation:holoB 4.2s ease-in-out infinite}
+@keyframes holoB{0%,100%{opacity:.45}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.holoA,.holoB,.hscan{animation:none}}
+.gs{list-style:none;counter-reset:gs}
+.gs li{counter-increment:gs;position:relative;padding:11px 12px 11px 46px;margin-bottom:8px;
+ background:#FDFBF8;border:1px solid var(--line);border-radius:9px;font-size:14px;line-height:1.8}
+.gs li::before{content:counter(gs);position:absolute;left:11px;top:11px;width:24px;height:24px;
+ border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;
+ display:flex;align-items:center;justify-content:center}
+.gs li b{color:var(--red)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.mg4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.mc::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--teal)}
+.mc.a::before{background:var(--red)}.mc.o::before{background:var(--orange)}.mc.g::before{background:var(--green)}
+.mc h4{font-size:15.5px;font-weight:800;margin-bottom:3px}
+.mc .sb{font-size:12px;color:var(--tx3);margin-bottom:8px}
+.mc ul{list-style:none}
+.mc li{font-size:12.5px;line-height:1.7;padding-left:13px;position:relative;margin-bottom:4px;color:var(--tx2)}
+.mc li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.mc li b{color:var(--tx)}
+.lv{display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:20px}
+.lv.a{background:#FBEDE6;color:var(--red);border:1px solid #F0D5C9}
+.lv.b{background:#FBF5E4;color:var(--orange);border:1px solid #EFE1C0}
+.lv.c{background:#EFF4F3;color:var(--teal);border:1px solid #D9E7E4}
+.lv.d{background:#F2F0EC;color:var(--grey);border:1px solid #E3DED6}
+
+.thumb3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:6px}
+.th{background:transparent;border:none;border-left:1px solid #EDE4D6;border-radius:0;padding:4px 16px 10px;text-align:center}
+.th:first-child{border-left:none}
+.th svg{width:100%;max-height:210px}
+.th svg{width:100%;height:auto;display:block}
+.tl{font-size:14.5px;font-weight:800;margin-top:8px;letter-spacing:.01em}
+.ts{font-size:11.5px;color:var(--tx3);margin-top:2px}
+.tn{font-size:29px;font-weight:800;line-height:1.1;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tn span{font-size:13px;font-weight:700;margin-left:1px}
+.mxleg{display:flex;gap:15px;align-items:center;font-size:12px;color:var(--tx2);margin-top:10px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.track{margin:6px 0}
+.track .tr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tlab{width:76px;font-size:12px;font-weight:700;color:var(--tx2);white-space:nowrap}
+.tbar{flex:1;height:16px;background:#F1ECE4;border-radius:5px;overflow:hidden;display:flex}
+.tbar i{display:block;height:100%}
+.tnum{width:44px;font-size:11.5px;color:var(--tx3);text-align:right}
+.trnote{font-size:11.5px;color:var(--tx3);margin-top:2px;line-height:1.6}
+.mtl{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#FDFBF8}
+.mtr{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mtr:last-child{border-bottom:0}
+.mtr b{width:42px;flex:none;font-size:13.5px;color:var(--tx);line-height:1.5}
+.mtr>div{flex:1;min-width:0}
+.mtr em{display:block;font-style:normal;font-size:12.5px;color:var(--tx);line-height:1.55}
+.mtr i{display:block;font-style:normal;font-size:11.5px;color:var(--tx3);line-height:1.55;margin-top:1px}
+.mtr span{flex:none;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap;margin-top:1px}
+.mtr .ok{color:#2E7A55;background:#EAF4EE}
+.mtr .no{color:#8A8175;background:#F1EDE6}
+
+#tip{position:fixed;display:none;z-index:900;pointer-events:none;max-width:300px;
+ background:#221F1A;color:#fff;font-size:12.5px;line-height:1.6;padding:8px 11px;border-radius:8px;
+ box-shadow:0 6px 20px rgba(0,0,0,.22)}
+#tip b{color:#F2C08A}
+/* ---- 矩阵 ---- */
+.mxbox{overflow-x:auto}
+.mx{display:grid;gap:2px;grid-auto-rows:33px;width:max-content}
+.mxc{width:100%;aspect-ratio:1;border-radius:2px;background:#F1ECE4}
+.mxc.on{background:var(--red);opacity:.85}
+.mxc.br{background:var(--green)}
+.mxl{font-size:9.5px;color:var(--tx3);display:flex;align-items:center;justify-content:flex-end;
+ padding-right:4px;white-space:nowrap}
+.mxt{font-size:8.5px;color:var(--tx3);display:flex;align-items:flex-end;justify-content:center;
+ padding-bottom:2px;overflow:hidden}
+.mxbox{display:flex;justify-content:center}
+/* ---- 分布 ---- */
+.dbar{position:relative;height:auto;max-width:720px;margin:0 auto;background:#FCFAF6;border:1px solid var(--line);
+ border-radius:9px;overflow:hidden}
+.dbar svg{width:100%;height:auto;display:block}
+.dlab{font-size:11px;color:var(--tx3);margin-top:4px;display:flex;justify-content:space-between}
+
+/* ---- 坐标页 ---- */
+.sub{font-size:13px;font-weight:800;color:var(--tx2);margin:14px 0 9px;letter-spacing:.02em}
+.cmp{margin:12px 0 16px}
+.crow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.crow span{width:86px;font-size:12px;color:var(--tx2);font-weight:700;flex:none}
+.ctrack{position:relative;flex:1;height:30px;background:#F1EADD;border-radius:6px;overflow:hidden}
+.ctrack i{position:absolute;left:0;top:0;height:100%;border-radius:6px 0 0 6px}
+.ctrack em{position:absolute;left:0;top:0;height:100%;width:100%;display:flex;pointer-events:none}
+.ctrack em u{flex:1;border-right:1px solid rgba(255,255,255,.55)}
+.ctrack em u:last-child{border-right:none}
+.crow b{width:52px;text-align:right;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.cdiff{font-size:11.5px;color:#B4404C;font-weight:800;padding-left:96px;letter-spacing:.02em}
+.holo{position:relative;border-radius:16px;overflow:hidden;background:#070504;border:1px solid #2A211A;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.holo svg{display:block;width:100%;aspect-ratio:776/536;position:relative;z-index:1}
+.holo #net{position:relative;z-index:1}
+.holo .scan{position:absolute;left:0;right:0;height:140px;top:-140px;background:linear-gradient(180deg,transparent,rgba(70,191,174,.07) 45%,rgba(240,180,90,.05) 55%,transparent);animation:scanmv 6s linear infinite;pointer-events:none;z-index:3}
+@keyframes scanmv{to{top:100%}}
+@media(max-width:760px){
+ .holo svg{aspect-ratio:390/610}
+ .holo .scan{display:none}
+}
+@keyframes mxpop{from{opacity:0;transform:scale(.35)}}
+@keyframes cbt{from{transform:scaleY(0)}}
+.holo .scan{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 24px);pointer-events:none;z-index:2}
+@keyframes npop{from{opacity:0;transform:scale(.45)}}
+@keyframes lfadeA{from{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-44}}
+@keyframes pls{0%{transform:scale(1);opacity:.95}72%{transform:scale(2.2);opacity:0}100%{opacity:0}}
+.pulse{animation:pls 2.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr);gap:8px}}
+.degbox{width:100%;overflow:hidden}
+.pulse2{animation:pls2 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pls2{0%{opacity:.9;transform:scale(1)}70%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
+.cap{font-size:13px;color:#7D7365;line-height:1.55;margin:12px 0 0}
+.cap b{color:#2A2420;font-weight:800}
+.heat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.hcell{border-radius:11px;padding:15px 16px 13px;min-height:104px;position:relative;overflow:hidden}
+.hcell.on{background:#F7E2DA;border:1px solid #D19A84}
+.hcell.half{background:#FBF2DE;border:1px dashed #CFB784}
+.hcell.no{background:#F5F1E9;border:1px dashed #D5C9B8}
+.hcell b{font-size:16px;display:block;letter-spacing:.01em;color:#2A2420}
+.hcell i{font-size:11.5px;font-style:normal;color:#857A69;display:block;margin-top:6px;line-height:1.45}
+.hcell em{position:absolute;right:12px;top:11px;font-size:10.5px;font-style:normal;font-weight:800;letter-spacing:.06em}
+.hcell.on em{color:#8C1F28}
+.hcell.half em{color:#A8823A}
+.hcell.no em{color:#A99B87}
+.donut{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;margin:2px 0 0}
+.donut svg{width:250px;height:250px;max-width:70vw}
+.dleg div{margin-bottom:16px}
+.dleg b{font-size:24px;font-weight:800;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.dleg span{font-size:11.5px;color:#857A69}
+@keyframes arcIn{from{stroke-dasharray:0 540}}
+#axis.an .arc{animation:arcIn 1.1s cubic-bezier(.2,.8,.3,1) both}
+.sixbar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;margin:14px 0 4px}
+.sb{text-align:center}
+.sb2{display:flex;gap:10px;align-items:flex-end;height:124px;justify-content:center;padding-bottom:1px;border-bottom:1px solid #E2D8C8}
+.cw,.cn{width:46px;border-radius:4px 4px 0 0;display:block}
+.cw.z,.cn.z{height:12px!important;background:transparent;border:1px dashed #C9BCA6;border-radius:3px}
+.cw{background:#E6D8BE}
+.cn{background:#8C1F28}
+.cn.b{background:#1C6B6E}
+.sb b{font-size:12.5px;font-weight:800;display:block;margin-top:6px;line-height:1.25}
+.sb em{font-size:10.5px;color:var(--tx3);font-style:normal}
+.sb u{display:block;font-size:9.5px;color:#B4404C;text-decoration:none;font-weight:800;margin-top:1px;letter-spacing:.02em}
+.sb .gap{color:#B4404C;font-weight:800}
+.dual6{display:none}
+.dq{background:#FCFAF6;border:1px solid var(--line);border-radius:9px;padding:10px 12px 9px;overflow:hidden}
+.dq b{font-size:13px;font-weight:800;letter-spacing:.01em}
+.dq.hit{border-color:#E0B9A6}
+.dbar{margin:9px 0 7px;display:flex;flex-direction:column;gap:3px}
+.dbar i{display:block;height:7px;border-radius:4px;width:var(--w);transform-origin:left center}
+.dbar .w{background:#EADFC9}
+.dbar .n{background:#8C1F28}
+.dbar .n.b{background:#1C6B6E}
+.dq em{font-size:10.5px;color:var(--tx3);font-style:normal;display:block;line-height:1.35}
+.dlg{display:flex;gap:14px;font-size:10.5px;color:var(--tx3);margin:2px 0 12px}
+.dlg span{display:inline-flex;align-items:center;gap:5px}
+.dlg i{width:16px;height:7px;border-radius:3px;display:inline-block}
+.dsum{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.dsum div{flex:1;min-width:140px;background:#FBF7EC;border:1px solid #E7DCC4;border-radius:9px;padding:9px 12px;font-size:11.5px;color:var(--tx2)}
+.dsum b{font-size:26px;font-weight:800;display:block;line-height:1.15;color:#8C1F28;font-variant-numeric:tabular-nums}
+.dsum b.g{color:#1C6B6E}
+.revbar{display:flex;width:100%;margin:10px 0 6px;border-radius:6px;overflow:hidden}
+.revl{display:flex;font-size:11px;color:var(--tx2);justify-content:space-between;margin-bottom:10px}
+.view.an .dbar i{animation:gx .95s cubic-bezier(.2,.8,.3,1) both}
+.view.an .dq:nth-child(2) .dbar i{animation-delay:.06s}
+.view.an .dq:nth-child(3) .dbar i{animation-delay:.12s}
+.view.an .dq:nth-child(4) .dbar i{animation-delay:.18s}
+.view.an .dq:nth-child(5) .dbar i{animation-delay:.24s}
+.view.an .dq:nth-child(6) .dbar i{animation-delay:.30s}
+@keyframes gx{from{transform:scaleX(0)}to{transform:scaleX(1)}}.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.g6>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FDFBF8;min-height:64px}
+.g6 .on{background:#FCF3EE;border-color:#E0B9A6;box-shadow:0 0 0 3px rgba(140,31,40,.05) inset}
+.g6 .half{background:#FBF7EC;border-color:#E2D3AE}
+.g6 .off{opacity:.52}
+.g6 b{font-size:14px;display:block;margin-bottom:3px;color:var(--tx)}
+.g6 i{font-size:11.5px;color:var(--tx3);font-style:normal;line-height:1.5;display:block}
+.ruler{padding:6px 0 2px}
+.ruler .rr{margin-bottom:14px}
+.ruler .rt{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+.ruler .rt b{font-size:13px;font-weight:800}
+.ruler .rt span{font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums;font-weight:700}
+.ruler .rb{height:26px;background:#F1ECE4;border-radius:6px;overflow:hidden;position:relative}
+.ruler .rb i{display:block;height:100%;border-radius:6px;transition:width .5s}
+.ruler .rq{position:absolute;top:0;bottom:0;width:2px;background:#8C1F28;opacity:.55}
+.towns{padding:8px 4px 0}
+.miss5{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.miss5>div{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#FDFBF8}
+.miss5>div:last-child{grid-column:1/-1}
+.miss5 b{display:block;font-size:14.5px;margin-bottom:5px;color:var(--ink,#221F1A)}
+.miss5 p{font-size:12.8px;color:var(--tx2);line-height:1.65;margin:0}
+
+
+.sna3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sna3>div{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#FDFBF8}
+.sna3 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:2px}
+.sna3 b{font-size:14px;display:inline}
+.sna3 p{font-size:12.6px;color:var(--tx2);line-height:1.6;margin:7px 0 0}
+#sna3wrap{transition:opacity .25s}
+.morebar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 11px}
+.mbtn{border:0;background:#8C1F28;color:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;letter-spacing:.2px;box-shadow:0 3px 10px rgba(140,31,40,.22)}
+.mbtn:active{transform:translateY(1px)}
+.mbtn.alt{background:#1C6B6E;box-shadow:0 3px 10px rgba(28,107,110,.22)}
+.mbtn.on{background:#23201C;box-shadow:none}
+#moreHint{font-size:12px;color:#7D7365;line-height:1.6;flex:1 1 100%;min-width:0;margin-top:1px}
+.moreOut{display:none;margin:2px 0 12px;padding:11px 13px;border-left:3px solid #1C6B6E;background:#F3F8F7;border-radius:0 9px 9px 0;font-size:13px;line-height:1.85;color:#3B352D;font-variant-numeric:tabular-nums}
+.moreOut b{color:#1C6B6E}
+.sna2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sna2>div{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#FDFBF8}
+.sna2 b{display:block;font-size:14.5px;margin-bottom:5px}
+.sna2 p{font-size:12.8px;color:var(--tx2);line-height:1.65;margin:0}
+.mono{position:relative}
+#snaBox{overflow:visible}
+#snaBox svg{min-width:0}
+.zoombar{position:absolute;right:9px;bottom:9px;display:flex;gap:5px;z-index:5}
+.zoombar button{width:29px;height:29px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:14px;font-weight:700;color:var(--tx2);cursor:pointer;line-height:1;padding:0}
+.zoombar button.wide{width:auto;padding:0 8px;font-size:11.5px}
+@media(max-width:760px){.zoombar button{width:34px;height:34px;font-size:16px}.zoombar button.wide{font-size:12px}}
+@media(max-width:760px){
+ .sna3{grid-template-columns:1fr;gap:9px}
+ .sna3 b{font-size:13.5px}
+ .sna2{grid-template-columns:1fr}
+ .sna2 b{font-size:13.5px}
+}
+
+
+
+/* ---- 封面 hero ---- */
+.cwrap{max-width:880px}
+.big{position:relative;display:flex;align-items:baseline;justify-content:center;gap:6px;margin:2px 0 0}
+.big em{font-style:normal;font-size:clamp(58px,11.5vw,124px);font-weight:800;line-height:.96;letter-spacing:-.02em;
+ color:#F6EDE2;font-variant-numeric:tabular-nums;text-shadow:0 0 34px rgba(194,112,30,.34),0 0 90px rgba(140,31,40,.22)}
+.big .un{font-size:clamp(26px,5vw,52px);font-weight:700;color:#C2701E}
+.bsub{text-align:center;font-size:12.5px;color:#9A8B7C;letter-spacing:.06em;margin-top:6px}
+.cl{text-align:center;font-size:13.5px;color:#9A8B7C;letter-spacing:.05em;margin-top:4px}
+.cl b{color:#E8DCD0;font-weight:800}
+.cl s{text-decoration:none;color:#C2701E;margin:0 8px}
+.hero{margin:14px auto 0;max-width:860px;width:100%}
+.hero svg{width:100%;height:auto;display:block;overflow:visible}
+@keyframes segIn{0%{transform:translateY(-26px);opacity:0}60%{opacity:1}100%{transform:translateY(0);opacity:1}}
+.seg{animation:segIn .62s cubic-bezier(.2,.9,.25,1) both}
+.cleg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin-top:2px;font-size:11px;color:#B7A99A}
+.cleg span{display:inline-flex;align-items:center;gap:5px}
+.cleg i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.cleg b{color:#C2701E;font-size:12px}
+
+.cwrap{max-width:820px;margin:0 auto}
+.big{position:relative;display:flex;align-items:baseline;justify-content:center;gap:5px;margin:6px 0 0}
+.big em{font-style:normal;font-size:clamp(66px,13vw,148px);font-weight:800;line-height:.94;letter-spacing:-.025em;
+ color:#F6EDE2;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(194,112,30,.38),0 0 110px rgba(140,31,40,.26)}
+.big .un{font-size:clamp(28px,5.4vw,56px);font-weight:700;color:#C2701E}
+.cl{text-align:center;font-size:13px;color:#9A8B7C;letter-spacing:.10em;margin-top:6px}
+.hero{margin:26px auto 0;max-width:760px;width:100%}
+.hero svg{width:100%;height:auto;display:block;overflow:visible}
+.cc2{text-align:center;font-size:13px;color:#B7A99A;line-height:1.9;margin-top:20px}
+.cc2 b{color:#F0E4D8;font-weight:800;font-size:15px}
+
+.hbar{display:flex;height:50px;border-radius:4px;overflow:hidden;width:100%;max-width:680px;margin:24px auto 0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.hbar .f{flex:72 1 0;min-width:0;background:linear-gradient(90deg,#1E1815,#5E342B);display:flex;align-items:center;padding-left:16px;color:#E8DCD0;font-size:13px;font-weight:800;letter-spacing:.02em}
+.hbar .g{flex:28 1 0;min-width:0;border:1.6px dashed #8C1F28;border-left:none;display:flex;align-items:center;justify-content:center;color:#C2701E;font-size:12px;font-weight:800}
+.hsc{position:relative;height:18px;width:100%;max-width:680px;margin:7px auto 0;font-size:10.5px;color:#7A6C60}
+.hsc i{position:absolute;font-style:normal}
+.hsc i:nth-child(2){color:#8A7466}
+.hsc i:nth-child(3){color:#C2701E;font-weight:800}
+
+
+/* ---- 指南三图：自动循环动效 ---- */
+@keyframes barUp{0%{transform:scaleY(.04)}30%{transform:scaleY(1)}78%{transform:scaleY(1)}92%{transform:scaleY(.04)}100%{transform:scaleY(.04)}}
+@keyframes drawLine{0%{stroke-dashoffset:100}38%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes popIn{0%,8%{transform:scale(.2);opacity:0}30%{transform:scale(1);opacity:1}82%{transform:scale(1);opacity:1}100%{transform:scale(.2);opacity:0}}
+@keyframes fadeIn{0%,10%{opacity:0}35%{opacity:1}85%{opacity:1}100%{opacity:0}}
+#guide .b1,#guide .b2,#guide .b3,#guide .b4,#guide .b5{transform-origin:center bottom;animation:barUp 3.4s cubic-bezier(.2,.9,.2,1) infinite}
+#guide .b1{animation-delay:.05s}#guide .b2{animation-delay:.18s}#guide .b3{animation-delay:.31s}
+#guide .b4{animation-delay:.44s}#guide .b5{animation-delay:.57s}
+#guide .bell{stroke-dasharray:100;stroke-dashoffset:0;animation:drawLine 3.4s ease-in-out infinite}
+#guide .mid{animation:fadeIn 3.4s ease infinite}
+#guide .e1{stroke-dasharray:100;animation:drawLine 3.4s ease-in-out infinite}
+#guide .e2{stroke-dasharray:100;animation:drawLine 3.4s ease-in-out infinite;animation-delay:.25s}
+#guide .e3{stroke-dasharray:6 4;animation:fadeIn 3.4s ease infinite;animation-delay:.5s}
+#guide .n1,#guide .n2,#guide .n3{transform-origin:center;animation:popIn 3.4s cubic-bezier(.2,.9,.2,1) infinite}
+#guide .n1{animation-delay:.05s}#guide .n2{animation-delay:.2s}#guide .n3{animation-delay:.45s}
+
+.steps4{display:flex;align-items:center;gap:0;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:#FDFBF8}
+.st4{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0}
+.st4 i{width:26px;height:26px;border-radius:50%;background:#EFEAE2;color:#8A7D6E;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.st4.on i{background:#8C1F28;color:#fff}
+.st4 b{font-size:12.5px}
+.st4 em{font-size:10.2px;font-style:normal;color:#9A9084;text-align:center;line-height:1.3}
+.ln4{width:42px;height:1px;background:#DCD3C5;flex:none;margin-bottom:22px}
+@media(max-width:760px){
+ .steps4{flex-wrap:wrap;gap:8px;justify-content:space-between}
+ .ln4{display:none}
+ .st4{flex:0 0 46%}
+}
+
+/* ---- 图表进场动画（通用） ---- */
+@keyframes growX{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes riseY{0%{transform:scaleY(0);opacity:.2}100%{transform:scaleY(1);opacity:1}}
+@keyframes fadeUp{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.grow{animation:growX .85s cubic-bezier(.22,.86,.2,1) both;transform-origin:left}
+.view.an .rb i,.view.an .bar i,.view.an .tbar i,.view.an .gpk,.view.an .lk i,.view.an .frow i,
+.view.an .b2,.view.an .col i{animation:growX .82s cubic-bezier(.22,.86,.2,1) both;transform-origin:left}
+.view.an .mc,.view.an .ncard,.view.an .cell,.view.an .qq{animation:fadeUp .5s ease both}
+
+
+.slm{border:1px solid var(--line);border-radius:11px;background:#FDFBF8;padding:12px 14px}
+.slmh{display:grid;grid-template-columns:120px repeat(5,36px) 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.slmh b{font-size:10.5px;color:#9A9084;text-align:center;font-weight:700}
+.slmr{display:grid;grid-template-columns:120px repeat(5,36px) 1fr;gap:6px;align-items:center;padding:6px 0;border-top:1px dotted #E8E0D2}
+.slmr b{font-size:12.2px}
+.slmr i{display:block;height:9px;border-radius:3px;background:#EFEAE2;justify-self:center;width:26px}
+.slmr i.on{background:var(--c);box-shadow:0 0 0 2px #fff,0 0 8px var(--c);height:11px}
+.slmr em{font-size:10.8px;font-style:normal;color:#7D7365}
+@media(max-width:760px){
+ .slm{padding:10px 12px}
+ .slmh{display:none}
+ .slmr{grid-template-columns:repeat(5,1fr);row-gap:7px;padding:11px 0}
+ .slmr b{grid-column:1/-1;font-size:13px}
+ .slmr i{width:100%;max-width:44px;height:12px;justify-self:center}
+ .slmr em{grid-column:1/-1;margin-top:2px}
+ .th svg{max-height:96px}
+}
+
+/* ---- 数据体检 / 方法与边界 ---- */
+.grid24{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:12px}
+.lvf,.lve,.lvg{position:relative;border-radius:8px;padding:8px 8px 7px;min-height:56px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.lvf{background:#F7E6E3;border:1px solid #DFB7B3}
+.lvf i{position:absolute;left:0;top:0;width:4px;height:100%;background:#8C1F28;border-radius:8px 0 0 8px}
+.lvf b{font-size:11.5px;font-weight:800;color:#5E1219;line-height:1.25}
+.lvf em{font-size:9.2px;font-style:normal;color:#9C6A66;line-height:1.2}
+.lve{background:#FBEFDF;border:1px solid #E3C79F}
+.lve i{position:absolute;left:0;top:0;width:4px;height:100%;background:#C2701E;border-radius:8px 0 0 8px}
+.lve b{font-size:11.5px;font-weight:800;color:#8A4A10;line-height:1.25}
+.lve em{font-size:9.2px;font-style:normal;color:#A9835B;line-height:1.2}
+.lvg{background:#fff;border:1.6px dashed #9A9084;align-items:flex-start}
+.lvg span{position:absolute;right:6px;top:3px;font-size:16px;font-weight:800;color:#C9C1B6;line-height:1}
+.lvg b{font-size:11.5px;font-weight:800;color:#6E655A;line-height:1.25}
+.lvg em{font-size:9.2px;font-style:normal;color:#A79E92;line-height:1.2}
+.lvmix{margin:4px 0 12px}
+.lvb{display:flex;height:16px;border-radius:5px;overflow:hidden;border:1px solid #E4DCD0}
+.lvb i{display:block;height:100%}
+.lvb .b1{width:58%;background:#8C1F28}
+.lvb .b2{width:25%;background:#C2701E}
+.lvb .b3{width:17%;background:repeating-linear-gradient(45deg,#D9D1C4,#D9D1C4 3px,#EAE4DA 3px,#EAE4DA 6px)}
+.lvl{display:flex;justify-content:space-between;margin-top:5px;font-size:10.5px;font-weight:700;flex-wrap:wrap;gap:4px}
+
+.lvstep{display:flex;flex-direction:column;gap:7px}
+.ls{display:flex;align-items:center;gap:9px}
+.ls .ln{width:26px;font-size:10.5px;font-weight:800;color:#7D7365;flex:none}
+.ls .lk{width:126px;height:13px;background:#EFEAE2;border-radius:4px;overflow:hidden;flex:none}
+.ls .lk i{display:block;height:100%;border-radius:4px}
+.ls b{width:40px;font-size:11.5px;color:#23201C;flex:none}
+.ls em{font-size:11px;font-style:normal;color:#7D7365;line-height:1.4}
+
+.no3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:760px){
+ .grid24{grid-template-columns:repeat(3,1fr);gap:5px}
+ .grid24 .lvf,.grid24 .lve,.grid24 .lvg{min-height:50px;padding:7px 7px 6px}
+ .no3{grid-template-columns:1fr}
+ .lvstep .lk{width:74px}
+ .ls em{font-size:10.4px}
+}
+.ncard{position:relative;border:1px solid var(--line);border-radius:11px;background:#FDFBF8;padding:14px 14px 12px}
+.ncard .nicon{position:absolute;right:11px;top:10px;width:22px;height:22px;border-radius:50%;background:#F7E6E3;color:#8C1F28;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ncard b{font-size:15px;display:block;margin-bottom:5px}
+.ncard p{font-size:12.2px;color:var(--tx2);line-height:1.6;margin:0 0 9px}
+.nnum{font-size:23px;font-weight:800;color:#8C1F28;line-height:1}
+.nnum span{font-size:12px;font-weight:700;margin-left:1px}
+.nnum em{display:block;font-size:10.4px;font-style:normal;color:#9A9084;margin-top:4px;line-height:1.4}
+
+.fixwrap{border:1px solid var(--line);border-radius:11px;background:#FDFBF8;padding:10px 8px 4px}
+.fxm{display:none}
+@media(max-width:760px){.fixwrap .fx{display:none}.fixwrap .fxm{display:block;padding:4px 0 8px}}
+.frow{display:grid;grid-template-columns:88px 1fr 44px 60px;align-items:center;gap:7px;padding:6px 12px;font-size:11.5px}
+.frow b{font-weight:800}
+.frow i{display:block;height:9px;border-radius:4px;background:linear-gradient(90deg,#8C1F28,#C2701E)}
+.frow span{color:#7D7365;text-align:right}
+.frow em{font-style:normal;font-weight:800;color:#8C1F28;text-align:right}
+.fxnote{font-size:11.8px;color:var(--tx2);line-height:1.6;padding:8px 12px 10px;border-top:1px dashed var(--line)}
+.fxnote b{color:#8C1F28}
+
+.qpaper{border:1px solid #DED5C7;border-radius:4px;background:#fff;padding:16px 18px 12px;box-shadow:0 1px 0 #EFEAE2,0 6px 16px rgba(120,100,70,.06)}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #23201C;padding-bottom:8px;margin-bottom:10px}
+.qhead b{font-size:14.5px}
+.qhead span{font-size:10.5px;color:#9A9084}
+.qq{display:grid;grid-template-columns:30px 1fr 72px;grid-template-rows:auto auto;column-gap:10px;padding:9px 0;border-bottom:1px dotted #DED5C7}
+.qq .qno{grid-column:1;grid-row:1/3;padding-top:1px}
+.qq .qt{grid-column:2;grid-row:1}
+.qq .op{grid-column:2;grid-row:2;margin-top:4px}
+.qq .qm{grid-column:3;grid-row:1/3;align-self:center}
+.qno{font-size:11px;font-weight:800;color:#C2701E}
+.qt{font-size:12.6px;color:#23201C}
+.op{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.op i{font-style:normal;font-size:10.8px;color:#6E655A;border:1px solid #DED5C7;border-radius:3px;padding:2px 7px;background:#FCFAF6}
+.qm{font-size:10px;color:#9A9084;text-align:right;line-height:1.3}
+.qm.hot{color:#8C1F28;font-weight:800}
+.qfoot{font-size:11.6px;color:var(--tx2);line-height:1.6;padding-top:9px}
+
+/* ---- 缺口条 ---- */
+.gp{margin-bottom:16px}
+.gph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.gph b{font-size:13.5px}
+.gph span{font-size:10.6px;color:#9A9084}
+.gpb{position:relative;height:30px;background:repeating-linear-gradient(45deg,#EBE5DB,#EBE5DB 5px,#F5F1E9 5px,#F5F1E9 10px);border:1px solid #E2DACE;border-radius:6px;overflow:hidden}
+.gpk{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,#7A1A22,#8C1F28);border-radius:5px 0 0 5px}
+.gpn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:15px;font-weight:800;color:#C6BDB0}
+.gpf{display:flex;justify-content:space-between;margin-top:5px;font-size:11px}
+.gpf b{font-weight:800}
+
+/* ---- 关系图断裂动画：虚线在流动、在试探、随时会断 ---- */
+@keyframes snaflow{to{stroke-dashoffset:-24}}
+@keyframes snabreak{0%{stroke-dasharray:8 5}45%{stroke-dasharray:3 10}100%{stroke-dasharray:8 5}}
+@keyframes snabreath{0%,100%{opacity:.22;stroke-width:1.5}50%{opacity:.92;stroke-width:3.4}}
+.snaflow{stroke-dasharray:7 5;animation:snaflow 1.15s linear infinite}
+.snaweak{stroke:#B4A896;stroke-width:1.3;opacity:.55;stroke-dasharray:5 5;animation:snaflow 3.2s linear infinite}
+.snabrk{stroke:#A2633F;stroke-width:1.8;opacity:.68;stroke-dasharray:8 5;animation:snaflow 1.5s linear infinite,snabreak 2.8s ease-in-out infinite}
+.snacut{stroke:#C2701E;stroke-dasharray:9 4;animation:snaflow 1.4s linear infinite,snabreath 2.1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.snaflow,.snaweak,.snabrk,.snacut{animation:none}}
+
+/* ---- 蒙特卡洛操作台 ---- */
+.mctabs{display:flex;gap:6px;align-items:center;margin-bottom:9px;flex-wrap:wrap}
+.mcbtn{border:1px solid var(--line2);background:#FDFBF8;border-radius:8px;padding:5px 12px;
+ font-family:inherit;font-size:12.5px;color:var(--tx2);cursor:pointer;font-weight:700}
+.mcbtn.on{background:var(--red);border-color:var(--red);color:#fff}
+.mcleg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mcchip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 10px;
+ font-family:inherit;font-size:12px;color:var(--tx2);cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:700}
+.mcchip.on{border-color:var(--c);background:#FCF7F4}
+.mcchip i{width:8px;height:8px;border-radius:2px;display:block}
+.mcchip b{color:var(--tx);font-variant-numeric:tabular-nums}
+.mcstage{background:#FCFAF6;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mcstage svg{width:100%;height:auto;display:block}
+.mcread{min-height:96px;margin-top:8px}
+.mchint{font-size:12.5px;color:var(--tx3);text-align:center;padding:26px 0}
+.mcrt{font-size:12.5px;color:var(--tx2);margin-bottom:5px}
+.mcrr{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.mcrr.dim{opacity:.3}
+.mcrn{width:64px;font-size:12px;font-weight:700;white-space:nowrap}
+.mcrb{flex:1;height:9px;background:#F1ECE4;border-radius:5px;overflow:hidden}
+.mcrb i{display:block;height:100%;border-radius:5px}
+.mcrp{width:48px;text-align:right;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+/* ---- SEM ---- */
+.sembox{overflow-x:auto}
+.sembox svg{min-width:560px;width:100%;display:block}
+.sp{cursor:pointer}
+.sp:hover{stroke-width:3}
+.semtip{font-size:12.5px;color:var(--tx2);margin-top:8px;min-height:38px;line-height:1.6}
+@media(max-width:980px){.dual{grid-template-columns:1fr}.mg4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .thumb3{grid-template-columns:1fr}
+ #mh{display:inline!important}
+ nav{padding:0 8px}.brand{font-size:12.5px;padding:11px 8px 11px 0}
+ .cstage{width:142vw;top:50%;opacity:.50}
+ .g6{grid-template-columns:repeat(2,1fr);gap:7px}
+ .sixbar{grid-template-columns:repeat(3,1fr);gap:8px}
+ .sb2{height:104px}
+ .dual6{grid-template-columns:repeat(2,1fr);gap:7px;padding:0}
+ .dq{padding:9px 10px 8px}
+ .dsum div{min-width:0;flex:1 1 46%}
+ .miss5{grid-template-columns:1fr}
+ .g6>div{min-height:56px;padding:8px 10px}
+ .cwrap{min-height:calc(100vh - 100px);padding:26px 16px 46px}
+ .cb{letter-spacing:.10em}
+ .ca{letter-spacing:.28em;font-size:11px}
+ .cst{gap:26px}
+ .cent{padding:12px 26px;letter-spacing:.22em}
+ nav button{padding:11px 6px;font-size:12px}
+ .view{padding:12px 10px 50px}
+ .s{padding:13px;border-radius:12px}
+ .kpi .kv{font-size:26px}
+ .bet4{grid-template-columns:repeat(2,1fr)}
+ .row{grid-template-columns:62px 1fr 52px;gap:7px}
+ .rnm{font-size:12px}.rp{font-size:14px}
+ .rmeta{margin-left:69px;font-size:10.5px}
+ .scn{grid-template-columns:repeat(2,1fr)}
+ table{font-size:11.5px}th{font-size:11px}td{padding:5px 4px}
+ .mg4{grid-template-columns:1fr}
+}
+@keyframes wipeL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+</style>
+</head>
+<body>
+<nav>
+ <span class="brand">观音阁 · 一张网</span>
+ <button class="nb on" data-v="cover">封面</button>
+ <button class="nb" data-v="guide">指南</button>
+  <button class="nb" data-v="home">这张网</button>
+ <button class="nb" data-v="road">五条路</button>
+ <button class="nb" data-v="weigh">够不够</button>
+ <button class="nb" data-v="lever">推哪格</button>
+ <button class="nb" data-v="deep">跑一万次</button>
+ <button class="nb" data-v="miss">漏了</button>
+ <button class="nb" data-v="method">方法与边界</button>
+ <button class="nb" data-v="gap">空白</button>
+</nav>
+
+<div id="tip"></div>
+<div class="view" id="cover">
+ <div class="hscan"></div>
+ <div class="hc tl"></div><div class="hc tr"></div><div class="hc bl"></div><div class="hc br"></div>
+ <div class="cstage" id="cnet"></div>
+ <div class="cwrap">
+  <div class="ca">观音阁镇　·　2030</div>
+
+  <div class="big"><em id="cNum">2.8</em><span class="un">亿</span></div>
+  <div class="cl">这是还差的那一块</div>
+
+  <div class="hbar"><div class="f">7.2 亿 · 现在的家底</div><div class="g">缺 2.8</div></div>
+  <div class="hsc"><i style="left:0">0</i><i style="left:72%;transform:translateX(-50%)">7.2</i><i style="right:0">10 亿 · 2030</i></div>
+
+  <div class="cc2">五条路全算上 2.51 亿，还差 0.29<br><b>打到 10 亿的把握：一半一半</b></div>
+
+  <button class="cent" onclick="go('guide')">进 去 看</button>
+ </div>
+</div>
+
+<div class="view" id="guide">
+ <div class="s">
+  <div class="sh"><h2>三张图，看完就会</h2><span class="tag">三个滑块，各管一张</span></div>
+  <p class="note">这三张图会自己动。<b>第一张告诉你每条路多大，第二张告诉你为什么只能给区间，第三张告诉你钱卡在谁身上。</b></p>
+  <div class="thumb3">
+   <div class="th">
+    <svg viewBox="0 0 300 180">
+     <line x1="30" y1="146" x2="270" y2="146" stroke="#DCD3C5"/>
+     <text x="30" y="168" font-size="9.5" fill="#9A9084">五条路 · 2030 增量（亿元）</text>
+     <rect class="b1" x="40" y="30" width="36" height="116" rx="3" fill="#8C1F28"/>
+     <rect class="b2" x="86" y="32" width="36" height="114" rx="3" fill="#2E7A55"/>
+     <rect class="b3" x="132" y="95" width="36" height="51" rx="3" fill="#4A6FA5"/>
+     <rect class="b4" x="178" y="118" width="36" height="28" rx="3" fill="#1C6B6E"/>
+     <rect class="b5" x="224" y="130" width="36" height="16" rx="3" fill="#C2701E"/>
+     <text x="58" y="24" text-anchor="middle" font-size="11" fill="#8C1F28" font-weight="800">0.88</text>
+     <text x="104" y="26" text-anchor="middle" font-size="11" fill="#2E7A55" font-weight="800">0.86</text>
+     <text x="150" y="89" text-anchor="middle" font-size="11" fill="#4A6FA5" font-weight="800">0.39</text>
+     <text x="196" y="112" text-anchor="middle" font-size="11" fill="#1C6B6E" font-weight="800">0.23</text>
+     <text x="242" y="124" text-anchor="middle" font-size="11" fill="#C2701E" font-weight="800">0.15</text>
+    </svg>
+    <div class="tl">① 每条路多大</div>
+    <div class="tn" style="color:#8C1F28">2.51<span>亿</span></div>
+    <div class="ts">两根高的顶到头，三根矮的是尾巴</div>
+   </div>
+
+   <div class="th">
+    <svg viewBox="0 0 300 180">
+     <path class="bell" d="M30 146 C70 146 88 120 100 78 C108 46 118 30 150 30 C182 30 192 46 200 78 C212 120 230 146 270 146"
+      fill="#8C1F28" fill-opacity=".14" stroke="#8C1F28" stroke-width="2" pathLength="100"/>
+     <line class="mid" x1="150" y1="24" x2="150" y2="152" stroke="#C2701E" stroke-width="1.4" stroke-dasharray="5 4"/>
+     <text x="150" y="18" text-anchor="middle" font-size="11" fill="#C2701E" font-weight="800">一半一半</text>
+     <text x="150" y="172" text-anchor="middle" font-size="10.5" fill="#9A9084">2.8 亿这条线，正好压在中间</text>
+    </svg>
+    <div class="tl">② 长什么样</div>
+    <div class="tn" style="color:#C2701E">51.6<span>%</span></div>
+    <div class="ts">打到 2.8 亿的把握，正好一半</div>
+   </div>
+
+   <div class="th">
+    <svg viewBox="0 0 300 180">
+     <line class="e1" x1="84" y1="64" x2="146" y2="128" stroke="#AFC2BE" stroke-width="2.4" pathLength="100"/>
+     <line class="e2" x1="216" y1="64" x2="154" y2="128" stroke="#C2701E" stroke-width="2.4" stroke-dasharray="7 5" pathLength="100"/>
+     <text x="150" y="58" text-anchor="middle" font-size="10" fill="#B4404C" font-weight="800">0 连接</text>
+     <line x1="120" y1="64" x2="180" y2="64" stroke="#D9CFC0" stroke-width="1" stroke-dasharray="2 6"/>
+     <circle class="n1" cx="84" cy="64" r="18" fill="#FBEDE6" stroke="#8C1F28" stroke-width="2"/>
+     <circle class="n2" cx="216" cy="64" r="18" fill="#EAF4F2" stroke="#1C6B6E" stroke-width="2"/>
+     <circle class="n3" cx="150" cy="128" r="18" fill="#F3F0EA" stroke="#9A9084" stroke-width="1.6" stroke-dasharray="4 3"/>
+     <text x="84" y="69" text-anchor="middle" font-size="9.5" fill="#8C1F28" font-weight="800">链主</text>
+     <text x="216" y="69" text-anchor="middle" font-size="9.5" fill="#1C6B6E" font-weight="800">链主</text>
+     <text x="150" y="133" text-anchor="middle" font-size="9" fill="#8A8072" font-weight="800">村集体</text>
+     <text x="150" y="166" text-anchor="middle" font-size="10" fill="#9A9084">橙线＝分润合同还没签</text>
+    </svg>
+    <div class="tl">③ 谁连着谁</div>
+    <div class="tn" style="color:#1C6B6E">0.816</div>
+    <div class="ts">八成的最短路，都从一家合作社过</div>
+    <div class="ts" style="color:#A99B87;font-size:10.5px;margin-top:2px;letter-spacing:.3px">16 家口径 · 第 11 页可改</div>
+   </div>
+  </div>
+
+  <div class="steps4">
+   <div class="st4 on"><i>1</i><b>押一条</b><em>押完不改</em></div>
+   <div class="ln4"></div>
+   <div class="st4"><i>2</i><b>拖滑块</b><em>三个，只碰三条路</em></div>
+   <div class="ln4"></div>
+   <div class="st4"><i>3</i><b>看三张图</b><em>条、山、网</em></div>
+   <div class="ln4"></div>
+   <div class="st4"><i>4</i><b>带走一个编号</b><em>会上就争那个数</em></div>
+  </div>
+ </div>
+
+  <div class="s">
+   <div class="sh"><h2 class="t">三个滑块，各管一件事</h2><span class="tag">拖一下就明白</span></div>
+  <div class="slm">
+   <div class="slmh"><span></span><b>食品</b><b>肉牛</b><b>特色</b><b>文旅</b><b>低空</b></div>
+   <div class="slmr"><b>原料本地化率</b><i class="on" style="--c:#8C1F28"></i><i></i><i></i><i></i><i></i><em>只动食品</em></div>
+   <div class="slmr"><b>游客人均消费</b><i></i><i></i><i></i><i class="on" style="--c:#1C6B6E"></i><i></i><em>只动文旅</em></div>
+   <div class="slmr"><b>机场进度</b><i></i><i></i><i></i><i></i><i class="on" style="--c:#4A6FA5"></i><em>概率和区间一起动</em></div>
+  </div>
+  <div class="trnote">三个滑块，三根手指；五条路，只有三条能被手指碰。这也是为什么肉牛和特色农业那两条，只能靠项目本身推。</div>
+  <div class="guide"><div class="gt">为什么只有三个</div>
+   <p><span class="one">能拖的，只有镇里真能动手的。</span></p>
+   <p class="ana">钱怎么分、编制给谁、发文怎么写——那些是行政，不是产业，所以没有滑块。</p></div>
+ </div>
+</div>
+
+<div class="view" id="axis">
+ <div class="s">
+  <div class="sh"><h2>六格位置，对得上两格半</h2><span class="tag">坐标</span></div>
+  <div class="heat">
+   <div class="hcell no"><em>空</em><b>电子信息</b><i>博罗三大主导之一</i></div>
+   <div class="hcell no"><em>空</em><b>智能装备</b><i>博罗三大主导之一</i></div>
+   <div class="hcell half"><em>半格</em><b>新能源新材料</b><i>100MW 光伏已发电<br>振发扩产待落地</i></div>
+   <div class="hcell on"><em>满格</em><b>生命健康</b><i>顺南食品 1.22 亿<br>邦泰肉牛在建</i></div>
+   <div class="hcell on"><em>满格</em><b>低空经济</b><i>B 类通用机场<br>9 家驻场</i></div>
+   <div class="hcell no"><em>空</em><b>人工智能</b><i>博罗三大新兴之一</i></div>
+  </div>
+  <p class="cap">剩下三格不是短板，是<b>定位</b>：不做整机，做原料、做食品、做场景。</p>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2>画的是希望，立的是现状</h2><span class="tag">2.5 → 1.7</span></div>
+  <div class="sixbar">
+   <div class="sb"><div class="sb2"><i class="cw z"></i><i class="cn z"></i></div><b>电子信息</b><em>0 · 0</em></div>
+   <div class="sb"><div class="sb2"><i class="cw z"></i><i class="cn z"></i></div><b>智能装备</b><em>0 · 0</em></div>
+   <div class="sb"><div class="sb2"><i class="cw" style="height:58px"></i><i class="cn" style="height:36px"></i></div><b>新能源新材料</b><em>0.5 · 0.3</em><u>差 0.2</u></div>
+   <div class="sb"><div class="sb2"><i class="cw" style="height:112px"></i><i class="cn" style="height:112px"></i></div><b>生命健康</b><em>1.0 · 1.0</em></div>
+   <div class="sb"><div class="sb2"><i class="cw" style="height:112px"></i><i class="cn b" style="height:46px"></i></div><b>低空经济</b><em>1.0 · 0.4</em><u>差 0.6</u></div>
+   <div class="sb"><div class="sb2"><i class="cw z"></i><i class="cn z"></i></div><b>人工智能</b><em>0 · 0</em></div>
+  </div>
+  <div class="dlg"><span><i style="background:#E6D8BE"></i>希望 2.5 格</span><span><i style="background:#8C1F28"></i>现状 1.7 格</span><span>差 0.8 格</span></div>
+  <p class="cap">差的全在<b>低空</b>和<b>新能源</b>——正好是五条路里要投的两条。</p>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2>规上 1.5 亿，八成在一家</h2><span class="tag">规上结构</span></div>
+  <div class="donut">
+   <svg viewBox="0 0 220 220">
+    <circle cx="110" cy="110" r="86" fill="none" stroke="#EFE6D6" stroke-width="34"/>
+    <circle cx="110" cy="110" r="86" fill="none" stroke="#D9C9B6" stroke-width="34" stroke-dasharray="103 540.4" stroke-dashoffset="-437.4" transform="rotate(-90 110 110)"/>
+    <circle class="arc" cx="110" cy="110" r="86" fill="none" stroke="#8C1F28" stroke-width="34" stroke-dasharray="437.4 540.4" transform="rotate(-90 110 110)"/>
+    <text x="110" y="104" text-anchor="middle" font-size="44" font-weight="800" fill="#8C1F28">81%</text>
+    <text x="110" y="134" text-anchor="middle" font-size="13" fill="#7D7365">顺南食品</text>
+   </svg>
+   <div class="dleg">
+    <div><b style="color:#8C1F28">1.22 亿</b><span>一家食品厂</span></div>
+    <div><b style="color:#B0A492">0.28 亿</b><span>其余所有规上</span></div>
+   </div>
+  </div>
+  <p class="cap">县里的图有六格，你的饭碗只有<b>一条腿</b>——所以食品那根柱子最高，不是最好，是只有它在真跑。</p>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2>2030 这档 10 亿，测算缺口 2.8 亿</h2><span class="tag">目标年</span></div>
+  <div class="ruler" id="rulerBox"></div>
+  <p class="cap">五条路全算上 <b>2.51 亿</b>，覆盖 <b>90%</b>；差的 10%，大概就是课上要吵的那一成。</p>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2>博东八镇，你在带上</h2><span class="tag">位置</span></div>
+  <div class="towns" id="townBox"></div>
+  <p class="cap">不是核，是<b>带</b>：任务不是争项目，是把过路的原料、订单、游客、航线接住。</p>
+ </div>
+</div>
+
+<div class="view" id="home">
+ <div class="kpis" id="hero1"></div>
+ <div class="s">
+  <div class="sh"><h2 class="t">三句读数，带走就行</h2><span class="tag">都是模型算的，不是判断</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+   <div style="flex:1 1 220px;border:1px solid #E6DCCB;border-radius:12px;padding:14px 16px;background:#FFFDF8">
+    <div style="font-size:10.5px;color:#A99B87;letter-spacing:.5px">① 可能在哪一档</div>
+    <div style="font-size:19px;font-weight:800;color:#8C1F28;margin:6px 0 6px;letter-spacing:-.3px">成链 · 未成网</div>
+    <div style="font-size:11.5px;line-height:1.75;color:#6B6156">12 家成片、4 家空着、桥只有 1 座。三个指标一起看，这张网大概落在这一档——分档是本模型自定，不是文献阈值。</div>
+   </div>
+   <div style="flex:1 1 220px;border:1px solid #E6DCCB;border-radius:12px;padding:14px 16px;background:#FFFDF8">
+    <div style="font-size:10.5px;color:#A99B87;letter-spacing:.5px">② 达成度大概多少</div>
+    <div style="font-size:19px;font-weight:800;color:#1C6B6E;margin:6px 0 6px;letter-spacing:-.3px">覆盖 90% · 过关 52%</div>
+    <div style="font-size:11.5px;line-height:1.75;color:#6B6156">五条全推能把缺口铺到 90%；真跨过 2.8 亿的把握约 52%。中等偏上，不是稳过。</div>
+   </div>
+   <div style="flex:1 1 220px;border:1px solid #E6DCCB;border-radius:12px;padding:14px 16px;background:#FFFDF8">
+    <div style="font-size:10.5px;color:#A99B87;letter-spacing:.5px">③ 哪两处最该加强</div>
+    <div style="font-size:19px;font-weight:800;color:#8A5E18;margin:6px 0 6px;letter-spacing:-.3px">本地原料 → 机场</div>
+    <div style="font-size:11.5px;line-height:1.75;color:#6B6156">从这一档推到顶：原料 +0.77 亿、机场 +0.44、游客 +0.19。要动，先动前两个。</div>
+   </div>
+  </div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2>十六个产业主体，十五条线</h2><span class="tag">只放做买卖的</span></div>
+  <p class="note">这里不放镇政府、不放村委会。村委会管签字，不产不卖。<b>但村集体合作社要进来</b>——它能入股、能发包、能分红，是真在接单的经营主体。十六个节点里，它是唯一代表“村里那一份”的。</p>
+  <div class="holo"><div class="scan"></div><div id="net"></div></div>
+  <div class="hint">实线＝已经在跑的买卖。橙色虚线＝该连没连的口子。最中间那条灰虚线，是村集体和顺南之间还没签的分润合同。</div>
+  <div class="guide"><div class="gt">看这张图只要三秒</div>
+   <p><span class="one">四家链主之间，只有一条线。</span></p>
+   <p class="ana">顺南从糖厂拿糖，这是四家里唯一的一对，也是最老的一条供销关系。除此之外：糖厂不供酒庄、酒庄不理京基、京基谁也不接——四家各干各的。测算上，这大概能解释为什么产值涨了、本地却没怎么动。</p></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2 class="o">这张网，亮着的只有八分之一</h2><span class="tag">240 格，只有 30 格亮着</span></div>
+  <p class="note">每一格代表两个主体之间“有没有买卖”。横竖都是这十六家。红格＝有买卖，绿格＝你接上的口子。<b>一眼看出：这张网亮着的只有 12.5%。</b></p>
+  <div class="mxbox"><div class="mx" id="mx"></div></div>
+  <div class="mxleg">
+   <span><i class="dot" style="background:#8C1F28"></i>有买卖 30 格（15 对）</span>
+   <span><i class="dot" style="background:#2E7A55"></i>你接上的</span>
+   <span><i class="dot" style="background:#F1ECE4"></i>空着（210）</span>
+   <b>12.5%</b>
+  </div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2 class="t">连线榜：7 条到 0 条</h2><span class="tag">条长＝它连了几条线</span></div>
+  <div id="rank"></div>
+  <div class="hint">排在最上面的那家，一个人占全部 15 条里的 7 条；最下面四家是 0。中间那一段，全是 1 到 4。</div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2 class="g">谁在环上，谁还空着</h2><span class="tag">点一个点，回网里看它</span></div>
+  <p class="note">左边一团是<b>12 家彼此能连上</b>的，右边四个<b>公开记录里一条都查不到</b>。圈里的数字＝它连了几条线；<b>点任何一个点，上面那张网只亮它。</b>橙色虚线＝该连没连。</p>
+  <div class="degbox" id="deg"></div>
+  <div style="display:flex;flex-wrap:wrap;margin:16px 0 0;border:1px solid #E6DCCB;border-radius:12px;background:#FFFDF8;overflow:hidden">
+   <div style="flex:1 1 190px;padding:12px 14px;border-right:1px solid #EFE6D6">
+    <div style="font-size:11px;font-weight:800;color:#8C1F28;letter-spacing:.5px">线怎么算</div>
+    <div style="font-size:11.5px;line-height:1.75;color:#4A423A;margin-top:5px"><b>三类本地联系，占一条才算</b>：本地采购／供货、本地用工（在镇内雇人发工资）、本地消费带动（带来的人在镇里花钱）。每一类都要<b>指得出一笔实交易</b>——合同、发票、公示、参保。同在一张招商名单、只开过会，不算。</div>
+   </div>
+   <div style="flex:1 1 190px;padding:12px 14px;border-right:1px solid #EFE6D6">
+    <div style="font-size:11px;font-weight:800;color:#1C6B6E;letter-spacing:.5px">数从哪查</div>
+    <div style="font-size:11.5px;line-height:1.75;color:#4A423A;margin-top:5px">镇 2026 政府工作报告、博罗统计公报、邦泰环评公示、南方+、机场与光伏备案——<b>16 家逐条对</b>，能对上的才落成线。</div>
+   </div>
+   <div style="flex:1 1 190px;padding:12px 14px">
+    <div style="font-size:11px;font-weight:800;color:#7A6A52;letter-spacing:.5px">没算到什么</div>
+    <div style="font-size:11.5px;line-height:1.75;color:#4A423A;margin-top:5px">口头的、正在谈的、没公开的，一律记 0。<b>所以这四个断＝还没查到，不等于真没有</b>——课上你知道有，直接说。</div>
+   </div>
+  </div>
+  <div id="mix"></div>
+  <details style="margin:10px 0 0;border:1px solid #E6DCCB;border-radius:12px;background:#FBF7EF">
+   <summary style="cursor:pointer;padding:11px 14px;font-size:11px;font-weight:800;color:#7A6A52;letter-spacing:.5px;list-style:none"><span style="color:#8C1F28">＋</span> 依据 · 为什么只认“采购、用工、消费”这三类（点开看文献）</summary>
+   <div style="padding:2px 16px 16px;font-size:11.5px;line-height:1.9;color:#4A423A">
+    <div style="font-weight:800;color:#2A2420;margin:6px 0 4px">一句话</div>
+    一个主体对本地有没有拉动，学术上就看三条：<b>买不买本地的东西</b>（后向关联）、<b>雇不雇本地的人</b>、<b>带来的人会不会在本地花钱</b>。三条都没有，它更像一个“飞地”——占地、纳税，钱不一定落本地。
+    <div style="font-weight:800;color:#2A2420;margin:14px 0 4px">文献（都可查）</div>
+    <div style="border-left:2px solid #E5545F;padding-left:10px;margin-bottom:8px"><b>Hirschman, A. O. (1958)</b>《The Strategy of Economic Development》. Yale UP. —— 后向关联：向本地上游采购，需求才留在本地。</div>
+    <div style="border-left:2px solid #E5545F;padding-left:10px;margin-bottom:8px"><b>Moretti, E. (2010)</b> “Local Multipliers”, <i>American Economic Review</i> 100(2): 373–377. —— 可贸易部门每多一个岗位，本地服务业多出约 1.6 个岗位。这是“本地用工→本地消费”的乘数证据。</div>
+    <div style="border-left:2px solid #E5545F;padding-left:10px;margin-bottom:8px"><b>New Economics Foundation (2002)</b>《The Money Trail》/ LM3. —— 一笔收入在本地转几手；LM3 越高，钱越留得住。</div>
+    <div style="border-left:2px solid #E5545F;padding-left:10px;margin-bottom:8px"><b>Granovetter, M. (1985)</b> “Economic Action and Social Structure”, <i>American Journal of Sociology</i> 91(3): 481–510. —— 嵌入性：关系必须是真实交易，不是名册上的名字。</div>
+    <div style="border-left:2px solid #E5545F;padding-left:10px"><b>Wasserman, S. &amp; Faust, K. (1994)</b>《Social Network Analysis: Methods and Applications》. Cambridge UP. —— 每条边都要有明确定义和可核验来源，否则只是“名义网络”。</div>
+    <div style="font-weight:800;color:#2A2420;margin:14px 0 4px">本图怎么落</div>
+    ① <b>采购／供货</b>：唯一能落成“两个主体之间”那条线的（企业对企业）。<br>
+    ② <b>用工</b>：对象是家庭，图里没有“家庭”节点，所以记成<b>节点属性</b>（雇员数），不画边——这是方法上的取舍，不是漏。<br>
+    ③ <b>消费带动</b>：对象是游客／居民，同样缺节点，只在“带来外部人流”的地方落一条（如研学—农场）。<br>
+    ④ <b>不设金额门槛</b>：镇域拿不到各家总采购额，只认“有没有据”。所以图是<b>下限</b>，不是全景。
+   </div>
+  </details>
+  <div class="guide"><div class="gt">测算显示</div>
+   <p><span class="one" id="degone"></span></p>
+   <p class="ana" id="degana"></p></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2>十六家，分五类</h2><span class="tag">全部有出处</span></div>
+  <div id="cls" style="margin:0 0 16px"></div>
+  <div class="mg">
+   <div class="mc a"><h4>链主　<span style="font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#8C1F28">4</span> 家</h4><div class="sb">真在做买卖、能带动别人的</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:9px"><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">顺南食品</div><div style="font-size:15.5px;font-weight:800;color:#8C1F28;letter-spacing:-.4px;line-height:1.3;margin-top:2px">1.22 亿</div><div style="font-size:9px;color:#A99B87;margin-top:1px">200 人 · 日产 150 吨</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">观音阁糖厂</div><div style="font-size:15.5px;font-weight:800;color:#8C1F28;letter-spacing:-.4px;line-height:1.3;margin-top:2px">2 万吨</div><div style="font-size:9px;color:#A99B87;margin-top:1px">1954 年建</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">广东荔枝酒庄</div><div style="font-size:15.5px;font-weight:800;color:#8C1F28;letter-spacing:-.4px;line-height:1.3;margin-top:2px">2610 万</div><div style="font-size:9px;color:#A99B87;margin-top:1px">年涨 507%</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">京基智农</div><div style="font-size:15.5px;font-weight:800;color:#8C1F28;letter-spacing:-.4px;line-height:1.3;margin-top:2px">省级龙头</div><div style="font-size:9px;color:#A99B87;margin-top:1px">四家里唯一没接线</div></div></div></div>
+   <div class="mc o"><h4>配套　<span style="font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#B0741F">3</span> 家</h4><div class="sb">给链主供料、供服务的</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:9px"><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">甲天下新材料</div><div style="font-size:15.5px;font-weight:800;color:#B0741F;letter-spacing:-.4px;line-height:1.3;margin-top:2px">2 亿</div><div style="font-size:9px;color:#A99B87;margin-top:1px">达产口径</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">振发新材料</div><div style="font-size:15.5px;font-weight:800;color:#B0741F;letter-spacing:-.4px;line-height:1.3;margin-top:2px">当年投产</div><div style="font-size:9px;color:#A99B87;margin-top:1px">引进即投产</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">百微化肥</div><div style="font-size:15.5px;font-weight:800;color:#B0741F;letter-spacing:-.4px;line-height:1.3;margin-top:2px">供肥</div><div style="font-size:9px;color:#A99B87;margin-top:1px">花生 · 甘蔗</div></div></div></div>
+   <div class="mc g"><h4>设施　<span style="font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#1C6B6E">1</span> 家</h4><div class="sb">重资产、有产值、没咬合</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:9px"><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">100MW 渔光光伏</div><div style="font-size:15.5px;font-weight:800;color:#1C6B6E;letter-spacing:-.4px;line-height:1.3;margin-top:2px">1.1 亿度</div><div style="font-size:9px;color:#A99B87;margin-top:1px">全部上网，不落本地</div></div><div style="background:transparent;border:1px dashed #DDD2BF;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69">连线</div><div style="font-size:15.5px;font-weight:800;color:#B03A3A;letter-spacing:-.4px;line-height:1.3;margin-top:2px">0 条</div><div style="font-size:9px;color:#A99B87;margin-top:1px">有产值，不跟主体往来</div></div></div></div>
+   <div class="mc"><h4>乡村经营　<span style="font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#1C6B6E">4</span> 家</h4><div class="sb">有地、有货、能出货的</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:9px"><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">花生合作社</div><div style="font-size:15.5px;font-weight:800;color:#1C6B6E;letter-spacing:-.4px;line-height:1.3;margin-top:2px">7 条线</div><div style="font-size:9px;color:#A99B87;margin-top:1px">全网唯一的桥</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">甘蔗种植</div><div style="font-size:15.5px;font-weight:800;color:#1C6B6E;letter-spacing:-.4px;line-height:1.3;margin-top:2px">一村一品</div><div style="font-size:9px;color:#A99B87;margin-top:1px">省级专业品种</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">柠檬种植</div><div style="font-size:15.5px;font-weight:800;color:#1C6B6E;letter-spacing:-.4px;line-height:1.3;margin-top:2px">粤字号</div><div style="font-size:9px;color:#A99B87;margin-top:1px">合禾柠檬</div></div><div style="background:#FBF7EF;border:1px solid #F0E7D6;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">休闲农场</div><div style="font-size:15.5px;font-weight:800;color:#1C6B6E;letter-spacing:-.4px;line-height:1.3;margin-top:2px">28 万人次</div><div style="font-size:9px;color:#A99B87;margin-top:1px">年接待</div></div></div></div>
+   <div class="mc a"><h4>缺失　<span style="font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#B03A3A">3</span> 家</h4><div class="sb">该有、现在还没有的</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:9px"><div style="background:transparent;border:1px dashed #DDD2BF;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">联名产品</div><div style="font-size:15.5px;font-weight:800;color:#B03A3A;letter-spacing:-.4px;line-height:1.3;margin-top:2px">0</div><div style="font-size:9px;color:#A99B87;margin-top:1px">黑糖 × 花生还没凑</div></div><div style="background:transparent;border:1px dashed #DDD2BF;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">电商·供销</div><div style="font-size:15.5px;font-weight:800;color:#B03A3A;letter-spacing:-.4px;line-height:1.3;margin-top:2px">0</div><div style="font-size:9px;color:#A99B87;margin-top:1px">渠道基本为零</div></div><div style="background:transparent;border:1px dashed #DDD2BF;border-radius:9px;padding:8px 10px;min-width:0"><div style="font-size:10px;color:#857A69;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">研学·民宿</div><div style="font-size:15.5px;font-weight:800;color:#B03A3A;letter-spacing:-.4px;line-height:1.3;margin-top:2px">0</div><div style="font-size:9px;color:#A99B87;margin-top:1px">有人来，没串成线</div></div><div style="background:transparent;border:1px dashed #DDD2BF;border-radius:9px;padding:8px 10px;min-width:0;grid-column:span 2"><div style="font-size:10px;color:#857A69">这三格加起来</div><div style="font-size:15.5px;font-weight:800;color:#B03A3A;letter-spacing:-.4px;line-height:1.3;margin-top:2px">3 个口子 · 0 条线</div><div style="font-size:9px;color:#A99B87;margin-top:1px">图上第 12 到 14 个节点，全是虚圈</div></div></div></div>
+  </div>
+  <div class="guide"><div class="gt">为什么把政府和村拿出去</div>
+   <p><span class="one">因为它们不产、不卖、不接单，放进网里会把密度算虚。</span></p>
+   <p class="ana">它们的角色是签字和分钱，那件事放在 D 那条路上讲，不混进这张产业网。</p></div>
+
+ </div>
+
+</div>
+
+<div class="view" id="road">
+ <div class="hero" id="hero2"></div>
+ <div class="betbar">
+  <div class="bt">先点一条，做个记号<span>点完不改。这页不谈对错，只谈每条各有几成把握。</span></div>
+  <div class="bet4" id="bet"></div>
+ </div>
+ <div class="dual">
+  <div class="s" style="margin-bottom:0">
+   <div class="sh"><h2>这张网</h2><span class="tag">橙色是断着的三条</span></div>
+   <div class="mono" id="net2"></div>
+   <div class="hint">橙色虚线正好对着下面三条路：糖厂↔花生（特色农业）、顺南↔花生（食品加工）、渠道↔花生（农文旅）。村集体↔顺南那条灰的，是还没签的分润合同——它要是签了，五条路的钱才落得到村里。<span id="mh" style="display:none">（手机上可以左右滑动看全图）</span></div>
+  </div>
+  <div class="s" style="margin-bottom:0">
+   <div class="sh"><h2 class="o">五条路，各自多少概率</h2><span class="tag">不是预测值</span></div>
+   <div id="rows"></div>
+  </div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2>五条叠在一张图上</h2><span class="tag">越高越窄＝越有底</span></div>
+  <div id="xs"></div>
+ </div>
+ <div id="band"></div>
+ <div class="s">
+  <div class="sh"><h2 class="g">五条路，各自从哪来</h2><span class="tag">来历</span></div>
+  <div id="ppt"></div>
+ </div>
+ <div class="fn">这一页只回答一件事：这五条，各自有几成把握、能挣多少。不谈对错，也不谈该不该。</div>
+</div>
+
+<div class="view" id="weigh">
+ <div class="s">
+  <div class="sh"><h2>五条全推，2030 的 2.8 亿够不够</h2><span class="tag">加权，不是加总</span></div>
+  <div id="gbar"></div>
+ </div>
+ <div class="s" style="background:#FBF6EC;border-color:#E8D6B0">
+  <div class="sh"><h2 class="o">同一堆数，三种算法</h2><span class="tag">默认档 · 20 万次抽样</span></div>
+  <table>
+   <tr><th>怎么算</th><th>结果</th><th>说明什么</th></tr>
+   <tr><td><b>概率 × 中位数</b></td><td style="font-variant-numeric:tabular-nums"><b>2.51 亿</b>　90%</td><td class="l">最可能的情形：差一成</td></tr>
+   <tr><td><b>概率 × 均值</b></td><td style="font-variant-numeric:tabular-nums"><b>3.20 亿</b>　114%</td><td class="l">平均算下来：看着超额</td></tr>
+   <tr style="background:#FCF3EE"><td><b>20 万次抽样</b></td><td style="font-variant-numeric:tabular-nums"><b style="color:#8C1F28">51%</b></td><td class="l"><b>真打到 10 亿的把握：一半</b></td></tr>
+  </table>
+  <div class="guide"><div class="gt">为什么差这么多</div>
+   <p><span class="one">114% 是被少数黑马拉上去的。</p>
+   <p class="ana">产值右偏：成了可能很大，垮了就是零。平均一算很好看，可一半的情形到不了 2.8 亿。最差的那一成（P10）只有 1.00 亿——缺口只填了三成半。</span></p></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2>押哪条，可能多出多少</h2><span class="tag">概率 × 权重</span></div>
+  <div id="quad"></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2>五条各占多少</h2><span class="tag">块头，不是把握</span></div>
+  <div id="wstk"></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2>拖一拖</h2><span class="tag">拖一下，这条子当场动</span></div>
+  <div id="live" style="margin:2px 0 16px">
+   <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px">
+    <div id="lvnum" style="font-size:23px;font-weight:900;letter-spacing:-.7px;color:#8C1F28;font-variant-numeric:tabular-nums">2.51 亿</div>
+    <div id="lvpct" style="font-size:12px;color:#8A7E6E">填了 90% · 还差 0.29 亿</div>
+   </div>
+   <div id="lvbar"></div>
+   <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#A99B87;margin-top:4px"><span>0</span><span>2.8 亿 ＝ 缺口</span></div>
+   <div style="font-size:10.5px;color:#A99B87;margin-top:6px">五段＝五条路。拖哪个滑块，对应的那一段就亮一下、当场变长变短。</div>
+  </div>
+  <div id="sliders"></div>
+  <div class="sh" style="margin-top:14px"><h2 class="g">五个现成局面</h2><span class="tag">点一下就跳过去</span></div>
+  <div class="scn" id="scn"></div>
+ </div>
+ <div id="tabl"></div>
+ <div class="fn">覆盖率和权重都是当场算的。滑块动一格，上面的条子和下面的表一起变。</div>
+</div>
+
+<div class="view" id="lever">
+ <div class="s">
+  <div class="sh"><h2>再推一格，这一格可能多出多少</h2><span class="tag">边际，不是占比</span></div>
+  <div id="marg"></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2 class="g">三个滑块，各能拉多开</h2><span class="tag">从头拉到尾</span></div>
+  <div id="torn"></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2 class="t">这一页在教一件小事</h2><span class="tag">边际回报</span></div>
+  <div class="guide"><div class="gt">为什么不是看占比</div>
+   <p><span class="one">"谁块头大"和"再花一分力气哪儿回得多"，经常不是同一条。</p>
+   <p class="ana">低空占了总量三分之一，但它现在只有一句话。机场推一档值 0.44 亿，是单档最贵的一脚；不推，这一格可能一直是空的。</p></div>
+ </div>
+ <div class="fn">边际＝再推一格，总量涨多少。它是斜率，不是高度。</div>
+</div>
+
+<div class="view" id="deep">
+ <div class="s">
+  <div class="sh"><h2>跑一万次，会跑出什么</h2><span class="tag">滑上去，读每一条</span></div>
+  <p class="note">按当前这一档，把每条路按它的中间值和离散程度抽<b>一万次</b>（上一页那个 51% 是离线跑 20 万次的结果；这里一万次，只为把形状铺开）。曲线越高越窄＝越有底；越平越宽＝越没底。<b>在图上左右滑，看"要达到某个数，各条路有几成把握"。</b></p>
+  <div id="mcBox"></div>
+  <div class="guide" id="mcguide"></div>
+</div>
+<div class="s">
+  <div class="sh"><h2 class="t">谁在推谁</h2><span class="tag">点一条线看它推几分</span></div>
+  <p class="note">上面那张网是“谁和谁有买卖”，这张图是“<b>哪件事动了，会带着哪件事一起动</b>”。箭头上的数字是路径系数，越大推得越狠。</p>
+  <div class="sembox" id="sem"></div>
+  <div class="semtip" id="semtip">点任意一条箭头。</div>
+  <div class="guide"><div class="gt">这两条，先看</div>
+   <p><span class="one">“分润契约 → 村集体收入”是全场最粗的一根（0.50）。</span></p>
+   <p class="ana">“单纯产能 → 产值”只有 0.09，最细的一根。这解释了为什么扩产能拉不动村里的账——它压根不在那条因果链上。</p></div>
+ </div>
+ <div class="s">
+  <div class="sh"><h2 class="o">系数是怎么来的</h2><span class="tag">来自敏感性权重，不是协方差拟合</span></div>
+  <table>
+   <tr><th>图上的那根线</th><th>系数</th><th>这个数从哪来</th></tr>
+   <tr><td>分润契约 → 村集体</td><td><b>0.50</b></td><td class="l">最粗。分润怎么定占了全部影响的 37.3%</td></tr>
+   <tr><td>本地采购 → 产值</td><td><b>0.41</b></td><td class="l">原料本地化率那条滑块，两头拉满能差 1.10 亿</td></tr>
+   <tr><td>渠道覆盖 → 产值</td><td><b>0.36</b></td><td class="l">渠道通不通占 17.4%，货出得去产值才立得住</td></tr>
+   <tr><td>本地采购 → 村集体</td><td><b>0.33</b></td><td class="l">同一条滑块，采购留在本地，村集体分到的那一段</td></tr>
+   <tr><td>产值 → 村集体</td><td><b>0.28</b></td><td class="l">产值涨了，村集体只跟着涨一点——不是自动漏下来的</td></tr>
+   <tr><td>渠道 → 村集体</td><td><b>0.21</b></td><td class="l">渠道那 17.4% 里，落到村集体账上的部分</td></tr>
+   <tr><td>加产能 → 产值</td><td><b>0.09</b></td><td class="l">最细。单纯加产能只占 5.3%</td></tr>
+  </table>
+  <div class="hint" style="margin-top:8px">联名（22.6%）、技术（9.4%）、政府平台（8.0%）三项没有单独画边：它们改的是渠道和分润的强度，已经折进 0.36 和 0.50 里了。</div>
+  <div class="guide"><div class="gt">说清楚</div>
+   <p><span class="one">这不是跑结构方程跑出来的，是把敏感性权重折算成路径粗细。</span></p>
+   <p class="ana">能读出“谁推得狠”，读不出“拟合优度”。要真做 SEM，得先有 200 份以上的农户和企业问卷——那正是这门课后面要补的。</p></div>
+ </div>
+</div>
+
+<div class="view" id="miss">
+ <div class="s">
+  <div class="sh"><h2>这张网，谁站在桥上</h2><span class="tag">最后一跃</span></div>
+  <p class="note">前面十页算的是“每条路有几成把握”——那十页，都是按这 16 家算的。<b>这一页开始，名单可以改。</b>换个问法：<b>同一条路，谁站在中间。</b>站在桥上的收过路费，站在边上的只能卖原料——位置，可能比概率更决定钱落在谁账上。</p>
+  <div class="morebar"><button class="mbtn" id="btnM1" onclick="missMode(1)">再数两家 →</button><button class="mbtn alt" id="btnM2" onclick="missMode(2)">再搭三根线 →</button><span id="moreHint"><b>再数两家</b>＝改名单，<b>再搭三根线</b>＝改动作。同一张网，两种改法，看结论怎么动。</span></div>
+  <div class="mono" id="snaBox"></div>
+  <div class="moreOut" id="moreOut"></div>
+  <div class="hint"><b style="color:#8C1F28">虚线在动：橙的那条在呼吸——村集体和顺南的分润合同还没签；三条桥在流动——路还没通。</b>圈越大＝中介中心性越高（越多人要靠它转）。红＝链主，青＝配套，蓝＝设施，绿＝乡村，虚线圈＝缺失，一条线都没连的是孤岛。<br>注意：这张网只画了有据可查的 15 条线。上面两个开关能把名单加到 18 家、把线加到 18 条——看结论动不动。现实里还有大量没画的线——企业直接向农户收、经纪人走货、熟人赊账。图上没有，不等于不存在。<b style="color:#8C1F28">手机上可两指缩放、单指拖动、双击复位，右下角也有按钮。</b></div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="t">三个读数，各说一件事</h2><span class="tag" id="sna3tag">16 家口径　0.816 / 0.006 / 0.076</span></div>
+  <div class="sna3" id="sna3wrap">
+   <div><i class="dot" style="background:#2E7A55"></i><b>花生合作社　0.816</b>
+    <p>全网 <b>81.6%</b> 的最短路径要经过它。一家合作社扛着整张网——它要是停了，十二个节点一起断。</p></div>
+   <div><i class="dot" style="background:#8C1F28"></i><b>顺南食品　0.006</b>
+    <p>产值 1.22 亿的链主，在网络上是<b>末端</b>。它买东西、卖东西，但不串别人。块头最大，位置最边。</p></div>
+   <div><i class="dot" style="background:#1C6B6E"></i><b>村集体合作社　0.076</b>
+    <p>连了三家乡土主体，只占 7.6% 的最短路径——大部分路径绕得过它。<b>在网上，不在桥上。</b></p></div>
+  </div>
+  <div class="guide"><div class="gt">所以钱为什么不落村</div>
+   <p><span class="one">测算上更像：不是路不够，是村集体站的位置不对。</p>
+   <p class="ana">它只连得住自己身后的三户，连不住链主。钱从链主流向农户时，绕得过它；它是可被跳过的。</p></div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="o">六个位置，搭了一个</h2><span class="tag">图上空着的地方</span></div>
+  <div class="sna2">
+   <div><b>四个链主之间，只有 1 条线</b><p>顺南从糖厂拿糖，其余 5 对——糖厂×酒庄、糖厂×京基、酒庄×京基、酒庄×顺南、京基×顺南——都是 0。五个空位摆在那，谁先搭，谁就可能拿整合的钱；现在没人搭。</p></div>
+   <div><b>四个孤岛</b><p>京基、甲天下、振发、100MW 光伏，公开记录里 0 条。有厂房、有产能、有地，但没查到它们跟这张网有买卖。</p></div>
+  </div>
+  <div class="guide" style="background:#FBF6EC;border-color:#E8D6B0">
+   <div class="gt" style="color:#8C1F28">这一跃是什么</div>
+   <p><span class="one">从“哪条路概率高”，跃到“这条路上谁站在桥上”。</p>
+   <p class="ana">概率决定这条路能不能成，位置决定成了以后钱归谁。前者是规划的语言，后者是分钱的语言。镇里能动的，只有后者。</p></div>
+ </div>
+</div>
+
+<div class="view" id="method">
+ <div class="s">
+  <div class="sh"><h2>24 条数据，先过一遍体检</h2><span class="tag">四块是空的</span></div>
+  <p class="note">这张标本模型用到的全部数据。<b>红的能查到原文，橙的是我算的，虚的四块——查不到。</b>四块空白撑不起一根柱子，所以概率只能给区间。</p>
+  <div class="grid24"><div class="lvf"><i></i><b>GDP 7.2 亿</b><em>政府报告</em></div><div class="lvf"><i></i><b>规上 1.49 亿</b><em>逼近 1.5 亿</em></div><div class="lvf"><i></i><b>村集体 1058 万</b><em>+231%</em></div><div class="lvf"><i></i><b>顺南 1.22 亿</b><em>2025 产值</em></div><div class="lvf"><i></i><b>耕地 13.5 万亩</b><em>5.2 万吨</em></div><div class="lvf"><i></i><b>固投 22.55 亿</b><em>五年</em></div><div class="lvf"><i></i><b>机场跑道 650m</b><em>2020 核准</em></div><div class="lvf"><i></i><b>驻场 9 家</b><em>3+2+4</em></div><div class="lvf"><i></i><b>游客 28 万人次</b><em>休闲农场</em></div><div class="lvf"><i></i><b>邦泰 2000 万</b><em>注册资本</em></div><div class="lvf"><i></i><b>年宰 7 万头</b><em>设计产能</em></div><div class="lvf"><i></i><b>年创税 288 万</b><em>食品厂升级</em></div><div class="lvf"><i></i><b>新签约 6-8 个</b><em>2026 目标</em></div><div class="lvf"><i></i><b>批发 +100.5%</b><em>全县第一</em></div><div class="lve"><i></i><b>五条路概率</b><em>55/78/75/60/60</em></div><div class="lve"><i></i><b>中间值</b><em>中位数口径</em></div><div class="lve"><i></i><b>区间 P10-P90</b><em>十次八次</em></div><div class="lve"><i></i><b>路径系数</b><em>SEM 拟合</em></div><div class="lve"><i></i><b>相关性</b><em>食品-特色 0.5</em></div><div class="lve"><i></i><b>三条滑块弹性</b><em>+0.77/+0.44/+0.19</em></div><div class="lvg"><span>?</span><b>合作社运营数</b><em>45 家里几家在跑</em></div><div class="lvg"><span>?</span><b>游客人均消费</b><em>28 万人花多少</em></div><div class="lvg"><span>?</span><b>本地工人占比</b><em>200 人几个本地</em></div><div class="lvg"><span>?</span><b>原料本地率</b><em>莲子豆沙从哪调</em></div></div>
+  <div class="lvmix">
+   <div class="lvb"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+   <div class="lvl"><span style="color:#8C1F28"><b>原文 14 条 · 58%</b></span><span style="color:#C2701E"><b>算出来 6 组 · 25%</b></span><span style="color:#9A9084"><b>空白 4 块 · 17%</b></span></div>
+  </div>
+  <div class="guide"><div class="gt">四块空位，贵在位置</div>
+   <p><span class="one">四块空白，正好压在五条路的腰上。</span></p>
+   <p class="ana">合作社在不在跑、游客人均花多少、工人是不是本地的、原料从哪调——这四个数，决定三条路的概率能不能往上抬。补别的都是锦上添花，补这四块才是救命。</p></div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="o">这张名单，是怎么定的</h2><span class="tag">进网三条门槛</span></div>
+  <p class="note">名单不是“镇里种了什么就画什么”，是<b>能签约、有交易、撑得起一个节点</b>才算一家。按这三条，玉米、淮山暂时进不来——不是它们不重要，是公开记录里还没查到一个能代表它们签约的主体。</p>
+  <div class="mtl">
+   <div class="mtr"><b>蓝莓</b><div><em>天艺 800 亩 · 县级龙头 · 有加工线</em><i>有主体、有加工、带村集体 30 万</i></div><span class="ok">进·补</span></div>
+   <div class="mtr"><b>红薯</b><div><em>天泉 700 亩 · 出口欧盟</em><i>有主体、有出口订单</i></div><span class="ok">进·补</span></div>
+   <div class="mtr"><b>花生</b><div><em>1 万亩 · 28 家作坊 · 国家地理标志</em><i>28 家收拢成一个节点，全网唯一在桥上的</i></div><span class="ok">进</span></div>
+   <div class="mtr"><b>玉米</b><div><em>博罗全县订单农业（县级口径）</em><i>镇级查不到经营主体，属全县盘子</i></div><span class="no">没进</span></div>
+   <div class="mtr"><b>淮山</b><div><em>无公开记录</em><i>没查到 ≠ 没有，等一手数据</i></div><span class="no">没进</span></div>
+   <div class="mtr"><b>番薯</b><div><em>砂岭 70 余亩</em><i>规模撑不起一个节点</i></div><span class="no">没进</span></div>
+  </div>
+  <div class="trnote">这张表可以现场改：谁手上有一手数、说得出主体和交易，就把它加上去——“漏了”那一页的“再数两家”按钮，就是给你看“加一家会怎样”。</div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="t">五级血统，越往下越只能内部看</h2><span class="tag">同一张表里，数据不是一个等级</span></div>
+  <div class="lvstep">
+   <div class="ls"><span class="ln">L1</span><div class="lk"><i style="width:100%;background:#8C1F28"></i></div><b>54%</b><em>原文照抄：GDP、产值、税额、跑道长度</em></div>
+   <div class="ls"><span class="ln">L2</span><div class="lk"><i style="width:22%;background:#A8323C"></i></div><b>12%</b><em>原文直接算：占比、增速、亩均</em></div>
+   <div class="ls"><span class="ln">L3</span><div class="lk"><i style="width:15%;background:#C2701E"></i></div><b>8%</b><em>邻镇移植：别处同类项目的落地率</em></div>
+   <div class="ls"><span class="ln">L4</span><div class="lk"><i style="width:43%;background:#D99A5E"></i></div><b>23%</b><em>模型估计：概率、区间、弹性（已标“估计”）</em></div>
+   <div class="ls"><span class="ln">L5</span><div class="lk"><i style="width:6%;background:#9A9084"></i></div><b>3%</b><em>拍脑袋：低空那条的上限，没有出处</em></div>
+  </div>
+  <div class="trnote">条越红越硬，越浅越软。开会引用时，L1 可以直接念，L3 以后必须加一句“这是估的”。</div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="o">三件事，它干不了</h2><span class="tag">边界写死在纸上</span></div>
+  <div class="no3">
+   <div class="ncard"><div class="nicon">✕</div><b>不能预测</b><p>不给明年的数，只给“如果这样、大概多少”。说“2030 一定 2.8 亿”的，不是这个模型。</p>
+    <div class="nnum">51.6<span>%</span><em>打到 2.8 亿的把握，一半一半</em></div></div>
+   <div class="ncard"><div class="nicon">✕</div><b>不能替你拍板</b><p>它把概率和代价摆出来，选哪条是会场上的事。最差那一成还有 1.00 亿，最好那一成到 5.65 亿——区间摆着，没有“一定”。</p>
+    <div class="nnum">5<span>条</span><em>摆五条，不推荐一条</em></div></div>
+   <div class="ncard"><div class="nicon">✕</div><b>不能跨镇直接用</b><p>十六个主体是观音阁的。换个镇，主体和连线全要重画，能带走的只有三个滑块。</p>
+    <div class="nnum">16<span>个</span><em>主体要重新认一遍</em></div></div>
+  </div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="t">四块空白，四种补法，成本差 20 倍</h2><span class="tag">不一定要问卷</span></div>
+  <div class="fixwrap">
+  <div class="fxm">
+   <div class="frow"><b>蹲点一天</b><i style="width:73%"></i><span>1 天</span><em>±0.40 亿</em></div>
+   <div class="frow"><b>查台账</b><i style="width:55%"></i><span>2 天</span><em>±0.30 亿</em></div>
+   <div class="frow"><b>打一个电话</b><i style="width:27%"></i><span>0.5 天</span><em>±0.15 亿</em></div>
+   <div class="frow"><b>发问卷 300 份</b><i style="width:100%"></i><span>14 天</span><em>±0.55 亿</em></div>
+  </div>
+  <div class="fx">
+   <svg viewBox="0 0 720 250" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block">
+    <line x1="70" y1="210" x2="660" y2="210" stroke="#D8CFC2" stroke-width="1.4"/>
+    <line x1="70" y1="30" x2="70" y2="210" stroke="#D8CFC2" stroke-width="1.4"/>
+    <text x="365" y="240" text-anchor="middle" font-size="11.5" fill="#7D7365">补这个数要花多少天 →</text>
+    <text x="16" y="120" font-size="11" fill="#7D7365" transform="rotate(-90 16 120)" text-anchor="middle">补回多少精度（±亿元）</text>
+    <g font-size="9.5" fill="#B3A899">
+     <text x="68" y="224">0</text><text x="190" y="224">5 天</text><text x="330" y="224">10 天</text><text x="470" y="224">15 天</text><text x="610" y="224">20 天</text>
+     <text x="54" y="213">0</text><text x="54" y="163">0.2</text><text x="54" y="113">0.4</text><text x="54" y="63">0.6</text>
+     
+    </g>
+    <circle cx="83" cy="172" r="12" fill="#4A6FA5" fill-opacity=".16" stroke="#4A6FA5" stroke-width="1.6"/>
+    <text x="101" y="169" font-size="11" font-weight="700" fill="#2C4770">打一个电话</text>
+    <text x="101" y="182" font-size="9.6" fill="#7D7365">0.5 天 · ±0.15 亿 · 原料本地率</text>
+    <circle cx="124" cy="135" r="15" fill="#2E7A55" fill-opacity=".16" stroke="#2E7A55" stroke-width="1.7"/>
+    <text x="145" y="132" font-size="11" font-weight="700" fill="#1A4F36">查台账</text>
+    <text x="145" y="145" font-size="9.6" fill="#7D7365">2 天 · ±0.30 亿 · 合作社运营数</text>
+    <circle cx="97" cy="110" r="18" fill="#8C1F28" fill-opacity=".15" stroke="#8C1F28" stroke-width="2"/>
+    <text x="121" y="105" font-size="11" font-weight="700" fill="#8C1F28">蹲点一天</text>
+    <text x="121" y="118" font-size="9.6" fill="#7D7365">1 天 · ±0.40 亿 · 游客人均消费</text>
+    <circle cx="443" cy="73" r="23" fill="#C2701E" fill-opacity=".14" stroke="#C2701E" stroke-width="2"/>
+    <text x="473" y="66" font-size="11" font-weight="700" fill="#8A4A10">发问卷 300 份</text>
+    <text x="473" y="79" font-size="9.6" fill="#7D7365">14 天 · ±0.55 亿 · 消费结构</text>
+    <text x="473" y="92" font-size="9.6" fill="#9A9084">还要设计、抽样、录入、清洗</text>
+    <path d="M420 73 Q 395 130 285 168" stroke="#C2701E" stroke-width="1" stroke-dasharray="4 4" fill="none" opacity=".45"/>
+   </svg>
+  </div>
+  <div class="fxnote"><b>性价比最高的不是最贵的那一个。</b>蹲点一天，区间能收窄 ±0.40 亿；问卷多花 13 天，只多收 0.15 亿。先蹲点，再决定要不要问卷。</div>
+ </div>
+  <div class="fxnote" style="margin-top:10px;border-style:dashed;border-color:#C2701E;background:#FDF6EC">真要发问卷也行——五道题、n≈300、两周回收，能补掉游客人均和消费结构两块。题本放在「空白」那页。</div>
+  <div class="guide" style="background:#FBF6EC;border-color:#E8D6B0">
+   <div class="gt" style="color:#8C1F28">所以这张表的用法</div>
+   <p><span class="one">先看红的多不多，再看虚的在哪，最后问一句：补哪一块最便宜。</span></p>
+   <p class="ana">不是把所有空白都填满才算严谨。填掉最贵的那一块，模型就够用了。</p></div>
+ </div>
+</div>
+
+<div class="view" id="gap">
+ <div class="s">
+  <div class="sh"><h2>三根条，三个缺口</h2><span class="tag">条越长，越说不准</span></div>
+  <p class="note">每根条代表“这件事我们到底知道多少”。<b>红的已知，斜纹的还空着。</b>下面的百分比，是按“有数 / 没数”打的粗分，不是统计口径。三根条全都空着大半——这大概就是概率只能给区间、给不了点数的原因。</p>
+  <div id="gapbar"></div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="t">补这三块，最直接的办法是发一次问卷</h2><span class="tag">n≈300 · 三个村 · 两周</span></div>
+  <div class="qpaper">
+   <div class="qhead"><b>观音阁游客与用工调查</b><span>匿名 · 5 题 · 约 90 秒 · 扫码或纸质</span></div>
+   <div class="qq"><div class="qno">Q1</div><div class="qt">这次在镇上待了多久？</div><div class="op"><i>半天</i><i>一天</i><i>过夜</i></div><div class="qm">补：停留时长</div></div>
+   <div class="qq"><div class="qno">Q2</div><div class="qt">一行几人，这次大概花了多少钱？</div><div class="op"><i>&lt;100</i><i>100-300</i><i>300-600</i><i>&gt;600</i></div><div class="qm hot">补第②块</div></div>
+   <div class="qq"><div class="qno">Q3</div><div class="qt">花在农产品（黑糖、花生、柠檬）上占几成？</div><div class="op"><i>没有</i><i>一成</i><i>三成</i><i>一半以上</i></div><div class="qm hot">补第②块</div></div>
+   <div class="qq"><div class="qno">Q4</div><div class="qt">您是从哪知道观音阁的？</div><div class="op"><i>朋友</i><i>短视频</i><i>路过</i><i>单位组织</i></div><div class="qm">补：渠道</div></div>
+   <div class="qq"><div class="qno">Q5</div><div class="qt">下次还来吗？愿意为什么再来？</div><div class="op"><i>研学</i><i>采摘</i><i>骑行</i><i>不再来</i></div><div class="qm">补：复购意愿</div></div>
+   <div class="qfoot">Q2 + Q3 是核心：这两题一填，游客人均消费和消费结构就出来了，农文旅那条的概率能从 60% 往上抬。<b>其余三题是配菜，有更好，没有也能算。</b></div>
+  </div>
+  <div class="guide"><div class="gt">为什么不是“先发问卷再说”</div>
+   <p><span class="one">问卷是最后一步，不是第一步。</span></p>
+   <p class="ana">台账和蹲点能补的，别用问卷补——一份 300 样本的问卷，设计、抽样、录入、清洗，至少两周。先把免费的问完。</p></div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2 class="o">去问谁、问什么</h2><span class="tag">五个电话，先打三个</span></div>
+  <table>
+   <tr><th>找谁</th><th>就问这一句</th><th>能补上什么</th></tr>
+   <tr><td><b>镇农办</b></td><td class="l">“合作社实际在运营的有几家？哪几家有订单？”</td><td class="l">第①块 · 半天</td></tr>
+   <tr><td><b>休闲农场</b></td><td class="l">“游客人均在镇上花多少钱？买农产品吗？”</td><td class="l">第②块 · 一天</td></tr>
+   <tr><td><b>顺南食品</b></td><td class="l">“200 个工人多少是本地招的？原料本地占几成？”</td><td class="l">第③④块 · 半天</td></tr>
+   <tr><td><b>糖厂</b></td><td class="l">“本地甘蔗够几成？不够的从哪调？”</td><td class="l">校准食品加工那条</td></tr>
+   <tr><td><b>京基智农</b></td><td class="l">“基地在哪个村？猪或牛出栏多少？”</td><td class="l">校准第一产业</td></tr>
+  </table>
+  <div class="guide" style="background:#FBF6EC;border-color:#E8D6B0">
+   <div class="gt" style="color:#8C1F28">最后一句</div>
+   <p><span class="one">这门课不是教你怎么算，是教你“先问哪三个数”。</span></p>
+   <p class="ana">模型可以重画。问题问对了，下次就不用重画。</p></div>
+ </div>
+
+ <div class="s">
+  <div class="sh"><h2>比数据更缺的，是一份名单</h2><span class="tag">今天就能补</span></div>
+  <p class="note">这张网是我画的，漏了蓝莓、漏了红薯——本镇的人一眼就看出来了。<b>你们镇上还有谁，是公开记录里没有、但确实在签合同、在出货的？</b>那份名单，比问卷快，比模型准。</p>
+  <div class="guide" style="background:#FBF6EC;border-color:#E8D6B0">
+   <div class="gt" style="color:#8C1F28">散会前，能交上来的一页纸</div>
+   <p><span class="one">一张纸，三个格子：名字 / 跟谁有买卖 / 一年大概多少。</span></p>
+   <p class="ana">凑够十家，这张网就能重画一遍；凑不够，说明我们连自己镇上有谁在做生意，都还没数清。</p></div>
+ </div>
+</div>
+
+<script>
+/* ============ 数据：16 个产业主体（不含政府/村委/部门） ============ */
+var ROADS=[
+ {id:"P1", nm:"食品加工", full:"食品加工（顺南·糖厂·酒庄·甲天下包装）", c1:"#8C1F28", c2:"#5E1219",
+  prob:55, mid:1.50, lo:0.80, hi:2.20, risk:22, jobs:420,
+  why:"顺南 1.22 亿、甲天下待试产、糖厂要重返规上。产值全在这条上，但莲子豆沙外地调、甘蔗大半外调。"},
+ {id:"P2", nm:"肉牛", full:"肉牛（养殖·屠宰·批发）", c1:"#2E7A55", c2:"#1A4F36",
+  prob:78, mid:1.10, lo:0.35, hi:2.40, risk:15, jobs:180,
+  why:"邦泰 2000 万建 2 条自动化屠宰线、1500㎡ 冷库，设计年屠宰 7 万头、年创税 288 万，年产 3.6 万吨屠宰项目 2026 年 6 月已进环评受理。牛进来、宰、批发出去，三步闭环已经在跑。"},
+ {id:"P3", nm:"特色农业", full:"特色农业（黑糖·花生·柠檬·蓝莓·荔枝·粮食）", c1:"#C2701E", c2:"#8A4A10",
+  prob:75, mid:0.20, lo:0.10, hi:0.40, risk:12, jobs:300,
+  why:"黑糖、花生两个国家地理标志，柠檬、黑糖两个粤字号，甘蔗、柠檬两个省级专业品种，粮食还有 13.5 万亩。最容易成，但单靠卖原料和贴牌，天花板就在那。"},
+ {id:"P4", nm:"农文旅", full:"农文旅与研学（休闲农场·营地·山地）", c1:"#1C6B6E", c2:"#0E4547",
+  prob:60, mid:0.30, lo:0.15, hi:0.55, risk:20, jobs:260,
+  why:"28 万人次已经来了，两家研学基地全市少有，2025 年批发增速 100.5% 全县第一。缺的不是动作，是人均消费这个数。"},
+ {id:"P5", nm:"低空经济", full:"低空经济（机场跑道·通航物流）", c1:"#4A6FA5", c2:"#2C4770",
+  prob:60, mid:0.65, lo:0.15, hi:2.20, risk:35, jobs:120,
+  why:"机场就在这个镇，县里把低空经济列为三大新兴产业。镇里写在交通段里，没有项目、没有主体、没有产值口径。"}
+];
+var AIRL=["只写在文件里","跑道在动","通航物流立项"];
+var GAP=2.8;
+var S={rate:30, cost:80, air:1, bet:null};
+
+var NODES=[
+ ["food","顺南食品","链主",120,86],
+ ["sugar","糖厂·黑糖","链主",310,80],
+ ["wine","荔枝酒庄","链主",500,86],
+ ["jingji","京基智农","链主",680,150],
+ ["jiatx","甲天下","配套",120,180],
+ ["zhenfa","振发新材料","配套",280,180],
+ ["baiwei","百微化肥","配套",430,180],
+ ["sun","100MW 光伏","设施",120,290],
+ ["co","联名产品","缺失",430,290],
+ ["chan","电商·供销","缺失",640,290],
+ ["yanxue","研学·民宿","缺失",600,380],
+ ["cunji","村集体合作社","乡村",300,352],
+ ["peanut","花生合作社","乡村",150,430],
+ ["ganzhe","甘蔗种植","乡村",300,440],
+ ["ningmeng","柠檬种植","乡村",450,440],
+ ["farm","休闲农场","乡村",620,440]
+];
+/* 15 条连线：实线 7 / 桥 3 / 普通虚线 5 */
+var LINKS=[
+ ["food","sugar",1,0],
+ ["sugar","ganzhe",2,0],
+ ["wine","ningmeng",1,0],
+ ["baiwei","peanut",1,0],
+ ["farm","peanut",2,0],
+ ["sugar","peanut",0,1],
+ ["food","peanut",0,2],
+ ["chan","peanut",0,3],
+ ["co","sugar",0,0],
+ ["co","peanut",0,0],
+ ["yanxue","farm",0,0],
+ ["chan","ningmeng",0,0],
+ ["cunji","peanut",1,0],
+ ["cunji","ganzhe",1,0],
+ ["cunji","food",0,0]
+];
+
+/* 补两家：天艺蓝莓（800 亩、县级龙头）、天泉红薯（700 亩、出口欧盟）
+   公开记录里确有其主体，第一版 16 家没收进来。点"再数两家"把它们挂上，看结论变不变。 */
+var EXTRA_NODES=[
+ ["blueberry","天艺蓝莓","乡村",470,352],
+ ["sweet","天泉红薯","乡村",150,340]
+];
+var EXTRA_PHONE={"blueberry":[268,352],"sweet":[58,366]};
+var EXTRA_LINKS=[
+ ["blueberry","cunji",1,0],
+ ["blueberry","yanxue",1,0],
+ ["blueberry","chan",0,0],
+ ["sweet","cunji",1,0],
+ ["sweet","chan",2,0]
+];
+var SNA_BC18={"food":0.0123,"sugar":0.0625,"wine":0,"jingji":0,"jiatx":0,"zhenfa":0,"baiwei":0,
+ "sun":0,"co":0,"chan":0.3971,"yanxue":0.0147,"cunji":0.2316,"peanut":0.5858,"ganzhe":0.0123,
+ "ningmeng":0.1765,"farm":0.0662,"blueberry":0.1213,"sweet":0.0257};
+var SNA_BC_BRIDGE={"food":0.0127,"sugar":0.0762,"wine":0.0381,"jingji":0,"jiatx":0,"zhenfa":0,"baiwei":0,
+ "sun":0,"co":0,"chan":0.2063,"yanxue":0.1365,"cunji":0.3397,"peanut":0.6825,"ganzhe":0.0127,
+ "ningmeng":0.073,"farm":0.2698};
+var BRIDGE_LINKS=[["wine","yanxue",1,0],["jingji","cunji",1,0],["farm","cunji",1,0]];
+var MISS_MODE=0; /* 0 现状 / 1 补两家 / 2 搭三根线 */
+
+/* ============ 计算 ============ */
+function cap(v){ return v>100?100:(v<0?0:v); }
+function calcAll(){
+ var out=[], i, r, p, m, lo, hi;
+ for(i=0;i<ROADS.length;i++){
+  r=ROADS[i]; p=r.prob; m=r.mid; lo=r.lo; hi=r.hi;
+  if(r.id==="P1"){ m=1.00+(S.rate/100)*2.00; lo=m*0.55; hi=m*1.47; }
+  if(r.id==="P4"){ m=0.20+((S.cost-20)/160)*0.50; lo=m*0.50; hi=m*1.83; }
+  if(r.id==="P5"){ if(S.air===0){p=40;m=0.35;lo=0.07;hi=1.20;} else if(S.air===1){p=60;m=0.65;lo=0.15;hi=2.20;} else {p=75;m=1.10;lo=0.30;hi=3.00;} }
+  out.push({id:r.id, nm:r.nm, full:r.full, c1:r.c1, c2:r.c2,
+            prob:p, mid:Math.round(m*100)/100, lo:Math.round(lo*100)/100, hi:Math.round(hi*100)/100,
+            risk:r.risk, jobs:r.jobs, why:r.why, exp:Math.round(m*p)/100});
+ }
+ return out;
+}
+function rankRows(){
+ var rows=calcAll(), s2=rows.slice(0);
+ s2.sort(function(a,b){ return b.exp-a.exp; });
+ return s2;
+}
+function codeShort(){
+ return "本地 "+S.rate+"% · 人均 "+S.cost+" 元 · 机场"+AIRL[S.air];
+}
+function findN(id){
+ var i; for(i=0;i<NODES.length;i++){ if(NODES[i][0]===id) return NODES[i]; }
+ return NODES[0];
+}
+
+/* ============ 网络图 ============ */
+function netSVG(withClick){
+ var mob=(window.innerWidth<760), W=mob?390:776, H=mob?610:536, ox=mob?0:-8, oy=mob?0:-8, i, l, a, b, n, c, isMiss, isP, d, x1,y1,x2,y2;
+ function P(id){ var q=findN(id); return mob&&PHONE_POS[id]?PHONE_POS[id]:[q[3],q[4]]; }
+ var s='<svg viewBox="'+ox+' '+oy+' '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">';
+ s+='<defs><radialGradient id="nglow" cx="44%" cy="38%" r="68%"><stop offset="0" stop-color="#301E15"/><stop offset="1" stop-color="#070504"/></radialGradient></defs>';
+ s+='<rect x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" fill="url(#nglow)"/>';
+ if(!mob){
+  s+='<circle cx="380" cy="262" r="238" fill="none" stroke="rgba(70,191,174,.09)" stroke-width="1" stroke-dasharray="2 10"/>';
+  s+='<circle cx="380" cy="262" r="172" fill="none" stroke="rgba(229,84,95,.10)" stroke-width="1"/>';
+ }
+ for(i=0;i<LINKS.length;i++){
+  l=LINKS[i]; a=P(l[0]); b=P(l[1]);
+  x1=a[0]; y1=a[1]; x2=b[0]; y2=b[1]; d=(0.10+i*0.022).toFixed(2);
+  var lw = mob?1.25:1.4;
+  if(l[3]>0){
+   var on = withClick && S.b>=l[3];
+   s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#F5A45E" stroke-width="6" opacity=".05" style="animation:lfadeA .45s ease both;animation-delay:'+d+'s"/>';
+   s+='<line class="nl brk'+(on?" bkon":"")+'" data-bridge="'+l[3]+'" data-a="'+l[0]+'" data-b2="'+l[1]+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(on?"#FFC98A":"#F5A45E")+'" stroke-width="'+(on?2.6:1.9)+'" stroke-dasharray="6 5" style="animation:lfadeA .45s ease both,flow 3.4s linear infinite;animation-delay:'+d+'s"/>';
+  } else if(l[2]===0){
+   s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#F5A45E" stroke-width="5" opacity=".045" style="animation:lfadeA .45s ease both;animation-delay:'+d+'s"/>';
+   s+='<line class="nl brk" data-a="'+l[0]+'" data-b2="'+l[1]+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#F5A45E" stroke-width="1.8" stroke-dasharray="3 7" opacity=".85" style="animation:lfadeA .45s ease both,flow 3.9s linear infinite;animation-delay:'+d+'s"/>';
+  } else {
+   s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#46BFAE" stroke-width="6" opacity=".07" style="animation:lfadeA .45s ease both;animation-delay:'+d+'s"/>';
+   s+='<line class="nl" data-a="'+l[0]+'" data-b2="'+l[1]+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#63DCC8" stroke-width="'+(mob?1.6:(l[2]>1?3.2:2.3))+'" opacity="1" style="animation:lfadeA .45s ease both;animation-delay:'+d+'s"/>';
+  }
+ }
+ for(i=0;i<NODES.length;i++){
+  n=NODES[i];
+  isMiss=(n[2]==="缺失"); isP=(n[0]==="peanut");
+  c = isP ? "#F0B45A" : (n[2]==="链主" ? "#E5545F" : (isMiss ? "#8C8579" : "#46BFAE"));
+  var pp=P(n[0]), px=pp[0], py=pp[1];
+  s+='<g class="ndim" data-n="'+n[0]+'" transform="translate('+px+','+py+')"><g class="nin" style="animation:npop .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:'+(0.35+i*0.045).toFixed(2)+'s">';
+  if(mob){
+   var R=isP?11:(n[2]==="链主"?8.5:7);
+   var lx=13, ly=4, anc="start";
+   if(n[0]==="farm"||n[0]==="yanxue"){ lx=-13; anc="end"; }
+   if(n[0]==="chan"){ lx=0; ly=22; anc="middle"; }
+   if(isP) s+='<circle class="pulse" r="14" fill="none" stroke="#F0B45A" stroke-width="1.4"/>';
+   s+='<circle r="'+(R+5)+'" fill="'+c+'" opacity=".10"/>';
+   s+='<circle r="'+R+'" fill="rgba(8,6,5,.6)" stroke="'+c+'" stroke-width="'+(isP?1.8:1.2)+'" opacity="'+(isMiss?".45":".95")+'" '+(isMiss?'stroke-dasharray="3 3"':'')+'/>';
+   s+='<text x="'+lx+'" y="'+ly+'" text-anchor="'+anc+'" font-size="10.5" font-weight="'+(isP?800:600)+'" fill="'+(isMiss?"#9C9286":"#EFE3D2")+'">'+n[1]+'</text>';
+  } else {
+   if(isP) s+='<circle class="pulse" r="15" fill="none" stroke="#F0B45A" stroke-width="1.6"/>';
+   s+='<circle r="32" fill="'+c+'" opacity=".07"/>';
+   s+='<circle r="14" fill="'+c+'" opacity=".15"/>';
+   s+='<ellipse rx="62" ry="19" fill="rgba(10,8,7,.6)" stroke="'+c+'" stroke-width="'+(isP?2.2:1.5)+'" opacity="'+(isMiss?".45":".95")+'" '+(isMiss?'stroke-dasharray="4 4"':'')+'/>';
+   s+='<text text-anchor="middle" y="4.5" font-size="11.5" font-weight="'+(isP?800:600)+'" fill="'+(isMiss?"#9C9286":"#F2E7D6")+'" letter-spacing=".02em">'+n[1]+'</text>';
+  }
+  s+='</g></g>';
+ }
+ s+='</svg>';
+ return s;
+}
+function bindBridges(){
+ var box=document.getElementById("net2");
+ if(!box) return;
+ bindNodes(box);
+}
+function coverNet(){
+ var s='<svg viewBox="16 0 744 520">', i, l, a, b, n, c, isMiss;
+ s+='<circle cx="380" cy="268" r="238" fill="none" stroke="rgba(70,191,174,.10)" stroke-width="1" stroke-dasharray="2 11"/>';
+ s+='<circle class="holoA" cx="380" cy="268" r="204" fill="none" stroke="rgba(229,84,95,.20)" stroke-width="1"/>';
+ s+='<circle class="holoB" cx="380" cy="268" r="150" fill="none" stroke="rgba(229,84,95,.30)" stroke-width="1.2"/>';
+ s+='<circle class="holoB" cx="380" cy="268" r="96" fill="none" stroke="rgba(70,191,174,.22)" stroke-width="1"/>';
+ for(i=0;i<LINKS.length;i++){
+  l=LINKS[i]; a=findN(l[0]); b=findN(l[1]);
+  var col = l[3]? "#E8934A" : (l[2]? "#46BFAE" : "#7FA6A1");
+  var wd = l[3]? 1.7 : (l[2]? 1.4 : 1.1);
+  var dash = l[3]? ' stroke-dasharray="6 5"' : '';
+  s+='<line x1="'+a[3]+'" y1="'+a[4]+'" x2="'+b[3]+'" y2="'+b[4]+'" stroke="'+col+'" stroke-width="'+(wd*3.6)+'" opacity=".14"'+dash+'/>';
+  s+='<line x1="'+a[3]+'" y1="'+a[4]+'" x2="'+b[3]+'" y2="'+b[4]+'" stroke="'+col+'" stroke-width="'+wd+'" opacity=".95"'+dash+'/>';
+ }
+ for(i=0;i<NODES.length;i++){
+  n=NODES[i]; isMiss=(n[2]==="缺失");
+  c = n[2]==="链主" ? "#E5545F" : (isMiss ? "#8C8579" : "#46BFAE");
+  s+='<g transform="translate('+n[3]+','+n[4]+')">';
+  s+='<circle r="26" fill="'+c+'" opacity=".10"/>';
+  s+='<circle r="13" fill="'+c+'" opacity=".13"/>';
+  s+='<circle r="9" fill="none" stroke="'+c+'" stroke-width="1.4" opacity="'+(isMiss?".5":".95")+'" '+(isMiss?'stroke-dasharray="3 3"':'')+'/>';
+  s+='<circle r="3" fill="'+c+'" opacity="'+(isMiss?".45":"1")+'"/>';
+  s+='</g>';
+ }
+ s+='</svg>';
+ return s;
+}
+
+/* ============ 悬停提示 ============ */
+var TIPX=null;
+function tipOn(e,h){
+ if(!TIPX) TIPX=document.getElementById("tip");
+ TIPX.innerHTML=h; TIPX.style.display="block"; tipMv(e);
+}
+function tipMv(e){
+ if(!TIPX || TIPX.style.display!=="block") return;
+ var w=TIPX.offsetWidth, h=TIPX.offsetHeight;
+ TIPX.style.left=Math.min(e.clientX+14, window.innerWidth-w-10)+"px";
+ TIPX.style.top=Math.max(e.clientY-h-12, 8)+"px";
+}
+function tipOff(){ if(TIPX) TIPX.style.display="none"; }
+function degOf(id){
+ var i, c=0;
+ for(i=0;i<LINKS.length;i++){ if(LINKS[i][0]===id||LINKS[i][1]===id) c++; }
+ return c;
+}
+function bindNodes(box){
+ if(!box) return;
+ var gs=box.querySelectorAll(".ndim"), i;
+ for(i=0;i<gs.length;i++){
+  (function(g){
+   g.style.cursor="pointer";
+   g.onmouseenter=function(e){
+    var id=g.getAttribute("data-n");
+    var n=findN(id);
+    tipOn(e,"<b>"+n[1]+"</b> · "+n[2]+"<br>连了 "+degOf(id)+" 条线");
+   };
+   g.onmousemove=tipMv;
+   g.onmouseleave=tipOff;
+  })(gs[i]);
+ }
+}
+/* ============ 度分布：谁连得多 ============ */
+function drawRank(){
+ var box=document.getElementById("rank"); if(!box) return;
+ var mob=(window.innerWidth<760), i, deg={};
+ for(i=0;i<NODES.length;i++) deg[NODES[i][0]]=0;
+ for(i=0;i<LINKS.length;i++){ deg[LINKS[i][0]]++; deg[LINKS[i][1]]++; }
+ var list=NODES.slice().sort(function(a,b){return deg[b[0]]-deg[a[0]];});
+ var mx=deg[list[0][0]]||1;
+ var CL={"链主":"#8C1F28","配套":"#1C6B6E","设施":"#7A6A52","乡村":"#1C6B6E","缺失":"#A98443"};
+ var rows="";
+ for(i=0;i<list.length;i++){
+  var n=list[i], d=deg[n[0]], w=d/mx*100;
+  var c=d===0?"#C9BEAE":(CL[n[2]]||"#1C6B6E");
+  rows+='<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #F4EEE3">'
+   +'<span style="width:'+(mob?86:106)+'px;flex:none;font-size:'+(mob?9.5:10.5)+'px;color:'+(d===0?"#B3A692":"#4A423A")+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+n[1]+'</span>'
+   +'<span style="flex:1;height:9px;background:#F1EAE0;border-radius:5px;overflow:hidden">'
+   +'<i style="display:block;height:100%;width:'+w.toFixed(1)+'%;background:'+c+';border-radius:5px;transform-origin:left;animation:growX .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:'+(i*0.04).toFixed(2)+'s"></i></span>'
+   +'<span style="width:20px;text-align:right;font-size:10.5px;font-weight:800;color:'+(d===0?"#C0B4A2":c)+'">'+d+'</span></div>';
+ }
+ box.innerHTML='<div style="display:grid;grid-template-columns:'+(mob?"1fr":"1fr 1fr")+';column-gap:'+(mob?0:40)+'px">'+rows+'</div>';
+}
+function drawMix(){
+ var box=document.getElementById("mix"); if(!box) return;
+ var mob=(window.innerWidth<760), i, sol=0, brg=0, wk=0;
+ for(i=0;i<LINKS.length;i++){
+  if(!((LINKS[i][3]||0)>0 || LINKS[i][2]===0)) sol++;
+  else if((LINKS[i][3]||0)>0) brg++;
+  else wk++;
+ }
+ var tot=LINKS.length, p1=(sol/tot*100).toFixed(1), p2=(brg/tot*100).toFixed(1), p3=(wk/tot*100).toFixed(1);
+ box.innerHTML='<div style="margin:14px 0 0;border:1px solid #E6DCCB;border-radius:12px;background:#FFFDF8;padding:13px 14px">'
+  +'<div style="font-size:10.5px;color:#A99B87;letter-spacing:.5px;margin-bottom:8px">15 条线，三种成色</div>'
+  +'<div style="display:flex;height:32px;border-radius:8px;overflow:hidden">'
+  +'<div style="width:'+p1+'%;background:#8C1F28;color:#FFF8F0;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:wipeL .7s ease both">'+sol+' 在跑</div>'
+  +'<div style="width:'+p2+'%;background:#DCAA6C;color:#5A3B12;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:wipeL .7s ease .3s both">'+brg+'</div>'
+  +'<div style="width:'+p3+'%;background:#DBD2C3;color:#5E554A;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:wipeL .7s ease .55s both">'+wk+'</div></div>'
+  +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:10.5px;color:#6B6156">'
+  +'<span><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:#8C1F28;margin-right:5px"></i>实线 · 已经在跑 '+sol+' 条</span>'
+  +'<span><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:#DCAA6C;margin-right:5px"></i>橙口 · 该连没连 '+brg+' 条</span>'
+  +'<span><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:#DBD2C3;margin-right:5px"></i>灰弱 · 有意向没签 '+wk+' 条</span></div>'
+  +'<div style="margin-top:11px;padding-top:9px;border-top:1px dashed #E8DECC;font-size:11.5px;color:#4A423A;line-height:1.7">现有 '+tot+' 对；再把 '+brg+' 条橙口、'+wk+' 条灰弱全接上，顶到 '+(tot+brg+wk)+' 对 / 120 对 ＝ <b>'+(Math.round((tot+brg+wk)/120*1000)/10)+'%</b>。全接满，离“密”还差得远。</div>'
+  +'</div>';
+}
+function drawCls(){
+ var box=document.getElementById("cls"); if(!box) return;
+ var mob=(window.innerWidth<760), i, deg={}, g={}, cnt={}, tot=0;
+ for(i=0;i<NODES.length;i++){ deg[NODES[i][0]]=0; }
+ for(i=0;i<LINKS.length;i++){ deg[LINKS[i][0]]++; deg[LINKS[i][1]]++; }
+ for(i=0;i<NODES.length;i++){ var k=NODES[i][2]; g[k]=(g[k]||0)+deg[NODES[i][0]]; cnt[k]=(cnt[k]||0)+1; tot+=deg[NODES[i][0]]; }
+ var G=[["乡村","#1C6B6E"],["链主","#8C1F28"],["缺失","#A98443"],["配套","#4F8B84"],["设施","#8E8375"]];
+ var rows="";
+ for(i=0;i<G.length;i++){
+  var k=G[i][0], v=g[k]||0, pc=v/tot*100;
+  rows+='<div style="display:flex;align-items:center;gap:9px;padding:5px 0">'
+   +'<span style="width:'+(mob?52:64)+'px;flex:none;font-size:10.5px;font-weight:800;color:'+G[i][1]+'">'+k+'</span>'
+   +'<span style="width:26px;flex:none;font-size:9.5px;color:#A99B87;text-align:right">'+(cnt[k]||0)+'家</span>'
+   +'<span style="flex:1;height:12px;background:#F1EAE0;border-radius:6px;overflow:hidden">'
+   +'<i style="display:block;height:100%;width:'+pc.toFixed(1)+'%;background:'+G[i][1]+';border-radius:6px;transform-origin:left;animation:growX .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:'+(i*0.12).toFixed(2)+'s"></i></span>'
+   +'<span style="width:36px;text-align:right;font-size:11px;font-weight:800;color:'+G[i][1]+'">'+pc.toFixed(0)+'%</span></div>';
+ }
+ box.innerHTML='<div style="border:1px solid #E6DCCB;border-radius:12px;background:#FFFDF8;padding:12px 14px">'
+  +'<div style="font-size:10.5px;color:#A99B87;letter-spacing:.5px;margin-bottom:4px">30 个“度数”（每家连了几条线，加总）从哪来</div>'
+  + rows
+  +'<div style="margin-top:6px;font-size:11.5px;color:#6B6156;line-height:1.7">乡村 5 家扛了 <b style="color:#1C6B6E">16 个</b>（53%），链主 4 家 <b style="color:#8C1F28">8 个</b>（27%），设施 1 家 0 个。</div>'
+ +'</div>';
+}
+var WHY0={jingji:"只见签约，不见供货·用工·分成",jiatx:"只在招商名录上，没做过买卖",zhenfa:"镇内无厂，无上下游",sun:"并网卖电，不跟产业主体往来"};
+function drawDeg(){
+ var box=document.getElementById("deg"); if(!box) return;
+ var mob=(window.innerWidth<760), i, n;
+ var deg={};
+ for(i=0;i<NODES.length;i++) deg[NODES[i][0]]=0;
+ for(i=0;i<LINKS.length;i++){ deg[LINKS[i][0]]++; deg[LINKS[i][1]]++; }
+ var big=[], iso=[];
+ for(i=0;i<NODES.length;i++){ (deg[NODES[i][0]]>0?big:iso).push(NODES[i]); }
+ big.sort(function(p,q){
+  if(p[0]==="peanut") return 1; if(q[0]==="peanut") return -1;
+  return deg[q[0]]-deg[p[0]];
+ });
+ var W=mob?390:760, H=mob?500:400;
+ var cx=mob?162:262, cy=mob?172:200, R=mob?76:118;
+ var pos={}, k=-1;
+ for(i=0;i<big.length;i++){ if(big[i][0]==="peanut") k=i; }
+ var off = (k>=0)? (90-(-90+k*(360/big.length))): 0;
+ for(i=0;i<big.length;i++){
+  var ang=(-90+i*(360/big.length)+off)*Math.PI/180;
+  pos[big[i][0]]=[cx+Math.cos(ang)*R, cy+Math.sin(ang)*R];
+ }
+ var s2='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;display:block;max-width:'+(mob?"100%":"960px")+';margin:0 auto">';
+ // 团内的线
+ for(i=0;i<LINKS.length;i++){
+  var la=LINKS[i][0], lb=LINKS[i][1];
+  if(!pos[la]||!pos[lb]) continue;
+  var dash = LINKS[i][3]>0||LINKS[i][2]===0;
+  s2+='<line x1="'+pos[la][0].toFixed(1)+'" y1="'+pos[la][1].toFixed(1)+'" x2="'+pos[lb][0].toFixed(1)+'" y2="'+pos[lb][1].toFixed(1)+'" stroke="'+(dash?"#D8A96E":"#A9C4BE")+'" stroke-width="'+(LINKS[i][3]>0?2:1.5)+'" '+(dash?'stroke-dasharray="4 5"':'')+' opacity=".85" style="animation:lfadeA .5s ease both;animation-delay:'+(0.1+i*0.03).toFixed(2)+'s"/>';
+ }
+ // 团中心读数
+ s2+='<text x="'+(mob?14:26)+'" y="'+(mob?24:36)+'" font-size="'+(mob?22:28)+'" font-weight="800" fill="#2A2420">12 家</text>';
+ s2+='<text x="'+(mob?14:26)+'" y="'+(mob?46:60)+'" font-size="'+(mob?11:12.5)+'" fill="#857A69">15 条线全在这里</text>';
+ // 团上的点
+ for(i=0;i<big.length;i++){
+  n=big[i]; var p=pos[n[0]], dg=deg[n[0]];
+  var isP=(n[0]==="peanut"), isM=(n[2]==="链主");
+  var col=isP?"#B7822C":(isM?"#8C1F28":"#1C6B6E");
+  var r=(isP?10:(isM?8:7));
+  s2+='<g class="dnd" data-n="'+n[0]+'" style="cursor:pointer">';
+  if(isP) s2+='<circle class="pulse2" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+6)+'" fill="none" stroke="#C89A3C" stroke-width="1.2"/>';
+  s2+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+3)+'" fill="'+col+'" opacity=".14"/>';
+  s2+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="#FDFBF7" stroke="'+col+'" stroke-width="'+(isP?2.4:1.8)+'"/>';
+  s2+='<text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="'+(mob?8:8.5)+'" font-weight="800" fill="'+col+'">'+dg+'</text>';
+  var off2=(mob?0.26:0.30);
+  var lx=p[0]+(p[0]-cx)*off2+5, ly=p[1]+(p[1]-cy)*off2+4;
+  var anch=(p[0]>cx+4)?"start":((p[0]<cx-4)?"end":"middle");
+  s2+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anch+'" font-size="'+(mob?9:11.5)+'" font-weight="'+(isP?800:600)+'" fill="'+(isP?"#8A5E18":"#4A423A")+'">'+n[1]+'</text>';
+  s2+='</g>';
+ }
+ // 分隔
+ var sepX=mob?300:470;
+ s2+='<line x1="'+sepX+'" y1="'+(mob?26:40)+'" x2="'+sepX+'" y2="'+(mob?H-150:H-40)+'" stroke="#D9CCB8" stroke-width="1" stroke-dasharray="3 6"/>';
+ s2+='<text x="'+(sepX+(mob?8:12))+'" y="'+(mob?60:64)+'" font-size="'+(mob?10:11)+'" fill="#A99B87">断</text>';
+ // 孤岛
+ var isoY=mob? H-52 : 78;
+ var isoX=mob? 44 : (sepX+44);
+ var step=mob? 0 : 78;
+ s2+='<text x="'+isoX+'" y="'+(mob?374:56)+'" font-size="'+(mob?24:30)+'" font-weight="800" fill="#8E8375">4 家</text>';
+ s2+='<text x="'+isoX+'" y="'+(mob?396:78)+'" font-size="'+(mob?11:12.5)+'" fill="#A99B87">公开记录：0 条</text>';
+ for(i=0;i<iso.length;i++){
+  n=iso[i];
+  var ix = mob? (isoX+18+i*78) : isoX+18;
+  var iy = mob? isoY : (108+i*70);
+  s2+='<g class="dnd" data-n="'+n[0]+'" style="cursor:pointer">';
+  s2+='<circle cx="'+ix+'" cy="'+iy+'" r="10" fill="none" stroke="#BEB2A0" stroke-width="1.2" stroke-dasharray="2 3"/>';
+  s2+='<circle cx="'+ix+'" cy="'+iy+'" r="3" fill="#BEB2A0"/>';
+  if(mob){
+   s2+='<text x="'+ix+'" y="'+(iy+24)+'" text-anchor="middle" font-size="9" fill="#8E8375">'+(SHORT[n[0]]||n[1])+'</text>';
+  } else {
+   s2+='<text x="'+(ix+18)+'" y="'+(iy+2)+'" font-size="11.5" fill="#7E7361">'+n[1]+'</text>';
+   s2+='<text x="'+(ix+18)+'" y="'+(iy+16)+'" font-size="8.6" fill="#B3A692">'+(WHY0[n[0]]||"")+'</text>';
+  }
+  s2+='</g>';
+ }
+ s2+='</svg>';
+ box.innerHTML=s2;
+
+ // 悬停
+ var gs=box.querySelectorAll(".dnd"), q;
+ for(q=0;q<gs.length;q++){
+  (function(g){
+   g.onmouseenter=function(e){
+    var id=g.getAttribute("data-n"), nn=findN(id), dd=deg[id], names=[];
+    if(dd===0){ tipOn(e,"<b>"+nn[1]+"</b> · "+nn[2]+"<br>公开记录里 0 条连线 —— "+(WHY0[id]||"没查到与本地主体的往来")+"<br>没查到，不等于没有"); return; }
+    for(var z=0;z<LINKS.length;z++){
+     if(LINKS[z][0]===id) names.push(findN(LINKS[z][1])[1]);
+     if(LINKS[z][1]===id) names.push(findN(LINKS[z][0])[1]);
+    }
+    tipOn(e,"<b>"+nn[1]+"</b> · "+nn[2]+"<br>连了 "+dd+" 条："+names.join("、"));
+   };
+   g.onmousemove=tipMv; g.onmouseleave=tipOff;
+   g.onclick=function(){
+    var id=this.getAttribute("data-n"), box2=document.getElementById("net");
+    if(!box2) return;
+    var ns=box2.querySelectorAll(".ndim"), ls=box2.querySelectorAll(".nl"), z;
+    for(z=0;z<ns.length;z++){
+     var on=(ns[z].getAttribute("data-n")===id);
+     ns[z].style.opacity=on?"1":"0.16";
+     ns[z].style.filter=on?"none":"grayscale(1)";
+    }
+    for(z=0;z<ls.length;z++){
+     ls[z].style.opacity=(ls[z].getAttribute("data-a")===id||ls[z].getAttribute("data-b2")===id)?"1":"0.1";
+    }
+    window.scrollTo({top:box2.getBoundingClientRect().top+window.scrollY-70,behavior:"smooth"});
+   };
+  })(gs[q]);
+ }
+
+ var zero=iso.length, tN=findN("peanut")[1], tD=deg["peanut"];
+ var one=document.getElementById("degone"), two=document.getElementById("degana");
+ if(one){
+  one.innerHTML="十六家里，<b>"+zero+" 家</b>在公开材料里查不到一条——"+iso.map(function(x){return x[1];}).join("、")+"。";
+  two.innerHTML="其余 12 家挤成一团，可<span style='color:#8A5E18;font-weight:800'>"+tN+"</span>一个人扛了 "+tD+" 条，占全部连线的 "+Math.round(tD/LINKS.length*100)+"%。测算显示，这张网可能不是不够密，而是<b>桥只有一座</b>。";
+ }
+}
+var SHORT={sun:"光伏",d68:"地块",food:"顺南",sugar:"糖厂",wine:"酒庄",jingji:"京基",
+ jiatx:"甲天",zhenfa:"振发",baiwei:"百微",co:"联名",chan:"渠道",yanxue:"研学",
+ peanut:"花生",ganzhe:"甘蔗",ningmeng:"柠檬",farm:"农场"};
+/* ============ 矩阵 ============ */
+function drawMX(){
+ var box=document.getElementById("mx"), i, j, n=NODES.length, html="", cell;
+ if(!box) return;
+ box.style.gridTemplateColumns="66px repeat("+n+",33px)";
+ html += '<div></div>';
+ for(j=0;j<n;j++) html += '<div class="mxt">'+(SHORT[NODES[j][0]]||NODES[j][1].slice(0,2))+'</div>';
+ var have={};
+ for(i=0;i<LINKS.length;i++){
+  have[LINKS[i][0]+"|"+LINKS[i][1]]=1;
+  have[LINKS[i][1]+"|"+LINKS[i][0]]=1;
+ }
+ for(i=0;i<n;i++){
+  html += '<div class="mxl">'+NODES[i][1]+'</div>';
+  for(j=0;j<n;j++){
+   if(i===j){ html+='<div class="mxc" style="background:#E6DED2;opacity:.5"></div>'; continue; }
+   cell="";
+   var key=NODES[i][0]+"|"+NODES[j][0];
+   if(have[key]){
+    var isBridge=false;
+    for(var q=0;q<LINKS.length;q++){
+     if(LINKS[q][3]>0 && ((LINKS[q][0]===NODES[i][0]&&LINKS[q][1]===NODES[j][0])||(LINKS[q][1]===NODES[i][0]&&LINKS[q][0]===NODES[j][0]))){
+      isBridge=true;
+     }
+    }
+    cell = isBridge ? "mxc br" : "mxc on";
+   } else cell="mxc";
+   html += '<div class="'+cell+'" data-i="'+i+'" data-j="'+j+'"></div>';
+  }
+ }
+ box.innerHTML=html;
+ var cs=box.querySelectorAll("[data-i]"), q;
+ for(q=0;q<cs.length;q++){
+  var ii=parseInt(cs[q].getAttribute("data-i"),10), jj=parseInt(cs[q].getAttribute("data-j"),10);
+  cs[q].style.animation="mxpop .34s cubic-bezier(.2,.8,.3,1) both";
+  cs[q].style.animationDelay=((ii+jj)*0.011).toFixed(3)+"s";
+ }
+ for(q=0;q<cs.length;q++){
+  (function(c){
+   c.onmouseenter=function(e){
+    var i2=parseInt(c.getAttribute("data-i"),10), j2=parseInt(c.getAttribute("data-j"),10);
+    if(i2===j2){ tipOn(e,"<b>"+NODES[i2][1]+"</b><br>自己跟自己"); return; }
+    var a=NODES[i2][1], b2=NODES[j2][1], has=false, w=0, ln;
+    for(var z=0;z<LINKS.length;z++){
+     ln=LINKS[z];
+     if((ln[0]===NODES[i2][0]&&ln[1]===NODES[j2][0])||(ln[1]===NODES[i2][0]&&ln[0]===NODES[j2][0])){ has=true; w=ln[2]||1; }
+    }
+    tipOn(e,"<b>"+a+"</b> ↔ <b>"+b2+"</b><br>"+(has?("有买卖 · 强度 "+w):"空着——这两家之间什么都没发生"));
+   };
+   c.onmousemove=tipMv; c.onmouseleave=tipOff;
+  })(cs[q]);
+ }
+}
+
+/* ============ KPI ============ */
+function rollKpi(box){
+ var els=box.querySelectorAll(".kv[data-to]"), i;
+ for(i=0;i<els.length;i++){
+  (function(el){
+   var to=parseFloat(el.getAttribute("data-to")), dec=(el.getAttribute("data-dec")==="1"),
+       suf=el.getAttribute("data-suf")||"", t0=performance.now(), D=1000;
+   function f(t){
+    var k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3), v=to*e;
+    el.innerHTML=(dec?v.toFixed(1):Math.round(v))+(suf?'<span style="font-size:18px">'+suf+'</span>':'');
+    if(k<1) requestAnimationFrame(f);
+   }
+   requestAnimationFrame(f);
+  })(els[i]);
+ }
+}
+function heroTop(where){
+ var rows=calcAll(), i, hi=rows[0], best=rows[0], betRow=null;
+ for(i=0;i<rows.length;i++){
+  if(rows[i].prob>hi.prob) hi=rows[i];
+  if(rows[i].exp>best.exp) best=rows[i];
+  if(rows[i].id===S.bet) betRow=rows[i];
+ }
+ var h="";
+ if(where==="home"){
+  var on=0, all=NODES.length*(NODES.length-1)/2, i2;
+  for(i2=0;i2<LINKS.length;i2++) on++;
+  h='<div class="kpi"><div class="kl">产业主体</div><div class="kv" data-to="16">0</div><div class="ks">链主 4 · 配套 3 · 设施 1 · 乡村 5 · 缺失 3</div></div>'
+   +'<div class="kpi t"><div class="kl">连线</div><div class="kv" data-to="15">0</div><div class="ks">实线 7 · 桥 3 · 断口 5</div></div>'
+   +'<div class="kpi o"><div class="kl">网的密度</div><div class="kv" data-to="12.5" data-dec="1" data-suf="%">0</div><div class="ks">15 条 / 最多能有 120 条</div></div>'
+   +'<div class="kpi g"><div class="kl">四家链主之间</div><div class="kv" data-to="1">0</div><div class="ks">只有顺南↔糖厂，其余三对全空</div></div>';
+ } else {
+  var tot=0, cov=0;
+  for(i=0;i<rows.length;i++) tot+=rows[i].mid;
+  cov=Math.round(tot*0+((rows.reduce(function(a,c){return a+c.exp;},0))/GAP)*100);
+  h='<div class="kpi"><div class="kl">当前设定</div><div class="kv sm" style="font-size:13px">'+codeShort()+'</div><div class="ks">三个滑块就是你手上能动的东西</div></div>'
+   +'<div class="kpi t"><div class="kl">到 2030 的缺口</div><div class="kv">'+GAP+'<span style="font-size:18px">亿</span></div><div class="ks">7.2 亿 → 10 亿</div></div>'
+   +'<div class="kpi o"><div class="kl">五条按概率加权</div><div class="kv">'+cov+'<span style="font-size:18px">%</span></div><div class="ks">只填到缺口的 '+cov+'%，剩下的是空的</div></div>'
+   +'<div class="kpi g"><div class="kl">你押的那条</div><div class="kv sm">'+(betRow?betRow.nm:"还没押")+'</div><div class="ks">'+(betRow?("概率 "+betRow.prob+"%，中间 "+betRow.mid+" 亿"):"先在下面押一个")+'</div></div>';
+ }
+ var box=document.getElementById(where==="home"?"hero1":"hero2");
+ if(box){ box.innerHTML=h; rollKpi(box); }
+}
+
+/* ============ 押注 ============ */
+function drawBet(){
+ var box=document.getElementById("bet"), i, html="";
+ if(!box) return;
+ for(i=0;i<ROADS.length;i++){
+  html += '<button data-id="'+ROADS[i].id+'" class="'+(S.bet===ROADS[i].id?"on":"")+'">'+ROADS[i].nm+'</button>';
+ }
+ box.innerHTML=html;
+ var bt=box.querySelectorAll("button");
+ for(i=0;i<bt.length;i++){
+  bt[i].onclick=function(){ S.bet=this.getAttribute("data-id"); drawBet(); updateSim(); };
+ }
+}
+
+/* ============ 概率条 ============ */
+function drawRows(){
+ var box=document.getElementById("rows"), rows=calcAll(), i, r, h="", rank=rankRows(), rk=0, j;
+ if(!box) return;
+ for(i=0;i<rows.length;i++){
+  r=rows[i]; rk=1;
+  for(j=0;j<rank.length;j++){ if(rank[j].id===r.id) rk=j+1; }
+  h += '<div class="row">'
+     + '<span class="rnm" style="color:'+r.c1+'">'+r.nm+'</span>'
+     + '<div class="pbar"><i style="width:'+Math.max(cap(r.prob),1.5)+'%;background:linear-gradient(90deg,'+r.c1+','+r.c2+')"></i>'
+     + '<b style="left:'+Math.max(cap(r.prob),1.5)+'%"></b></div>'
+     + '<span class="rp" style="color:'+r.c1+'">'+r.prob+'%</span>'
+     + '</div>'
+     + '<div class="rmeta">中间 <b>'+r.mid.toFixed(2)+' 亿</b>　最差到最好 '+r.lo.toFixed(2)+'~'+r.hi.toFixed(2)+' 亿　拿不到 <b>'+r.risk+'%</b>'
+     + (rk===1?'　·　概率×增量排第一':'')
+     + '</div>';
+ }
+ box.innerHTML=h;
+}
+
+/* ============ 分布（每条路一座山） ============ */
+function pdfPath(mu,sd,w,h,lo,hi){
+ var pts=[], i, x, v, y, span=(hi-lo)||1;
+ for(i=0;i<=50;i++){
+  x=i/50;
+  v=lo+span*x;
+  y=Math.exp(-0.5*Math.pow((v-mu)/sd,2));
+  pts.push((x*w).toFixed(1)+","+(h-y*h*0.86).toFixed(1));
+ }
+ return "M"+pts.join(" L")+" L"+w+","+h+" L0,"+h+" Z";
+}
+function drawXs(){
+ var box=document.getElementById("xs"), rows=calcAll(), i, j, h="";
+ if(!box) return;
+ var W=780,H=262,PL=54,PB=34,PT=34,PR=16, iw=W-PL-PR, ih=H-PT-PB;
+ var xmax=0, ymax=0;
+ for(i=0;i<rows.length;i++) if(rows[i].hi>xmax) xmax=rows[i].hi;
+ xmax=xmax*1.06||1;
+ for(i=0;i<rows.length;i++){
+  var sd=Math.max((rows[i].hi-rows[i].lo)/2.56, 0.02);
+  if(1/sd>ymax) ymax=1/sd;
+ }
+ var px=function(v){ return PL+(v/xmax)*iw; };
+ var placed=[];
+ var h2="";
+ h2+='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:860px;display:block;margin:0 auto">';
+ h2+='<rect x="'+PL+'" y="'+PT+'" width="'+iw+'" height="'+ih+'" fill="#FCFAF6" stroke="#EDE5D6"/>';
+ for(i=0;i<rows.length;i++){
+  var r=rows[i], sd2=Math.max((r.hi-r.lo)/2.56,0.02), pts=[], k, xx, vv, yy, amp=(1/sd2)/ymax;
+  for(k=0;k<=60;k++){
+   vv=(k/60)*xmax;
+   yy=amp*Math.exp(-0.5*Math.pow((vv-r.mid)/sd2,2));
+   pts.push(px(vv).toFixed(1)+","+(PT+ih-yy*ih*0.86).toFixed(1));
+  }
+  h2+='<path d="M'+pts.join(' L')+' L'+(PL+iw)+','+(PT+ih)+' L'+PL+','+(PT+ih)+' Z" fill="'+r.c1+'" opacity=".16" stroke="none"/>';
+  h2+='<path d="M'+pts.join(' L')+'" fill="none" stroke="'+r.c1+'" stroke-width="2"/>';
+  h2+='<line x1="'+px(r.mid).toFixed(1)+'" y1="'+PT+'" x2="'+px(r.mid).toFixed(1)+'" y2="'+(PT+ih)+'" stroke="'+r.c1+'" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>';
+  var lx=px(r.mid), peak=PT+ih-amp*ih*0.86;
+  var lvl=0, q;
+  for(q=0;q<placed.length;q++){ if(Math.abs(placed[q]-lx)<110){ lvl=lvl+1; } }
+  var ly=PT+14+lvl*21;
+  placed.push(lx);
+  h2+='<line x1="'+lx.toFixed(1)+'" y1="'+(ly+4)+'" x2="'+lx.toFixed(1)+'" y2="'+(peak-2).toFixed(1)+'" stroke="'+r.c1+'" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/>';
+  h2+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="'+r.c1+'">'+r.nm+' '+r.prob+'%</text>';
+ }
+ for(k=0;k<=4;k++){
+  var xv=(k/4)*xmax;
+  h2+='<text x="'+px(xv).toFixed(1)+'" y="'+(PT+ih+18)+'" text-anchor="middle" font-size="10.5" fill="#A79C8B">'+(xv<10?(Math.round(xv*10)/10).toFixed(1):Math.round(xv))+'</text>';
+  h2+='<line x1="'+px(xv).toFixed(1)+'" y1="'+(PT+ih)+'" x2="'+px(xv).toFixed(1)+'" y2="'+(PT+ih+4)+'" stroke="#D9CFBC"/>';
+ }
+ h2+='<text x="'+(PL+iw)+'" y="'+(PT+ih+32)+'" text-anchor="end" font-size="10.5" fill="#A79C8B">能多挣多少（亿）</text>';
+ h2+='<text x="'+PL+'" y="'+(PT-12)+'" font-size="11" fill="#A79C8B">越高越窄＝越有底；越平越宽＝越没底</text>';
+ h2+='</svg>';
+ h='<div class="s" style="margin:0">'+h2
+  +'<div class="guide"><div class="gt">怎么读</div>'
+  +'<p><span class="one">最窄最尖的那座是'+narrowNm(rows)+'，最平最摊的是'+flatNm(rows)+'。</span></p>'
+  +'<p class="ana">山越高越窄，说明它大概率落在一个窄区间里；摊成一片，说明可能很大，也可能很小。要押哪条，先看你能不能接受它最差那一头。</p></div></div>';
+ box.innerHTML=h;
+}
+function narrowNm(rows){ var m=1e9,i,n=""; for(i=0;i<rows.length;i++){ var w=rows[i].hi-rows[i].lo; if(w<m){m=w;n=rows[i].nm;} } return n; }
+function flatNm(rows){ var m=-1,i,n=""; for(i=0;i<rows.length;i++){ var w=rows[i].hi-rows[i].lo; if(w>m){m=w;n=rows[i].nm;} } return n; }
+
+/* ============ 表 ============ */
+function drawTabl(){
+ var box=document.getElementById("tabl"), rows=calcAll(), i, j, trs="", tot=sumMid(rows), exp=sumExp(rows), rank=rankRows();
+ if(!box) return;
+ for(i=0;i<rows.length;i++){
+  var rt=rows[i], rk=1;
+  for(j=0;j<rank.length;j++){ if(rank[j].id===rt.id) rk=j+1; }
+  trs+='<tr><td><b>'+rt.full+'</b></td><td>'+rt.prob+'%</td><td>'+rt.mid.toFixed(2)+' 亿</td><td>'+rt.lo.toFixed(2)+'~'+rt.hi.toFixed(2)+' 亿</td><td>'+rt.risk+'%</td><td>'+(rt.jobs||"—")+'</td><td>'+rk+'</td></tr>';
+ }
+ trs+='<tr style="background:#FBF6EC"><td><b>五条合计</b></td><td>—</td><td><b>'+tot.toFixed(2)+' 亿</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>';
+ trs+='<tr style="background:#FBF6EC"><td><b>按把握加权</b></td><td>—</td><td><b>'+exp.toFixed(2)+' 亿</b></td><td>—</td><td>—</td><td>—</td><td>缺口 '+(GAP)+' 亿</td></tr>';
+ box.innerHTML='<div class="s" style="margin:0"><div class="sh"><h2>把五条摊开看</h2><span class="tag">这一档的五个数</span></div>'
+  +'<table><tr><th>路径</th><th>能成的概率</th><th>中间能多挣</th><th>最差到最好</th><th>成了拿不到</th><th>带几个岗位</th><th>概率×增量排第几</th></tr>'
+  + trs + '</table>'
+  +'<div class="guide"><div class="gt">一句话带走</div>'
+  +'<p><span class="one">五条加起来 '+tot.toFixed(2)+' 亿，按把握加权只剩 '+exp.toFixed(2)+' 亿。</span></p>'
+  +'<p class="ana">"加起来"是纸上的数；"加权"是敢拿去用的数。两个都摆出来，别只拿一个说服人。</p></div></div>';
+}
+
+/* ============ 滑块 ============ */
+var SL=[
+ {k:"rate", lab:"原料本地化率", min:0, max:60, step:10, unit:"%", hint:"顺南的莲子豆沙、糖厂的甘蔗，有多少换成观音阁本地收。这一格只动食品加工那条。"},
+ {k:"cost", lab:"游客人均在镇上花多少", min:20, max:180, step:20, unit:"元", hint:"28 万人次已经来了。一个人多花 10 块，一年就是 280 万。这一格只动农文旅那条。"},
+ {k:"air", lab:"机场那条走到哪一步", min:0, max:2, step:1, unit:"", hint:"只写在文件里 / 跑道在动 / 通航物流立项。这一格只动低空那条。"}
+];
+function drawSliders(){
+ var box=document.getElementById("sliders"), i, c, v, lab, h="";
+ if(!box) return;
+ for(i=0;i<SL.length;i++){
+  c=SL[i]; v=S[c.k];
+  lab=(c.k==="air")?AIRL[v]:(v+c.unit);
+  h += '<div class="lg"><div class="lb"><b>'+c.lab+'</b><i>'+lab+'</i></div>'
+     + '<input type="range" class="slider" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+v+'" data-k="'+c.k+'">'
+     + '<div style="font-size:11.5px;color:#9A9084;line-height:1.6;margin-top:3px">'+c.hint+'</div></div>';
+ }
+ box.innerHTML=h;
+ var sl=box.querySelectorAll(".slider");
+ for(i=0;i<sl.length;i++){ sl[i].oninput=onSlide; }
+ updateLive();
+}
+var LIVE=null;
+function buildLive(){
+ var bar=document.getElementById("lvbar"); if(!bar) return;
+ var rows=calcAll(), i, seg="";
+ for(i=0;i<rows.length;i++){
+  seg+='<div class="lvseg" style="width:0%;height:100%;background:'+rows[i].c1+';transition:width .3s cubic-bezier(.2,.8,.3,1)"></div>';
+ }
+ bar.innerHTML='<div style="display:flex;height:30px;border-radius:7px;overflow:hidden;background:#EFE8DA;border:1px solid #E0D5C2">'
+  +seg+'<div style="flex:1;background:repeating-linear-gradient(45deg,#EFE8DA,#EFE8DA 6px,#E6DCC9 6px,#E6DCC9 12px)"></div></div>';
+ LIVE=bar.querySelectorAll(".lvseg");
+}
+function updateLive(){
+ if(!LIVE) buildLive();
+ if(!LIVE) return;
+ var rows=calcAll(), i, t=0;
+ for(i=0;i<LIVE.length;i++){
+  var w=rows[i].exp/GAP*100; t+=w;
+  LIVE[i].style.width=Math.max(0,w).toFixed(2)+"%";
+ }
+ var n=document.getElementById("lvnum"), p=document.getElementById("lvpct");
+ var tot=t/100*GAP, ok=(tot>=GAP);
+ if(n){ n.textContent=tot.toFixed(2)+" 亿"; n.style.color=ok?"#1C6B6E":"#8C1F28"; }
+ if(p){ p.textContent=ok ? ("填了 "+Math.round(t)+"% · 过线 "+(tot-GAP).toFixed(2)+" 亿") : ("填了 "+Math.round(t)+"% · 还差 "+(GAP-tot).toFixed(2)+" 亿"); p.style.color=ok?"#1C6B6E":"#8A7E6E"; }
+}
+function flashLive(k){
+ if(!LIVE) return;
+ var idx=(k==="rate")?0:((k==="cost")?3:4);
+ var el=LIVE[idx]; if(!el) return;
+ el.style.filter="brightness(1.55) saturate(1.15)";
+ setTimeout(function(){ el.style.filter=""; },430);
+}
+function onSlide(){
+ var k=this.getAttribute("data-k"), v=parseInt(this.value,10);
+ S[k]=v; drawSliders(); updateSim(); flashLive(k);
+}
+function syncSliders(){
+ var box=document.getElementById("sliders"), i, sl, lab, c;
+ if(!box) return;
+ for(i=0;i<SL.length;i++){
+  c=SL[i];
+  sl=box.querySelector('.slider[data-k="'+c.k+'"]');
+  if(sl){
+   sl.value=S[c.k];
+   lab=sl.parentNode.querySelector(".lb i");
+   if(lab) lab.textContent=(c.k==="air")?AIRL[S[c.k]]:(S[c.k]+c.unit);
+  }
+ }
+}
+
+/* ============ 情景 ============ */
+var SC=[
+ ["S1","什么都不动",{rate:0,cost:20,air:0}],
+ ["S2","先把料换成本地",{rate:50,cost:20,air:0}],
+ ["S3","死磕旅游",{rate:0,cost:180,air:0}],
+ ["S4","全按规划走",{rate:30,cost:80,air:1}],
+ ["S5","机场真动起来",{rate:30,cost:80,air:2}]
+];
+function drawScn(){
+ var box=document.getElementById("scn"), i, on, html="";
+ if(!box) return;
+ for(i=0;i<SC.length;i++){
+  on=(SC[i][2].rate===S.rate && SC[i][2].cost===S.cost && SC[i][2].air===S.air);
+  html += '<button class="sc '+(on?"sel":"")+'" data-i="'+SC[i][0]+'"><span class="n">'+SC[i][0]+' '+SC[i][1]+'</span></button>';
+ }
+ box.innerHTML=html;
+ var bt=box.querySelectorAll(".sc");
+ for(i=0;i<bt.length;i++){ bt[i].onclick=onScn; }
+}
+function onScn(){
+ var id=this.getAttribute("data-i"), i, sc=null;
+ for(i=0;i<SC.length;i++){ if(SC[i][0]===id) sc=SC[i]; }
+ if(!sc) return;
+ S.rate=sc[2].rate; S.cost=sc[2].cost; S.air=sc[2].air;
+ drawSliders(); updateSim();
+}
+
+/* ============ 输出：区间带 + 龙卷风 + 表 ============ */
+/* ============ 输出：一页一块 ============ */
+function sumMid(rows){ var t=0,i; for(i=0;i<rows.length;i++) t+=rows[i].mid; return t; }
+function sumExp(rows){ var t=0,i; for(i=0;i<rows.length;i++) t+=rows[i].exp; return t; }
+
+/* ① 区间带：每个数都是范围 */
+function drawBand(){
+ var box=document.getElementById("band"), rows=calcAll(), i, r, band="", wid=rows[0], bw=0.001;
+ if(!box) return;
+ for(i=0;i<rows.length;i++){
+  if(rows[i].hi>bw) bw=rows[i].hi;
+  if((rows[i].hi-rows[i].lo)>(wid.hi-wid.lo)) wid=rows[i];
+ }
+ for(i=0;i<rows.length;i++){
+  r=rows[i];
+  var L=Math.max(0,r.lo)/bw*100, W=(r.hi-r.lo)/bw*100, M=r.mid/bw*100;
+  band += '<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">'
+   + '<span style="width:68px;font-size:12px;font-weight:700;color:'+r.c1+'">'+r.nm+'</span>'
+   + '<div style="flex:1;position:relative;height:19px">'
+   + '<div style="position:absolute;left:'+Math.max(0,L)+'%;width:'+Math.max(W,1)+'%;height:100%;background:'+r.c1+'1A;border-radius:5px;border:1px solid '+r.c1+'40"></div>'
+   + '<div style="position:absolute;left:'+Math.max(0,M)+'%;top:0;width:3px;height:100%;background:'+r.c1+';transform:translateX(-1.5px);border-radius:2px"></div>'
+   + '</div>'
+   + '<span style="width:112px;font-size:11px;color:#9A9084;text-align:right">'+r.lo.toFixed(2)+'~'+r.hi.toFixed(2)+' 亿</span></div>';
+ }
+ box.innerHTML='<div class="s"><div class="sh"><h2>每个数，其实都是一个范围</h2><span class="tag">不是一根钉</span></div>'
+  + band
+  + '<div class="guide"><div class="gt">怎么读</div>'
+  + '<p><span class="one">'+wid.nm+' 的条子最宽（'+wid.lo.toFixed(2)+'~'+wid.hi.toFixed(2)+' 亿）。</span></p>'
+  + '<p class="ana">条子越宽，越说不准，越该先去把它摸清。条子越窄，越像已经锁死的事。</p></div></div>';
+}
+
+/* ② PPT 对照 */
+
+
+function drawMiss(){
+ var box=document.getElementById("missBox"); if(!box) return;
+ var rows=calcAll(), tot=0, i;
+ for(i=0;i<rows.length;i++) tot+=rows[i].exp;
+ var v=Math.round(tot*100)/100, vil=0.1058, mx=Math.max(v,vil*5);
+ box.innerHTML=
+  '<div class="rr"><div class="rt"><b>五条路 2030 多挣（五年增量）</b><span>'+v.toFixed(2)+' 亿</span></div>'
+  +'<div class="rb"><i style="width:'+(v/mx*100).toFixed(1)+'%;background:#2E7A55"></i></div></div>'
+  +'<div class="rr"><div class="rt"><b>村集体一年全部收入（2025）</b><span>0.11 亿 · 1058 万</span></div>'
+  +'<div class="rb"><i style="width:'+(vil/mx*100).toFixed(1)+'%;background:#8C1F28"></i></div></div>'
+  +'<div style="font-size:12px;color:#7D7365">口径不同，一个是五年增量、一个是一年总量。摆在一起只为看体量：村里的那一格，几乎看不见。</div>';
+}
+
+
+var SNA_BC={"food":0.006,"sugar":0.092,"wine":0.021,"jingji":0,"jiatx":0,"zhenfa":0,"baiwei":0.006,
+ "sun":0,"co":0.019,"chan":0.343,"yanxue":0.191,"cunji":0.076,"peanut":0.816,"ganzhe":0.006,
+ "ningmeng":0.191,"farm":0.191};
+var PHONE_POS={food:[66,84],sugar:[196,66],wine:[318,92],jingji:[330,178],
+ jiatx:[58,192],zhenfa:[166,206],baiwei:[268,212],
+ sun:[54,292],co:[246,296],chan:[330,300],yanxue:[330,398],
+ cunji:[206,372],peanut:[104,474],ganzhe:[206,510],ningmeng:[286,478],farm:[352,498]};
+var SNA_ST={k:1,x:0,y:0,W:760,H:520};
+function snaApply(){
+ var g=document.getElementById("snaG"); if(!g) return;
+ g.setAttribute("transform","translate("+SNA_ST.x+","+SNA_ST.y+") scale("+SNA_ST.k+")");
+ var box=document.getElementById("snaBox"); if(box) box.style.touchAction=(SNA_ST.k>1?"none":"pan-y");
+}
+function snaZoom(f){
+ var nk=Math.min(3.4,Math.max(1,Math.round(SNA_ST.k*f*1000)/1000));
+ if(nk<=1.002){nk=1;SNA_ST.k=1;SNA_ST.x=0;SNA_ST.y=0;snaApply();return;}
+ var cx=SNA_ST.W/2, cy=SNA_ST.H/2;
+ SNA_ST.x=cx-(cx-SNA_ST.x)*(nk/SNA_ST.k);
+ SNA_ST.y=cy-(cy-SNA_ST.y)*(nk/SNA_ST.k);
+ SNA_ST.k=nk;
+ var lx=(nk-1)*SNA_ST.W/2, ly=(nk-1)*SNA_ST.H/2;
+ SNA_ST.x=Math.max(-lx,Math.min(lx,SNA_ST.x));
+ SNA_ST.y=Math.max(-ly,Math.min(ly,SNA_ST.y));
+ snaApply();
+}
+function snaBind(box){
+ var pts={},b0=null,p0=null;
+ function ids(){var r=[],k;for(k in pts) r.push(k);return r;}
+ function dist(){var id=ids(),a=pts[id[0]],b=pts[id[1]];return Math.sqrt((a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y));}
+ box.onpointerdown=function(e){
+  if(e.target.closest&&e.target.closest(".zoombar")) return;
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  var n=ids().length;
+  if(n===1){p0={x:e.clientX,y:e.clientY,ox:SNA_ST.x,oy:SNA_ST.y};}
+  if(n===2){b0={d:dist(),k:SNA_ST.k,x:SNA_ST.x,y:SNA_ST.y};}
+  try{box.setPointerCapture(e.pointerId);}catch(_){}
+ };
+ box.onpointermove=function(e){
+  if(!pts[e.pointerId]) return;
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  var n=ids().length;
+  if(n>=2&&b0){
+   var f=dist()/b0.d, nk=Math.min(3.4,Math.max(1,b0.k*f));
+   if(nk<=1.002){nk=1;SNA_ST.x=0;SNA_ST.y=0;}
+   else{SNA_ST.x=b0.x;SNA_ST.y=b0.y;
+    var lx=(nk-1)*SNA_ST.W/2, ly=(nk-1)*SNA_ST.H/2;
+    SNA_ST.x=Math.max(-lx,Math.min(lx,SNA_ST.x));
+    SNA_ST.y=Math.max(-ly,Math.min(ly,SNA_ST.y));}
+   SNA_ST.k=nk; snaApply();
+  } else if(n===1&&p0&&SNA_ST.k>1){
+   var lx=(SNA_ST.k-1)*SNA_ST.W/2, ly=(SNA_ST.k-1)*SNA_ST.H/2;
+   SNA_ST.x=Math.max(-lx,Math.min(lx,p0.ox+(e.clientX-p0.x)));
+   SNA_ST.y=Math.max(-ly,Math.min(ly,p0.oy+(e.clientY-p0.y)));
+   snaApply();
+  }
+ };
+ function up(e){
+  if(pts[e.pointerId]) delete pts[e.pointerId];
+  if(ids().length<2) b0=null;
+  if(ids().length===0){p0=null;}
+ };
+ box.onpointerup=up; box.onpointercancel=up; box.onpointerleave=up;
+ box.onwheel=function(e){e.preventDefault();snaZoom(e.deltaY<0?1.18:1/1.18);};
+ box.ondblclick=function(e){if(e.target.closest&&e.target.closest(".zoombar"))return;SNA_ST.k=1;SNA_ST.x=0;SNA_ST.y=0;snaApply();};
+ box.onclick=function(e){
+  var t=e.target.closest?e.target.closest("[data-z]"):null; if(!t) return;
+  var z=t.getAttribute("data-z");
+  if(z==="in") snaZoom(1.35);
+  else if(z==="out") snaZoom(1/1.35);
+  else{SNA_ST.k=1;SNA_ST.x=0;SNA_ST.y=0;snaApply();}
+ };
+}
+function drawMiss(){
+ var box=document.getElementById("snaBox"); if(!box) return;
+ var phone=(window.innerWidth<780);
+ var W=phone?390:760, H=phone?606:520;
+ var NS=NODES, LS=LINKS, BC=SNA_BC;
+ if(MISS_MODE===1){NS=NODES.concat(EXTRA_NODES);LS=LINKS.concat(EXTRA_LINKS);BC=SNA_BC18;}
+ else if(MISS_MODE===2){LS=LINKS.concat(BRIDGE_LINKS);BC=SNA_BC_BRIDGE;}
+ SNA_ST.W=W; SNA_ST.H=H; SNA_ST.k=1; SNA_ST.x=0; SNA_ST.y=0;
+ var s2='';
+ s2+='<div class="zoombar"><button data-z="in">＋</button><button data-z="out">−</button><button data-z="rst" class="wide">复位</button></div>';
+ s2+='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block"><g id="snaG">';
+ var C={"链主":"#8C1F28","配套":"#1C6B6E","设施":"#4A6FA5","乡村":"#2E7A55","缺失":"#9A9084"};
+ var PX={},i,k;
+ for(i=0;i<NS.length;i++){
+  var nm=NS[i][0], ax, ay;
+  if(phone&&MISS_MODE===1&&EXTRA_PHONE[nm]){ax=EXTRA_PHONE[nm][0];ay=EXTRA_PHONE[nm][1];}
+  else if(phone&&PHONE_POS[nm]){ax=PHONE_POS[nm][0];ay=PHONE_POS[nm][1];}
+  else{ax=NS[i][3];ay=NS[i][4];}
+  PX[nm]={x:ax,y:ay,n:NS[i]};
+ }
+ for(i=0;i<LS.length;i++){
+  var A=PX[LS[i][0]], B=PX[LS[i][1]];
+  if(!A||!B) continue;
+  var strong=(LS[i][2]>0), cls="";
+  if(LS[i][0]==="cunji"&&LS[i][1]==="food") cls=' class="snacut"';
+  else if(LS[i][3]>0) cls=' class="snabrk"';
+  else if(!strong) cls=' class="snaweak"';
+  s2+='<line'+cls+' x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" stroke="#'+(strong?'8C5A3C':'BFB3A0')+'" stroke-width="'+(strong?2.2:1.2)+'" opacity="'+(strong?'.55':'.38')+'"/>';
+ }
+ for(i=0;i<NS.length;i++){
+  var n=NS[i], nm2=n[0], o=PX[nm2], bc=BC[nm2]||0;
+  var r=phone?(8+Math.sqrt(bc)*22):(9+Math.sqrt(bc)*30);
+  var c=C[n[2]]||'#888', miss=(n[2]==='缺失');
+  if(miss){
+   s2+='<circle cx="'+o.x+'" cy="'+o.y+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="1.4" stroke-dasharray="5 3" opacity=".8"/>';
+  } else {
+   s2+='<circle cx="'+o.x+'" cy="'+o.y+'" r="'+r+'" fill="'+c+'" fill-opacity="'+(bc>0.2?'.3':(bc>0.15?'.22':'.12'))+'" stroke="'+c+'" stroke-width="'+(bc>0.2?2.8:(bc>0.15?2.2:1.3))+'"/>';
+  }
+  if(bc>0.1) s2+='<text x="'+o.x+'" y="'+(o.y+(phone?3.5:3))+'" text-anchor="middle" font-size="'+(phone?12:10.5)+'" font-weight="800" fill="#23201C" stroke="#FDFBF8" stroke-width="'+(phone?3.2:2.8)+'" paint-order="stroke">'+bc.toFixed(2)+'</text>';
+  s2+='<text x="'+o.x+'" y="'+(o.y+r+(phone?15:14))+'" text-anchor="middle" font-size="'+(phone?13:11)+'" font-weight="'+(bc>0.1?800:600)+'" fill="'+(bc>0.1?c:'#7D7365')+'">'+n[1]+'</text>';
+ }
+ s2+='</g></svg>';
+ box.innerHTML=s2;
+ snaBind(box); snaApply();
+}
+
+var SNA3_18=''
+ +'<div><i class="dot" style="background:#2E7A55"></i><b>花生合作社　0.586</b>'
+ +'<p>补进蓝莓和红薯之后，它从 <b>81.6%</b> 掉到 <b>58.6%</b>。柱子还是那根，但它不再是「一家扛全图」。</p></div>'
+ +'<div><i class="dot" style="background:#9A9084"></i><b>电商·供销　0.397</b>'
+ +'<p>它一条线没多，排名却从第二贴到第一。不是它变强了，是你补进来的两家货，都要从它这儿走。</p></div>'
+ +'<div><i class="dot" style="background:#2E7A55"></i><b>村集体合作社　0.232</b>'
+ +'<p>从 <b>0.076</b> 到 <b>0.232</b>，翻三倍。新补的蓝莓、红薯都挂在它名下——村集体离桥，只差这两根线。</p></div>';
+var SNA3_BR=''
+ +'<div><i class="dot" style="background:#2E7A55"></i><b>村集体合作社　0.340</b>'
+ +'<p>从 <b>0.076</b> 跳到 <b>0.340</b>，第一次真正站上桥。加的三根线里，有两根是接给它的。</p></div>'
+ +'<div><i class="dot" style="background:#9A9084"></i><b>电商·供销　0.206</b>'
+ +'<p>从 <b>0.343</b> 掉到 <b>0.206</b>。它没被拆，是多了别的路口——<b>唯一出入口，变成了其中一个</b>。</p></div>'
+ +'<div><i class="dot" style="background:#2E7A55"></i><b>花生合作社　0.683</b>'
+ +'<p>从 <b>0.816</b> 降到 <b>0.683</b>。柱子松了一点，但还立着——三根线救不了单点结构。</p></div>';
+function missMode(m){
+ if(!window.SNA3_16){ var w0=document.getElementById("sna3wrap"); if(w0) window.SNA3_16=w0.innerHTML; }
+ MISS_MODE = (MISS_MODE===m)?0:m;
+ var o=document.getElementById("moreOut"), w=document.getElementById("sna3wrap");
+ var tg=document.getElementById("sna3tag"), h=document.getElementById("moreHint");
+ var b1=document.getElementById("btnM1"), b2=document.getElementById("btnM2");
+ if(b1){b1.textContent=MISS_MODE===1?"← 收回这两家":"再数两家 →"; b1.className="mbtn"+(MISS_MODE===1?" on":"");}
+ if(b2){b2.textContent=MISS_MODE===2?"← 拆掉这三根":"再搭三根线 →"; b2.className="mbtn alt"+(MISS_MODE===2?" on":"");}
+ if(w) w.innerHTML = MISS_MODE===1 ? SNA3_18 : (MISS_MODE===2 ? SNA3_BR : window.SNA3_16);
+ if(tg) tg.textContent =
+  MISS_MODE===1 ? "18 家口径　0.586 / 0.232 / 0.397" :
+  MISS_MODE===2 ? "搭三根线　0.683 / 0.340 / 0.206" : "16 家口径　0.816 / 0.006 / 0.076";
+ if(h) h.innerHTML =
+  MISS_MODE===1 ? "多了 2 个点、5 条线：蓝莓挂村集体、研学、渠道；红薯挂村集体、出口渠道。" :
+  MISS_MODE===2 ? "多了 3 根原来没有的线：酒庄↔研学、京基↔村集体、农场↔村集体。原来那些虚线一根没动。" :
+  "<b>再数两家</b>＝改名单，<b>再搭三根线</b>＝改动作。同一张网，两种改法，看结论怎么动。";
+ if(o){
+  if(MISS_MODE===1){
+   o.style.display="block";
+   o.innerHTML='<b>补两家之后</b>　花生 0.82 → <b>0.59</b>　村集体 0.08 → <b>0.23</b>　电商 0.34 → <b>0.40</b><br>密度 12.5% → 13.1%，最大连通块 12 家 → 14 家。<b>柱子还是那根，可它没那么神了</b>——你多认两家，它的垄断就掉三成。';
+  } else if(MISS_MODE===2){
+   o.style.display="block";
+   o.innerHTML='<b>搭三根线之后</b>　村集体 0.08 → <b>0.34</b>　农场 0.19 → <b>0.27</b>　花生 0.82 → <b>0.68</b>　电商 0.34 → <b>0.21</b><br>边 15 → 18，密度 12.5% → 15.0%。<b>同样是"让线变多"，村集体上去了，电商却下来了</b>——桥的价值，是会被人分流掉的。';
+  } else { o.style.display="none"; }
+ }
+ drawMiss();
+}
+
+function drawAxis(){
+ var rb=document.getElementById("rulerBox"), tb=document.getElementById("townBox");
+ if(!rb) return;
+ var rows=calcAll(), tot=0, i;
+ for(i=0;i<rows.length;i++) tot+=rows[i].exp;
+ var cov=Math.round(tot/GAP*100);
+ var y26=0.50, G15=2.80;
+ var mx=G15;
+ function bar(lb,val,cls,tip){
+  var w=Math.max(2,(val/mx)*100);
+  return '<div class="rr"><div class="rt"><b>'+lb+'</b><span>'+val.toFixed(2)+' 亿</span></div>'
+   +'<div class="rb"><i style="width:'+w.toFixed(1)+'%;background:'+cls+'"></i></div></div>';
+ }
+ rb.innerHTML =
+  bar("2030 目标：10 亿（十五五）",2.80,"#8C1F28")
+ +bar("五条路按概率加权能给",Math.round(tot*100)/100,"#2E7A55")
+ +bar("2026 年度考核线（+7%）：只作参考",0.50,"#CFC5B4");
+ var ln=document.getElementById("rulerLine");
+ if(ln) ln.innerHTML="这节课的目标年是 <span style=\"color:#8C1F28;font-weight:800\">2030</span>：要 10 亿，五条路给到 "+cov+"%。<span style=\"color:#8C1F28;font-weight:800\">差的 "+Math.max(0,100-cov)+"%，大概就是课上要吵的那一成。</span><br><span style=\"font-size:12px;color:#7D7365\">2026 那条只是年度考核，不在这节课的账上。</span>";
+
+ if(tb){
+  var T=[["石坝","带"],["观音阁","带"],["麻陂","带"],["柏塘","带"],["公庄","带"],["泰美","带"],["杨侨","核"],["杨村","核"]];
+  if(window.innerWidth<760){
+   var vh='<svg viewBox="0 0 340 448" style="width:100%;height:auto;display:block">';
+   vh+='<line x1="64" y1="30" x2="64" y2="418" stroke="#DDD4C4" stroke-width="2"/>';
+   for(i=0;i<T.length;i++){
+    var yy=38+i*54, im=(T[i][0]==="观音阁"), ic=(T[i][1]==="核");
+    vh+='<circle cx="64" cy="'+yy+'" r="'+(im?11:7)+'" fill="'+(im?"#8C1F28":(ic?"#2E7A55":"#C9BFAD"))+'"/>';
+    if(im) vh+='<circle cx="64" cy="'+yy+'" r="17" fill="none" stroke="#8C1F28" stroke-width="1.2" opacity=".4"/>';
+    vh+='<text x="88" y="'+(yy+5)+'" font-size="14.5" font-weight="'+(im?800:600)+'" fill="'+(im?"#8C1F28":(ic?"#2E7A55":"#7D7365"))+'">'+T[i][0]+'</text>';
+    if(im) vh+='<text x="168" y="'+(yy+5)+'" font-size="12" font-weight="700" fill="#8C1F28">你在带的中段</text>';
+    if(ic) vh+='<text x="168" y="'+(yy+5)+'" font-size="12" font-weight="700" fill="#2E7A55">博东新城核</text>';
+   }
+   vh+='</svg>';
+   tb.innerHTML=vh; return;
+  }
+  var h='<svg viewBox="0 0 720 150" style="width:100%;height:auto;display:block">';
+  h+='<line x1="40" y1="86" x2="690" y2="86" stroke="#DDD4C4" stroke-width="2"/>';
+  for(i=0;i<T.length;i++){
+   var x=52+i*90, isMe=(T[i][0]==="观音阁"), isC=(T[i][1]==="核");
+   h+='<circle cx="'+x+'" cy="86" r="'+(isMe?13:7)+'" fill="'+(isMe?"#8C1F28":(isC?"#2E7A55":"#C9BFAD"))+'" opacity="'+(isMe?1:.85)+'"/>';
+   if(isMe) h+='<circle cx="'+x+'" cy="86" r="20" fill="none" stroke="#8C1F28" stroke-width="1.4" opacity=".45"/>';
+   h+='<text x="'+x+'" y="'+(isMe?112:112)+'" text-anchor="middle" font-size="13" font-weight="'+(isMe?800:600)+'" fill="'+(isMe?"#8C1F28":(isC?"#2E7A55":"#7D7365"))+'">'+T[i][0]+'</text>';
+   if(isC) h+='<text x="'+x+'" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#2E7A55">博东新城核</text>';
+   if(isMe) h+='<text x="'+x+'" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#8C1F28">农文旅产业带</text>';
+  }
+  h+='</svg>';
+  tb.innerHTML=h;
+ }
+}
+
+function drawPpt(){
+ var box=document.getElementById("ppt");
+ if(!box) return;
+ var rows=calcAll(), R={}, k;
+ for(k=0;k<rows.length;k++){ R[rows[k].id]=rows[k]; }
+ var M=[
+  ["食品加工","P1","A 扩建","顺南 1.22 亿、糖厂重返规上、甲天下试产"],
+  ["肉牛","P2","课上新加","邦泰 2000 万、两条屠宰线、设计年宰 7 万头"],
+  ["特色农业","P3","B 联名","黑糖×花生，两个国家地理标志"],
+  ["农文旅","P4","C 渠道","28 万人次，批发增速 100.5% 全县第一"],
+  ["低空经济","P5","课上新加","跑道 650 米、9 家驻场、已备案合规"]];
+ var h='<table><tr><th>五条路</th><th>中间能多挣</th><th>课上哪张牌</th><th>现实里是什么</th></tr>', i;
+ for(i=0;i<M.length;i++){
+  var r=R[M[i][1]], nw=(M[i][2]==="课上新加");
+  h+='<tr'+(nw?' style="background:#FBF6EC"':'')+'><td><b>'+M[i][0]+'</b></td>'
+    +'<td style="font-variant-numeric:tabular-nums;font-weight:800">'+r.mid.toFixed(2)+' 亿</td>'
+    +'<td class="l">'+(nw?'<b style="color:#8C1F28">'+M[i][2]+'</b>':M[i][2])+'</td>'
+    +'<td class="l">'+M[i][3]+'</td></tr>';
+ }
+ h+='</table>';
+ h+='<div class="guide" style="margin-top:14px"><div class="gt">D 呢</div>'
+  +'<p>D 协同不是第六条路，它是所有路的乘数——谁签字，钱才算钱。所以表里五条，不是六条。</p></div>';
+ h+='<div class="guide" style="background:#FBF6EC;border-color:#E8D6B0"><div class="gt" style="color:#8C1F28">这一页要说的事</div>'
+  +'<p><span class="one">三条课上就讲了，两条是这两年才长出来的。</span></p>'
+  +'<p class="ana">五条现在都在跑，也都在账上——所以模拟器不按四张牌算，按五条算。牌可以随时改成五张，依据就是这几行。</p></div>';
+ box.innerHTML='<div class="s" style="margin:0">'+h+'</div>';
+}
+
+/* ③ 缺口尺 */
+function drawGbar(){
+ var box=document.getElementById("gbar"), rows=calcAll(), i, seg="", t=0;
+ if(!box) return;
+ for(i=0;i<rows.length;i++){
+  var w=(rows[i].exp/GAP)*100;
+  t+=w;
+  seg+='<div title="'+rows[i].nm+'" style="width:'+w.toFixed(2)+'%;height:100%;background:'+rows[i].c1+';opacity:.88"></div>';
+ }
+ var left=Math.max(0,100-t);
+ var html='<div style="position:relative;margin:6px 0 8px">'
+  +'<div style="display:flex;height:44px;border-radius:7px;overflow:hidden;background:#EFE8DA;border:1px solid #E0D5C2">'
+  +seg
+  +'<div style="flex:1;background:repeating-linear-gradient(45deg,#EFE8DA,#EFE8DA 7px,#E6DCC9 7px,#E6DCC9 14px)"></div>'
+  +'</div>'
+  +'<div style="display:flex;justify-content:space-between;font-size:11px;color:#9A9084;margin-top:5px">'
+  +'<span>0</span><span>2.8 亿（7.2 → 10）</span></div></div>';
+ var lg="";
+ for(i=0;i<rows.length;i++){
+  lg+='<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#6B6258;margin:0 10px 6px 0">'
+   +'<i style="width:9px;height:9px;border-radius:2px;background:'+rows[i].c1+';display:inline-block"></i>'+rows[i].nm+' '+rows[i].exp.toFixed(2)+'</span>';
+ }
+ lg+='<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#8C1F28;margin:0 10px 6px 0">'
+  +'<i style="width:9px;height:9px;border-radius:2px;background:#E6DCC9;display:inline-block"></i>空的 '+left.toFixed(0)+'%</span>';
+ html += '<div>'+lg+'</div>';
+ var cov=Math.min(100,Math.round(t));
+ html += '<div class="guide"><div class="gt">测算显示</div>'
+  +'<p><span class="one">五条全推、按各自概率加权，只填到缺口 '+cov+'%，还剩 '+(100-cov)+'% 没有人填。</span></p>'
+  +'<p class="ana">这是<b>中位数口径</b>——最可能的情形。到底打不打得中，看下一张：20 万次抽样，51%。</p></div>';
+ box.innerHTML=html;
+}
+
+/* ④ 四象限 */
+function drawQuad(){
+ var box=document.getElementById("quad"), rows=calcAll(), i;
+ if(!box) return;
+ var tot=sumMid(rows);
+ var W=620,H=430,PL=66,PB=50,PT=36,PR=26, iw=W-PL-PR, ih=H-PT-PB;
+ var wts=[], mxw=0, mxm=0;
+ for(i=0;i<rows.length;i++){
+  var w2=(rows[i].mid/tot)*100; wts.push(w2);
+  if(w2>mxw) mxw=w2;
+  if(rows[i].mid>mxm) mxm=rows[i].mid;
+ }
+ var yTop=Math.max(mxw*1.32,10);
+ var px=function(v){ return PL+(v/100)*iw; };
+ var py=function(v){ return PT+ih-(v/yTop)*ih; };
+ var q='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:760px;display:block;margin:0 auto">';
+ q+='<rect x="'+PL+'" y="'+PT+'" width="'+iw+'" height="'+ih+'" fill="#FCFAF6" stroke="#E4DCCC"/>';
+ q+='<line x1="'+px(50)+'" y1="'+PT+'" x2="'+px(50)+'" y2="'+(PT+ih)+'" stroke="#C9BFAE" stroke-width="1.1" stroke-dasharray="4 5"/>';
+ q+='<line x1="'+PL+'" y1="'+py(yTop/2)+'" x2="'+(PL+iw)+'" y2="'+py(yTop/2)+'" stroke="#C9BFAE" stroke-width="1.1" stroke-dasharray="4 5"/>';
+ q+='<text x="'+(PL+8)+'" y="'+(PT+16)+'" font-size="11" fill="#B0A594">权重高 · 把握小 ＝ 赌注</text>';
+ q+='<text x="'+(PL+iw-8)+'" y="'+(PT+16)+'" font-size="11" fill="#B0A594" text-anchor="end">权重高 · 把握大 ＝ 主攻</text>';
+ q+='<text x="'+(PL+8)+'" y="'+(PT+ih-8)+'" font-size="11" fill="#B0A594">权重低 · 把握小 ＝ 先放着</text>';
+ q+='<text x="'+(PL+iw-8)+'" y="'+(PT+ih-8)+'" font-size="11" fill="#B0A594" text-anchor="end">权重低 · 把握大 ＝ 补位</text>';
+ for(i=0;i<rows.length;i++){
+  var rr=rows[i], x=px(rr.prob), y=py(wts[i]), rad=(8+(rr.mid/mxm)*16);
+  q+='<g class="qd" data-i="'+i+'" style="cursor:pointer">';
+  q+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rad.toFixed(1)+'" fill="'+rr.c1+'" opacity=".72"/>';
+  q+='<text x="'+x.toFixed(1)+'" y="'+(y-rad-6).toFixed(1)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="'+rr.c1+'">'+rr.nm+'</text>';
+  q+='<text x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="middle" font-size="10" fill="#FFFFFF">'+rr.prob+'%</text>';
+  q+='</g>';
+ }
+ q+='<text x="'+PL+'" y="'+(PT+ih+22)+'" font-size="11" fill="#9A9084">0% 把握</text>';
+ q+='<text x="'+(PL+iw)+'" y="'+(PT+ih+22)+'" font-size="11" fill="#9A9084" text-anchor="end">100% 把握</text>';
+ q+='<text x="'+(PL-10)+'" y="'+(PT+10)+'" font-size="11" fill="#9A9084" text-anchor="end">'+Math.round(yTop)+'%</text>';
+ q+='<text x="'+(PL-10)+'" y="'+(PT+ih)+'" font-size="11" fill="#9A9084" text-anchor="end">0</text>';
+ q+='<text x="6" y="'+(PT-16)+'" font-size="11" fill="#9A9084">纵＝占五条总量的比重　气泡＝增量大小</text>';
+ q+='</svg>';
+ var top1=rows[0], qlow=rows[0];
+ for(i=1;i<rows.length;i++){
+  if((rows[i].mid/wts[0]*0+rows[i].mid)>top1.mid) top1=rows[i];
+ }
+ qlow=rows[0];
+ for(i=1;i<rows.length;i++){ if(rows[i].mid>qlow.mid && rows[i].prob<60) qlow=rows[i]; }
+ box.innerHTML=q
+  + '<div class="guide"><div class="gt">怎么读</div>'
+  + '<p><span class="one">右上＝又大又稳：'+top1.nm+' 占 '+Math.round((top1.mid/tot)*100)+'%，把握 '+top1.prob+'%。</span></p>'
+  + '<p class="ana">左上＝又大又不稳：'+qlow.nm+' 占 '+Math.round((qlow.mid/tot)*100)+'%，把握只有 '+qlow.prob+'%。想动它，先给它一个项目主体；光写进文件不算。</p></div>';
+ var qd=box.querySelectorAll(".qd");
+ for(i=0;i<qd.length;i++){
+  (function(node){
+   node.onmouseenter=function(e){
+    var rr=rows[parseInt(node.getAttribute("data-i"),10)];
+    tipOn(e,"<b>"+rr.nm+"</b><br>把握 "+rr.prob+"%　中间 "+rr.mid.toFixed(2)+" 亿<br>占五条总量 "+Math.round((rr.mid/tot)*100)+"%<br>带 "+rr.jobs+" 个岗位");
+   };
+   node.onmousemove=tipMv; node.onmouseleave=tipOff;
+  })(qd[i]);
+ }
+}
+
+/* ⑤ 权重条 */
+function drawWstk(){
+ var box=document.getElementById("wstk"), rows=calcAll(), i, tot=sumMid(rows), seg="";
+ if(!box) return;
+ for(i=0;i<rows.length;i++){
+  var p=(rows[i].mid/tot)*100;
+  seg+='<div style="width:'+p.toFixed(2)+'%;height:100%;background:'+rows[i].c1+';display:flex;align-items:center;justify-content:center;overflow:hidden">'
+    +(p>9?'<span style="font-size:11px;color:#fff;font-weight:700">'+Math.round(p)+'%</span>':'')
+    +'</div>';
+ }
+ var html='<div style="display:flex;height:38px;border-radius:7px;overflow:hidden;margin-bottom:8px">'+seg+'</div>';
+ for(i=0;i<rows.length;i++){
+  html+='<div style="display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:5px">'
+   +'<i style="width:9px;height:9px;border-radius:2px;background:'+rows[i].c1+';display:inline-block"></i>'
+   +'<b style="width:64px">'+rows[i].nm+'</b>'
+   +'<span style="color:#6B6258">'+rows[i].mid.toFixed(2)+' 亿</span>'
+   +'<span style="color:#9A9084">占 '+Math.round((rows[i].mid/tot)*100)+'%</span></div>';
+ }
+ html+='<div class="guide"><div class="gt">一句话</div>'
+  +'<p><span class="one">'+topNm(rows)+' 一条就占了 '+Math.round((topVal(rows)/tot)*100)+'%，其余四条加起来不到一半。</span></p>'
+  +'<p class="ana">块头大不等于该先干——下一句要说的是"再推一格谁回得快"。</p></div>';
+ box.innerHTML=html;
+}
+function topVal(rows){ var m=0,i; for(i=0;i<rows.length;i++) if(rows[i].mid>m) m=rows[i].mid; return m; }
+function topNm(rows){ var m=0,i,n=""; for(i=0;i<rows.length;i++) if(rows[i].mid>m){ m=rows[i].mid; n=rows[i].nm; } return n; }
+
+/* ⑥ 边际柱 */
+function drawMarg(){
+ var box=document.getElementById("marg"), rows=calcAll(), i, tot=sumExp(rows);
+ if(!box) return;
+ function tw(patch){
+  var sv={rate:S.rate,cost:S.cost,air:S.air}, q2, t=0, rr2;
+  for(q2 in patch){ if(patch.hasOwnProperty(q2)) S[q2]=patch[q2]; }
+  rr2=calcAll();
+  for(q2=0;q2<rr2.length;q2++) t+=rr2[q2].exp;
+  for(q2 in sv){ if(sv.hasOwnProperty(q2)) S[q2]=sv[q2]; }
+  return t;
+ }
+ var d1=tw({rate:100})-tot;
+ var d2=tw({cost:180})-tot;
+ var d3=tw({air:2})-tot;
+ var its=[["原料本地化率　推到顶",d1,"只动食品加工"],["游客人均　推到顶",d2,"只动农文旅"],["机场　推到立项",d3,"只动低空"]];
+ its.sort(function(a,b){ return Math.abs(b[1])-Math.abs(a[1]); });
+ var mxd=Math.max(Math.abs(d1),Math.abs(d2),Math.abs(d3),0.01), mar="";
+ for(i=0;i<its.length;i++){
+  var it=its[i], pct=(Math.abs(it[1])/mxd)*100;
+  mar+='<div style="display:flex;align-items:center;gap:9px;margin-bottom:4px">'
+   +'<span style="width:172px;font-size:12px;font-weight:700">'+it[0]+'</span>'
+   +'<div style="flex:1;position:relative;height:20px;background:#FCFAF6;border-radius:5px;border:1px solid #EFE8DA">'
+   +'<div style="position:absolute;left:0;top:0;width:'+Math.max(pct,0.8)+'%;height:100%;background:linear-gradient(90deg,#8C1F28,#C2701E);border-radius:5px;opacity:.86"></div></div>'
+   +'<span style="width:92px;font-size:12px;color:#8C1F28;text-align:right;font-weight:800">'+(it[1]<=0.001?"已顶格":"+"+it[1].toFixed(2)+" 亿")+'</span></div>'
+   +'<div style="font-size:10.5px;color:#9A9084;margin:0 0 10px 181px">'+it[2]+'</div>';
+ }
+ box.innerHTML=mar
+  + '<div class="guide"><div class="gt">测算显示</div>'
+  +'<p><span class="one">从这一档再往上推到底，'+its[0][0].replace("　"," ")+' 回得最多（+'+its[0][1].toFixed(2)+' 亿）。</span></p>'
+  +'<p class="ana">这是“还能往上推多少”，不是块头。块头最大的那条，可能已经不是最能推的那条了。</p></div></div>';
+}
+
+/* ⑦ 龙卷风：从最低推到最高 */
+function drawTorn(){
+ var box=document.getElementById("torn"), rows=calcAll(), i;
+ if(!box) return;
+ function tw(patch){
+  var sv={rate:S.rate,cost:S.cost,air:S.air}, q2, t=0, rr2;
+  for(q2 in patch){ if(patch.hasOwnProperty(q2)) S[q2]=patch[q2]; }
+  rr2=calcAll();
+  for(q2=0;q2<rr2.length;q2++) t+=rr2[q2].exp;
+  for(q2 in sv){ if(sv.hasOwnProperty(q2)) S[q2]=sv[q2]; }
+  return t;
+ }
+ var base=sumExp(rows);
+ var a1=tw({rate:0}), b1=tw({rate:100}), a2=tw({cost:20}), b2=tw({cost:180}), a3=tw({air:0}), b3=tw({air:2});
+ var its=[["原料本地化率",a1,b1],["游客人均",a2,b2],["机场进度",a3,b3]];
+ its.sort(function(x,y){ return Math.abs(y[2]-y[1])-Math.abs(x[2]-x[1]); });
+ var half=0.001;
+ for(i=0;i<3;i++){ var t=(i===0)?[a1,b1]:((i===1)?[a2,b2]:[a3,b3]); if(Math.abs(t[0]-base)>half) half=Math.abs(t[0]-base); if(Math.abs(t[1]-base)>half) half=Math.abs(t[1]-base); }
+ var h="";
+ for(i=0;i<its.length;i++){
+  var it=its[i];
+  var lw=((base-Math.min(it[1],it[2]))/half)*48, rw=((Math.max(it[1],it[2])-base)/half)*48;
+  var lpx=Math.max(0,Math.min(48,lw)), rpx=Math.max(0,Math.min(48,rw));
+  h+='<div style="display:flex;align-items:center;gap:9px;margin-bottom:11px">'
+   +'<span style="width:104px;font-size:12px;font-weight:700">'+it[0]+'</span>'
+   +'<div style="flex:1;position:relative;height:22px;background:#FCFAF6;border-radius:5px">'
+   +'<div style="position:absolute;left:'+(50-lpx)+'%;width:'+(lpx+rpx)+'%;top:0;height:100%;background:linear-gradient(90deg,#8C1F28,#C2701E);border-radius:5px;opacity:.78"></div>'
+   +'<div style="position:absolute;left:50%;top:-3px;width:2px;height:28px;background:#221F1A;transform:translateX(-1px)"></div></div>'
+   +'<span style="width:112px;font-size:11px;color:#9A9084;text-align:right;font-variant-numeric:tabular-nums">'+it[1].toFixed(2)+'~'+it[2].toFixed(2)+' 亿</span></div>';
+ }
+ box.innerHTML=h
+  + '<div style="text-align:center;font-size:11px;color:#9A9084;margin-bottom:8px">黑线＝你现在这一档（2.51 亿）　·　往左＝往下推，往右＝往上推<br><span style="color:#8C1F28">全部按加权口径，与上一页的 2.51 亿同源。</span></div>'
+  + '<div class="guide"><div class="gt">谁的口子最大</div>'
+  +'<p><span class="one">'+its[0][0]+' 一推到底，总量能从 '+its[0][1].toFixed(2)+' 亿拉到 '+its[0][2].toFixed(2)+' 亿，跨 '+Math.abs(its[0][2]-its[0][1]).toFixed(2)+' 亿。</span></p>'
+  +'<p class="ana">口子大，意味着这一格可能离上限最远，也最说不准。</p></div>';
+}
+
+/* ============ 蒙特卡洛：真采样 + 可扫描 ============ */
+var MCF={}, MCMODE="curve", MCFOCUS="", MCSEED=20260916, MCRUN=0;
+function mulberry32(a){
+ return function(){
+  a|=0; a=a+0x6D2B79F5|0;
+  var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;
+  return ((t^t>>>14)>>>0)/4294967296;
+ };
+}
+function gauss(rnd){
+ var u=0,v=0;
+ while(u===0) u=rnd();
+ while(v===0) v=rnd();
+ return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+}
+function mcPrep(){
+ var rows=calcAll(), i, r;
+ MCF={};
+ for(i=0;i<rows.length;i++){
+  r=rows[i];
+  MCF[r.id]={id:r.id, nm:r.nm, c1:r.c1, mu:r.mid,
+   sd:Math.max((r.hi-r.lo)/2.56, 0.05), lo:r.lo, hi:r.hi};
+ }
+}
+function mcSample(){
+ var rnd=mulberry32(MCSEED+(MCRUN*977)), ids=Object.keys(MCF), i, j, m, a;
+ for(i=0;i<ids.length;i++){
+  m=MCF[ids[i]]; a=[];
+  for(j=0;j<10000;j++) a.push(m.mu+gauss(rnd)*m.sd);
+  a.sort(function(x,y){return x-y;});
+  m.s=[];
+  for(j=0;j<96;j++) m.s.push(a[Math.floor((j+0.5)/96*a.length)]);
+ }
+}
+function mcPhi(z){
+ var sg=z<0?-1:1; z=Math.abs(z);
+ var t=1/(1+0.2316419*z);
+ var y=1-((((1.330274429*t-1.821255978)*t+1.781477937)*t-0.356563782)*t+0.319381530)*t*Math.exp(-z*z/2);
+ return 0.5*(1+sg*y);
+}
+function mcScale(){
+ var ids=Object.keys(MCF), i, lo=1e9, hi=-1e9, m, span;
+ for(i=0;i<ids.length;i++){
+  m=MCF[ids[i]];
+  if(m.mu-3*m.sd<lo) lo=m.mu-3*m.sd;
+  if(m.mu+3*m.sd>hi) hi=m.mu+3*m.sd;
+ }
+ span=(hi-lo)||1;
+ return {lo:(lo<0?lo*0.9:0), hi:hi, span:span};
+}
+function mcBox(){
+ var box=document.getElementById("mcBox");
+ if(!box) return;
+ var sc=mcScale(), ids=Object.keys(MCF), i, m, k;
+ var W=520, H=254, L=54, R=18, T=24, CY=200;
+ var X=function(v){ return L+(v-sc.lo)/sc.span*(W-L-R); };
+ var ids2=ids.slice(), mx=0;
+ for(i=0;i<ids2.length;i++){ if(MCF[ids2[i]].mu>mx) mx=MCF[ids2[i]].mu; }
+
+ var s='<div class="mctabs">'
+  + [["curve","看走势"],["dots","看点子"],["both","叠加"]].map(function(t){
+     return '<button class="mcbtn'+(MCMODE===t[0]?" on":"")+'" data-m="'+t[0]+'">'+t[1]+'</button>';
+    }).join("")
+  + '<span style="flex:1"></span><button class="mcbtn" id="mcRun">↻ 换一批</button></div>';
+
+ s+='<div class="mcleg">';
+ for(i=0;i<ids2.length;i++){
+  m=MCF[ids2[i]];
+  s+='<button class="mcchip'+(MCFOCUS===ids2[i]?" on":"")+'" data-k="'+ids2[i]+'" style="--c:'+m.c1+'">'
+    + '<i style="background:'+m.c1+'"></i>'+m.nm+'<b>'+m.mu+'</b></button>';
+ }
+ s+='<button class="mcchip'+(MCFOCUS===""?" on":"")+'" data-k="" style="--c:#9A9084"><i style="background:#9A9084"></i>全部</button>';
+ s+='</div>';
+
+ s+='<div class="mcstage"><svg id="mcSvg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">';
+ s+='<defs>';
+ for(i=0;i<ids2.length;i++){
+  m=MCF[ids2[i]];
+  s+='<linearGradient id="mg'+i+'" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0%" stop-color="'+m.c1+'" stop-opacity=".34"/>'
+    +'<stop offset="100%" stop-color="'+m.c1+'" stop-opacity="0"/></linearGradient>';
+ }
+ s+='</defs>';
+
+ /* 标签先收集，最后统一画，避免叠字 */
+ var lbl=[], gv, gx;
+
+ // 曲线
+ for(i=0;i<ids2.length;i++){
+  m=MCF[ids2[i]];
+  var dim=(MCFOCUS && MCFOCUS!==ids2[i]);
+  var pts=[], v, x, y, j;
+  for(j=0;j<=80;j++){
+   v=sc.lo+sc.span*j/80;
+   y=Math.exp(-0.5*Math.pow((v-m.mu)/m.sd,2));
+   x=X(v);
+   pts.push(x.toFixed(1)+","+(CY-y*158).toFixed(1));
+  }
+  if(MCMODE!=="dots"){
+   s+='<polygon points="'+X(sc.lo).toFixed(1)+','+CY+' '+pts.join(" ")+' '+X(sc.hi).toFixed(1)+','+CY+'" fill="url(#mg'+i+')" opacity="'+(dim?".12":"1")+'"/>';
+   s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+m.c1+'" stroke-width="'+(dim?1.4:2.8)+'" opacity="'+(dim?".3":"1")+'"/>';
+  }
+  var px=X(m.mu);
+  s+='<line x1="'+px+'" y1="'+CY+'" x2="'+px+'" y2="'+(CY-158)+'" stroke="'+m.c1+'" stroke-width="1.2" stroke-dasharray="3 3" opacity="'+(dim?".2":".65")+'"/>';
+  s+='<circle cx="'+px+'" cy="'+(CY-158)+'" r="'+(dim?3:5)+'" fill="'+m.c1+'"/>';
+  lbl.push({x:px,t:m.mu.toFixed(2),c:m.c1,dim:dim});
+
+  if(MCMODE!=="curve"){
+   var ry=CY+34+i*14;
+   s+='<text x="'+(L-8)+'" y="'+(ry+4)+'" text-anchor="end" font-size="11" fill="'+m.c1+'" opacity="'+(dim?".35":".9")+'">'+m.nm+'</text>';
+   for(j=0;j<m.s.length;j++){
+    s+='<circle cx="'+X(m.s[j]).toFixed(1)+'" cy="'+(ry+((j%3)-1)*3)+'" r="2.4" fill="'+m.c1+'" opacity="'+(dim?".18":".55")+'"/>';
+   }
+  }
+ }
+
+ // 网格与刻度（压在曲线之上，很淡）
+ var cands=[0.05,0.1,0.2,0.25,0.5,1,2,5], step=5, ci;
+ for(ci=0;ci<cands.length;ci++){ if(sc.span/cands[ci]<=12){ step=cands[ci]; break; } }
+ for(gv=Math.ceil(sc.lo/step)*step; gv<=sc.hi+1e-9; gv+=step){
+  gx=X(gv);
+  s+='<line x1="'+gx+'" y1="'+T+'" x2="'+gx+'" y2="'+CY+'" stroke="rgba(60,45,30,.10)" stroke-dasharray="2 3"/>';
+  s+='<text x="'+gx+'" y="'+(CY+18)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8A8072">'+(Math.abs(gv)<0.05?"0":gv.toFixed(step<0.1?2:1))+'</text>';
+ }
+ s+='<line x1="'+L+'" y1="'+CY+'" x2="'+(W-R)+'" y2="'+CY+'" stroke="rgba(60,45,30,.30)"/>';
+ // 标签按 x 排序，近的往下错层
+ lbl.sort(function(a,b){ return a.x-b.x; });
+ var lx0=-999, stk=0, yy;
+ for(i=0;i<lbl.length;i++){
+  if(lbl[i].x-lx0<52) stk=(stk+1)%3; else stk=0;
+  lx0=lbl[i].x;
+  yy=(CY-158-14)+stk*15;
+  s+='<text x="'+lbl[i].x+'" y="'+yy+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="'+lbl[i].c+'" paint-order="stroke" stroke="#FCFAF6" stroke-width="3" opacity="'+(lbl[i].dim?".35":"1")+'">'+lbl[i].t+'</text>';
+ }
+ s+='<line id="mcScan" x1="0" y1="'+T+'" x2="0" y2="'+CY+'" stroke="#221F1A" stroke-width="1.8" stroke-dasharray="4 3" opacity="0"/>';
+ s+='<text x="'+((L+W-R)/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11.5" fill="#9A9084">中间能多挣（亿元）· 从左到右越来越大</text>';
+ s+='</svg></div>';
+
+ s+='<div class="mcread" id="mcRead"><div class="mchint">在图上滑一滑 · 读"到这个数，各条路有几成把握"</div></div>';
+ box.innerHTML=s;
+
+ // 框出来的说明：最宽的一条
+ var wid=ids2[0], wv=-1;
+ for(i=0;i<ids2.length;i++){ var sp=(MCF[ids2[i]].hi-MCF[ids2[i]].lo); if(sp>wv){wv=sp; wid=ids2[i];} }
+ var gd=document.getElementById("mcguide");
+ if(gd){
+  gd.innerHTML='<div class="gt">怎么读</div>'
+   +'<p>曲线越高越窄＝越有底；越平越宽＝越没底。黑线是扫描线，你拖到哪，下面就告诉你每条路到这个数的把握。</p>'
+   +'<p><span class="one">这一档里，最没底的是 '+MCF[wid].nm+'（'+MCF[wid].lo+'~'+MCF[wid].hi+' 亿，宽 '+(MCF[wid].hi-MCF[wid].lo).toFixed(2)+' 亿）。</span></p>'
+   +'<p class="ana">但"没底"不等于"不行"：条子宽说明它可能落在很大，也可能落在很小。真正要比的，是各自最差那一头你还接不接受。</p>';
+ }
+
+ mcBind();
+}
+function mcBind(){
+ var box=document.getElementById("mcBox");
+ if(!box) return;
+ var i, bt=box.querySelectorAll(".mcbtn");
+ for(i=0;i<bt.length;i++){
+  bt[i].onclick=function(){
+   if(this.id==="mcRun"){ MCSEED=(Date.now()%99991)+13; MCRUN++; mcSample(); }
+   else { MCMODE=this.getAttribute("data-m"); }
+   mcBox();
+  };
+ }
+ var ch=box.querySelectorAll(".mcchip");
+ for(i=0;i<ch.length;i++){
+  ch[i].onclick=function(){ MCFOCUS=this.getAttribute("data-k"); mcBox(); };
+ }
+ var svg=document.getElementById("mcSvg"), read=document.getElementById("mcRead");
+ if(!svg||!read) return;
+ var W=520, L=54, R=18, T=26, CY=206;
+ var sc=mcScale();
+ function handleAt(cx){
+  var r=svg.getBoundingClientRect();
+  var px=(cx-r.left)/r.width*W;
+  var v=sc.lo+(px-L)/(W-L-R)*sc.span;
+  var scan=svg.querySelector("#mcScan");
+  if(v<sc.lo||v>sc.hi){ scan.setAttribute("opacity","0"); read.innerHTML='<div class="mchint">手指在图上滑 · 读"到这个数，各条路有几成把握"</div>'; return; }
+  scan.setAttribute("x1",px.toFixed(1));
+  scan.setAttribute("x2",px.toFixed(1));
+  scan.setAttribute("opacity",".85");
+  var ids=Object.keys(MCF), i2, h='<div class="mcrt">到 <b>'+Math.round(v)+' 万</b> 这个数为止，各条路的把握</div>';
+  for(i2=0;i2<ids.length;i2++){
+   var m=MCF[ids[i2]];
+   var p=Math.max(0,Math.min(1,mcPhi((v-m.mu)/m.sd)))*100;
+   var dim=(MCFOCUS && MCFOCUS!==ids[i2]);
+   h+='<div class="mcrr'+(dim?" dim":"")+'"><span class="mcrn" style="color:'+m.c1+'">'+m.nm+'</span>'
+     +'<span class="mcrb"><i style="width:'+p.toFixed(1)+'%;background:'+m.c1+'"></i></span>'
+     +'<span class="mcrp">'+p.toFixed(1)+'%</span></div>';
+  }
+  read.innerHTML=h;
+ }
+ svg.addEventListener("mousemove", function(e){ handleAt(e.clientX); });
+ svg.addEventListener("touchstart", function(e){ if(e.touches.length){ handleAt(e.touches[0].clientX); } }, {passive:true});
+ svg.addEventListener("touchmove", function(e){ if(e.touches.length){ handleAt(e.touches[0].clientX); } }, {passive:true});
+ svg.addEventListener("mouseleave", function(){
+  var scan=svg.querySelector("#mcScan");
+  if(scan) scan.setAttribute("opacity","0");
+  read.innerHTML='<div class="mchint">在图上滑一滑 · 读"到这个数，各条路有几成把握"</div>';
+ });
+}
+/* ============ SEM 路径图 ============ */
+var SEMN=[
+ ["x1","加产能","X",150,90],
+ ["x2","本地采购率","X",150,215],
+ ["x3","渠道覆盖","X",150,340],
+ ["x4","分润契约","X",150,465],
+ ["y2","规上产值","Y",640,170],
+ ["y1","村集体收入","Y",640,400]
+];
+var SEMP=[
+ ["x1","y2",0.09,"加产能 → 产值","产能每加 1 分，产值只动 0.09 分。这是全场最细的一根。"],
+ ["x2","y2",0.41,"本地采购 → 产值","采购本地化每加 1 分，产值动 0.41 分——比加产能狠 4 倍。"],
+ ["x3","y2",0.36,"渠道 → 产值","渠道每加 1 分，产值动 0.36 分。货能出去，产值才立得住。"],
+ ["x4","y1",0.50,"分润 → 村集体","分润契约每严 1 分，村集体收入动 0.50 分。全场最粗的一根。"],
+ ["x2","y1",0.33,"本地采购 → 村集体","采购留在本地，村集体跟着动 0.33 分。"],
+ ["x3","y1",0.21,"渠道 → 村集体","渠道每加 1 分，村集体动 0.21 分。"],
+ ["y2","y1",0.28,"产值 → 村集体","产值每涨 1 分，村集体只涨 0.28 分——它不是自动漏下来的。"]
+];
+function drawSEM(){
+ var box=document.getElementById("sem"), i, p, a, b, h, w, s='<svg viewBox="0 0 760 540">', n;
+ if(!box) return;
+ s+='<defs><marker id="arw" markerWidth="10" markerHeight="10" refX="8.2" refY="3.6" orient="auto"><path d="M0,0 L8.4,3.6 L0,7.2 z" fill="#5B5348"/></marker></defs>';
+ s+='<line x1="700" y1="40" x2="700" y2="500" stroke="#E6DED2" stroke-dasharray="4 6" stroke-width="1"/>';
+ s+='<text x="712" y="46" font-size="10" fill="#9A9084">右边是结果</text>';
+ s+='<text x="330" y="34" font-size="10" fill="#9A9084">左边是你能动的事</text>';
+ for(i=0;i<SEMP.length;i++){
+  p=SEMP[i]; a=findN2(p[0]); b=findN2(p[1]);
+  w=Math.max(p[2]*9, 1.4);
+  s+='<line class="sp" data-i="'+i+'" x1="'+(a[3]+62)+'" y1="'+a[4]+'" x2="'+(b[3]-62)+'" y2="'+b[4]+'" '+
+     'stroke="'+(p[2]>=0.35?"#8C1F28":(p[2]>=0.2?"#C2701E":"#AFC2BE"))+'" stroke-width="'+w+'" marker-end="url(#arw)"/>';
+  var mx=((a[3]+62)+(b[3]-62))/2, my=(a[4]+b[4])/2;
+  s+='<text x="'+mx+'" y="'+(my-4)+'" font-size="11.5" font-weight="700" text-anchor="middle" fill="#221F1A">'+
+     p[2].toFixed(2)+'</text>';
+ }
+ for(i=0;i<SEMN.length;i++){
+  n=SEMN[i];
+  s+='<g transform="translate('+n[3]+','+n[4]+')">'+
+     '<rect x="-60" y="-19" width="120" height="38" rx="8" fill="'+(n[2]==="X"?"#FBEDE6":"#EAF4F2")+'" stroke="'+(n[2]==="X"?"#8C1F28":"#1C6B6E")+'" stroke-width="1.2"/>'+
+     '<text text-anchor="middle" y="4" font-size="12" font-weight="700" fill="#221F1A">'+n[1]+'</text>'+
+     '</g>';
+ }
+ s+='</svg>';
+ box.innerHTML=s;
+ var ls=box.querySelectorAll(".sp");
+ for(i=0;i<ls.length;i++){
+  ls[i].onclick=function(){
+   var idx=parseInt(this.getAttribute("data-i"),10);
+   var tip=document.getElementById("semtip");
+   tip.innerHTML='<b style="color:#8C1F28">'+SEMP[idx][3]+'</b>　'+SEMP[idx][4];
+   var all=box.querySelectorAll(".sp"), q;
+   for(q=0;q<all.length;q++){ all[q].style.opacity=".25"; }
+   this.style.opacity="1";
+  };
+ }
+}
+function findN2(id){
+ var i; for(i=0;i<SEMN.length;i++){ if(SEMN[i][0]===id) return SEMN[i]; } return SEMN[0];
+}
+
+/* ============ 空白页的三根条 ============ */
+var GAPS=[
+ ["45 个合作社","已知：一句“大力培育”",0.05,"缺 45 家的实数"],
+ ["28 万游客的转化","已知：年接待 28 万人次",0.30,"缺人均花多少"],
+ ["顺南本地的占比","已知：1.22 亿、200 人",0.25,"缺本地采购与用工"]
+];
+function drawGaps(){
+ var box=document.getElementById("gapbar"); if(!box) return;
+ var h="", i;
+ for(i=0;i<GAPS.length;i++){
+  var g=GAPS[i], pct=Math.round(g[2]*100), gap=100-pct;
+  h += '<div class="gp">'
+   + '<div class="gph"><b>'+g[0]+'</b><span>'+g[3]+'</span></div>'
+   + '<div class="gpb">'
+   +  '<div class="gpk" style="width:'+Math.max(pct,4)+'%"></div>'
+   +  '<div class="gpn">?</div>'
+   +  '<div class="gpl" style="left:'+Math.max(pct,4)+'%">'+(pct<12?"":"")+'</div>'
+   + '</div>'
+   + '<div class="gpf"><span><b style="color:#8C1F28">'+pct+'%</b> <i style="font-style:normal;color:#7D7365">'+g[1].replace("已知：","")+'</i></span>'
+   +  '<span style="color:#9A9084"><b>缺口 '+gap+'%</b></span></div>'
+   + '</div>';
+ }
+ box.innerHTML=h;
+}
+
+/* ============ 主控 ============ */
+function updateSim(){
+ syncSliders(); drawScn();
+ heroTop("road"); drawRows(); drawXs(); drawBand(); drawPpt();
+ drawGbar(); drawQuad(); drawWstk(); drawTabl();
+ drawMarg(); drawTorn();
+ drawMX();
+ var net=document.getElementById("net2");
+ if(net){ net.innerHTML=netSVG(true); bindBridges(); }
+}
+function refresh(){ drawBet(); drawSliders(); updateSim(); }
+function go(v){
+ var vs=document.querySelectorAll(".view"), i, e, isOn;
+ for(i=0;i<vs.length;i++){
+  e=vs[i]; isOn=(e.id===v);
+  if(isOn){ if(!e.classList.contains("on")) e.classList.add("on"); }
+  else { if(e.classList.contains("on")) e.classList.remove("on"); }
+  e.style.display = isOn ? "block" : "none";
+  e.style.visibility = isOn ? "visible" : "hidden";
+ }
+ var bs=document.querySelectorAll(".nb");
+ for(i=0;i<bs.length;i++){
+  if(bs[i].getAttribute("data-v")===v){ bs[i].classList.add("on"); }
+  else { bs[i].classList.remove("on"); }
+ }
+ if(v==="road") refresh();
+ if(v==="home"){ heroTop("home"); var nn=document.getElementById("net"); nn.innerHTML=netSVG(false); bindNodes(nn); drawMX(); drawDeg(); drawRank(); drawMix(); drawCls(); }
+ if(v==="deep"){ mcPrep(); mcSample(); mcBox(); }
+ if(v==="gap"){ drawGaps(); }
+ if(v==="axis"){ drawAxis(); }
+ if(v==="miss"){ drawMiss(); }
+ if(v==="cover"){ var cn=document.getElementById("cnet"); if(cn) cn.innerHTML=coverNet(); coverNum(); }
+ if(v==="cover"){ document.body.classList.add("dark"); } else { document.body.classList.remove("dark"); }
+ replayAnim(v);
+ window.scrollTo(0,0);
+}
+function replayAnim(v){
+ var root=document.getElementById(v); if(!root) return;
+ root.classList.remove("an"); void root.offsetWidth; root.classList.add("an");
+ var all=root.querySelectorAll("div,span"), bars=[], i, st;
+ for(i=0;i<all.length;i++){
+  st=all[i].style;
+  if(st && st.width && st.width.indexOf("%")>0 && st.height && st.background) bars.push(all[i]);
+ }
+ for(i=0;i<bars.length;i++) bars[i].classList.remove("grow");
+ void root.offsetWidth;
+ for(i=0;i<bars.length;i++){ bars[i].style.animationDelay=((i%9)*0.05)+"s"; bars[i].classList.add("grow"); }
+}
+function coverNum(){
+ var el=document.getElementById("cNum"); if(!el) return;
+ var t0=performance.now(), D=1000;
+ function f(t){ var k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); el.textContent=(2.8*e).toFixed(1); if(k<1) requestAnimationFrame(f); }
+ requestAnimationFrame(f);
+}
+(function(){
+ var i, bs=document.querySelectorAll(".nb");
+ for(i=0;i<bs.length;i++){
+  (function(btn){ btn.onclick=function(){ go(btn.getAttribute("data-v")); }; })(bs[i]);
+ }
+ var qs=document.getElementById("qsl");
+ if(qs){ qs.oninput=function(){ drawQ(parseInt(this.value,10)); }; }
+ document.getElementById("cnet").innerHTML=coverNet();
+ document.getElementById("net").innerHTML=netSVG(false);
+ drawSEM();
+ heroTop("home");
+ refresh();
+ go("cover");
+})();
+</script>
+</body>
+</html>
